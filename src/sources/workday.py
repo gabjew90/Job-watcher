@@ -24,6 +24,38 @@ log = logging.getLogger(__name__)
 
 RESULTS_PER_TERM = 20
 
+# Workday (Cloudflare) answers 429 after about eight requests to one tenant
+# in a short window and clears within seconds (measured 2026-11-28). From
+# 2026-11-16 every board failed on its first 429 for twelve days, so a 429
+# now waits and retries. If boards keep exhausting their retries the
+# runner's address is blocked outright; after GIVE_UP of those in a row the
+# rest of the run makes single attempts instead of waiting on each.
+BACKOFF = (8, 20, 45)
+GIVE_UP = 3
+_exhausted = 0
+
+
+def request(method: str, url: str, **kw) -> requests.Response:
+    """requests.request for a Workday endpoint, retried on 429. Shared by
+    the fetcher, the liveness probe and the description fetch."""
+    global _exhausted
+    kw.setdefault("timeout", 30)
+    for wait in BACKOFF + (None,):
+        resp = getattr(requests, method.lower())(url, **kw)
+        if resp.status_code != 429:
+            _exhausted = 0
+            return resp
+        if wait is None or _exhausted >= GIVE_UP:
+            break
+        try:
+            wait = max(wait, min(120, int(resp.headers.get("Retry-After", 0))))
+        except ValueError:
+            pass
+        log.info("workday 429 from %s; waiting %ds", url.split("/")[2], wait)
+        time.sleep(wait)
+    _exhausted += 1
+    return resp
+
 
 def posted_date(posted_on: str) -> str:
     """Workday states age, not a date: "Posted Today", "Posted Yesterday",
@@ -79,7 +111,7 @@ def fetch_facets(board: dict) -> list[Job]:
         offset, total = 0, None
         try:
             while True:
-                resp = requests.post(url, headers={**HEADERS, "Accept": "application/json"},
+                resp = request("POST", url, headers={**HEADERS, "Accept": "application/json"},
                                      json={"searchText": "", "limit": RESULTS_PER_TERM,
                                            "offset": offset, "appliedFacets": fs["facets"]},
                                      timeout=30)
@@ -114,7 +146,7 @@ def fetch_board(board: dict, terms: list[str]) -> list[Job]:
     url = f"https://{board['host']}/wday/cxs/{board['tenant']}/{board['site']}/jobs"
     jobs: dict[str, Job] = {}
     for term in terms:
-        resp = requests.post(url, headers={**HEADERS, "Accept": "application/json"},
+        resp = request("POST", url, headers={**HEADERS, "Accept": "application/json"},
                              json={"searchText": term, "limit": RESULTS_PER_TERM,
                                    "offset": 0, "appliedFacets": {}}, timeout=30)
         resp.raise_for_status()

@@ -97,3 +97,22 @@ def test_paylocity_without_a_jobs_list_fails_rather_than_closing_everything(monk
     monkeypatch.setattr(career_sites.requests, "get", lambda url, **kw: _Resp(text=page))
     with pytest.raises(ValueError):
         career_sites.fetch_paylocity({"company": "EPC Power", "guid": "g"}, [])
+
+
+def test_workday_429_waits_and_retries_then_gives_up_waiting(monkeypatch):
+    waits, answers = [], [429, 429, 200]
+
+    class R:
+        headers = {}
+        def __init__(self, code): self.status_code = code
+
+    monkeypatch.setattr(workday.requests, "get", lambda url, **kw: R(answers.pop(0) if answers else 429))
+    monkeypatch.setattr(workday.time, "sleep", waits.append)
+    monkeypatch.setattr(workday, "_exhausted", 0)
+    assert workday.request("GET", "https://x.wd1.myworkdayjobs.com/a").status_code == 200
+    assert waits == [8, 20]
+    # A blocked address: after GIVE_UP boards exhaust their retries, no more waiting.
+    for _ in range(workday.GIVE_UP):
+        assert workday.request("GET", "https://x.wd1.myworkdayjobs.com/a").status_code == 429
+    waits.clear()
+    assert workday.request("GET", "https://x.wd1.myworkdayjobs.com/a").status_code == 429 and waits == []
