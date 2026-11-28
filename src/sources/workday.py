@@ -26,34 +26,32 @@ RESULTS_PER_TERM = 20
 
 # Workday (Cloudflare) answers 429 after about eight requests to one tenant
 # in a short window and clears within seconds (measured 2026-11-28). From
-# 2026-11-16 every board failed on its first 429 for twelve days, so a 429
-# now waits and retries. If boards keep exhausting their retries the
-# runner's address is blocked outright; after GIVE_UP of those in a row the
-# rest of the run makes single attempts instead of waiting on each.
-BACKOFF = (8, 20, 45)
-GIVE_UP = 3
-_exhausted = 0
+# 2026-11-16 every board failed on its first 429 for twelve days. A 429 now
+# waits and retries, within limits that keep a blocked run short: a host
+# that exhausts its retries once gets single attempts for the rest of the
+# run, and so does everything once WAIT_BUDGET seconds have been slept.
+BACKOFF = (8, 20)
+WAIT_BUDGET = 300
+_slept = 0.0
+_gave_up: set[str] = set()
 
 
 def request(method: str, url: str, **kw) -> requests.Response:
-    """requests.request for a Workday endpoint, retried on 429. Shared by
-    the fetcher, the liveness probe and the description fetch."""
-    global _exhausted
+    """A Workday request, retried on 429. Shared by the facet fetcher, the
+    liveness probe and the description fetch."""
+    global _slept
     kw.setdefault("timeout", 30)
+    host = url.split("/")[2]
     for wait in BACKOFF + (None,):
         resp = getattr(requests, method.lower())(url, **kw)
         if resp.status_code != 429:
-            _exhausted = 0
             return resp
-        if wait is None or _exhausted >= GIVE_UP:
+        if wait is None or host in _gave_up or _slept + wait > WAIT_BUDGET:
             break
-        try:
-            wait = max(wait, min(120, int(resp.headers.get("Retry-After", 0))))
-        except ValueError:
-            pass
-        log.info("workday 429 from %s; waiting %ds", url.split("/")[2], wait)
+        log.info("workday 429 from %s; waiting %ds", host, wait)
         time.sleep(wait)
-    _exhausted += 1
+        _slept += wait
+    _gave_up.add(host)
     return resp
 
 
@@ -160,64 +158,75 @@ def fetch_board(board: dict, terms: list[str]) -> list[Job]:
 
 
 TENANT_GAP = 6     # seconds between two requests to one tenant
+RETRY_GAP = 25     # ... and before a refused search is tried again
 MAX_TRIES = 3      # per search, counting the first
+BLOCKED_AFTER = 12  # refusals in a row, across boards: the address is blocked
 
 
 def fetch(config: dict) -> list[Job]:
     """Every board's searches, interleaved: term 1 on each board, then term
     2 on each, so a tenant sees one request per pass instead of a burst of
     seven (the burst is what Workday answers with 429). A refused search
-    goes to the back of the queue rather than holding the run up."""
+    goes to the back of the queue with a longer gap. A board whose search
+    fails outright is dropped for the run, and once BLOCKED_AFTER searches
+    in a row are refused nothing is retried, so a blocked run stays short
+    and sends no more traffic than the old one did."""
     boards = config.get("workday_boards", [])
-    out: list[Job] = []
-    found: dict[str, dict[str, Job]] = {}
-    errors: dict[str, Exception] = {}
-    queue: list[tuple[dict, str, int]] = []
-    plain = [b for b in boards if not b.get("facet_sets")]
-    longest = max((len(b.get("terms") or config["search_terms"]) for b in plain), default=0)
-    for i in range(longest):
-        for b in plain:
-            terms = b.get("terms") or config["search_terms"]
-            if i < len(terms):
-                queue.append((b, terms[i], 1))
-    last_hit: dict[str, float] = {}
+    plain = [(i, b) for i, b in enumerate(boards) if not b.get("facet_sets")]
+    terms_of = {i: b.get("terms") or config["search_terms"] for i, b in plain}
+    found: dict[int, dict[str, Job]] = {i: {} for i, _ in plain}
+    done: dict[int, int] = {i: 0 for i, _ in plain}       # searches answered
+    errors: dict[int, Exception] = {}
+    queue: list[tuple[int, str, int]] = []
+    for n in range(max((len(t) for t in terms_of.values()), default=0)):
+        queue += [(i, terms_of[i][n], 1) for i, _ in plain if n < len(terms_of[i])]
+    next_ok: dict[str, float] = {}
+    refused_run = 0
     while queue:
-        board, term, tries = queue.pop(0)
-        tenant = board["tenant"]
-        wait = TENANT_GAP - (time.monotonic() - last_hit.get(tenant, -TENANT_GAP))
+        i, term, tries = queue.pop(0)
+        board = boards[i]
+        if i in errors and not isinstance(errors[i], _Refused):
+            continue                      # the board is down: no more searches
+        wait = next_ok.get(board["host"], 0) - time.monotonic()
         if wait > 0:
             time.sleep(wait)
-        last_hit[tenant] = time.monotonic()
+        next_ok[board["host"]] = time.monotonic() + TENANT_GAP
         try:
             resp = requests.post(
-                f"https://{board['host']}/wday/cxs/{tenant}/{board['site']}/jobs",
+                f"https://{board['host']}/wday/cxs/{board['tenant']}/{board['site']}/jobs",
                 headers={**HEADERS, "Accept": "application/json"}, timeout=30,
                 json={"searchText": term, "limit": RESULTS_PER_TERM,
                       "offset": 0, "appliedFacets": {}})
-            if resp.status_code == 429 and tries < MAX_TRIES:
-                queue.append((board, term, tries + 1))
+            if resp.status_code == 429:
+                refused_run += 1
+                errors[i] = _Refused("429 Too Many Requests")
+                if tries < MAX_TRIES and refused_run < BLOCKED_AFTER:
+                    next_ok[board["host"]] = time.monotonic() + RETRY_GAP
+                    queue.append((i, term, tries + 1))
                 continue
             resp.raise_for_status()
-            jobs = found.setdefault(tenant, {})
+            refused_run = 0
+            done[i] += 1
             for p in resp.json().get("jobPostings", []):
                 job = _job(board, p, board["company"])
-                jobs[job.job_id] = job
+                found[i][job.job_id] = job
         except Exception as e:  # noqa: BLE001 - per-source isolation by design
-            errors[tenant] = e
-    for board in boards:
-        tenant = board["tenant"]
-        label = f"workday:{tenant}"
+            errors[i] = e
+    out: list[Job] = []
+    for i, board in enumerate(boards):
+        label = f"workday:{board['tenant']}"
         try:
             if board.get("facet_sets"):
                 got = fetch_facets(board)
-            elif tenant in found:
-                # Probe-based expiry: a board missing one term's results
-                # loses nothing but that term's new postings this run.
-                got = list(found[tenant].values())
-                if tenant in errors:
-                    log.warning("%s: some searches failed (%s)", label, errors[tenant])
             else:
-                raise errors.get(tenant) or RuntimeError("no searches ran")
+                # Healthy when most of its searches were answered: fewer
+                # is an outage, and must show as one.
+                if done[i] * 2 < len(terms_of[i]):
+                    raise errors.get(i) or RuntimeError("no searches ran")
+                got = list(found[i].values())
+                if done[i] < len(terms_of[i]):
+                    log.warning("%s: %d of %d searches answered (%s)", label, done[i],
+                                len(terms_of[i]), errors.get(i))
             out.extend(got)
             log.info("%s: %d postings", label, len(got))
             health.record(label, ok=True, count=len(got))
@@ -225,3 +234,7 @@ def fetch(config: dict) -> list[Job]:
             log.warning("SOURCE FAILURE %s: %s", label, e)
             health.record(label, ok=False, error=e)
     return out
+
+
+class _Refused(Exception):
+    """A 429: the board may still answer later searches."""

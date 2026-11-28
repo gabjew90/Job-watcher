@@ -249,10 +249,12 @@ def build_digest(records: list[dict],
             if s["status"] == "failed" and ":" in s["source"]:
                 failed.setdefault(s["source"].split(":", 1)[0], []).append(s)
         for provider, group in failed.items():
-            if len(group) < 4:
-                continue
             total = sum(1 for s in health_summary or []
                         if s["source"].startswith(provider + ":"))
+            # Only an outage: most of the provider's boards. A few boards
+            # failing for their own reasons keep their own lines.
+            if len(group) < 4 or len(group) * 2 <= total:
+                continue
             last = max((s["last_results"] or "" for s in group), default="") or "never"
             error = re.sub(r" for url: \S+", "", group[0]["error"] or "")[:80]
             lines.append(f"- **`{provider}`: {len(group)} of {total} boards failed** ({error}). "

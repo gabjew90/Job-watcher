@@ -339,3 +339,11 @@ def test_a_provider_wide_failure_is_one_loud_line():
     body = notify.build_digest([], health_summary=health)
     assert "**`workday`: 5 of 6 boards failed** (429 Client Error: Too Many Requests)" in body
     assert "workday:b1" not in body and "last results 2026-11-15" in body
+
+
+def test_a_few_failed_boards_keep_their_own_lines():
+    health = [{"source": f"greenhouse:b{i}", "status": "failed", "last_results": None,
+               "error": "404 Not Found"} for i in range(4)]
+    health += [{"source": f"greenhouse:ok{i}", "status": "ok", "error": None, "last_results": "x"} for i in range(18)]
+    body = notify.build_digest([], health_summary=health)
+    assert "greenhouse:b2" in body and "boards failed" not in body
