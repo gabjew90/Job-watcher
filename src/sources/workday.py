@@ -141,14 +141,16 @@ def fetch_facets(board: dict) -> list[Job]:
 
 
 def fetch_board(board: dict, terms: list[str]) -> list[Job]:
+    """One board on its own (facet boards, tests, ad-hoc use). The daily
+    run goes through fetch(), which interleaves boards."""
     if board.get("facet_sets"):
         return fetch_facets(board)
     url = f"https://{board['host']}/wday/cxs/{board['tenant']}/{board['site']}/jobs"
     jobs: dict[str, Job] = {}
     for term in terms:
         resp = request("POST", url, headers={**HEADERS, "Accept": "application/json"},
-                             json={"searchText": term, "limit": RESULTS_PER_TERM,
-                                   "offset": 0, "appliedFacets": {}}, timeout=30)
+                       json={"searchText": term, "limit": RESULTS_PER_TERM,
+                             "offset": 0, "appliedFacets": {}}, timeout=30)
         resp.raise_for_status()
         for p in resp.json().get("jobPostings", []):
             job = _job(board, p, board["company"])
@@ -157,12 +159,65 @@ def fetch_board(board: dict, terms: list[str]) -> list[Job]:
     return list(jobs.values())
 
 
+TENANT_GAP = 6     # seconds between two requests to one tenant
+MAX_TRIES = 3      # per search, counting the first
+
+
 def fetch(config: dict) -> list[Job]:
+    """Every board's searches, interleaved: term 1 on each board, then term
+    2 on each, so a tenant sees one request per pass instead of a burst of
+    seven (the burst is what Workday answers with 429). A refused search
+    goes to the back of the queue rather than holding the run up."""
+    boards = config.get("workday_boards", [])
     out: list[Job] = []
-    for board in config.get("workday_boards", []):
-        label = f"workday:{board['tenant']}"
+    found: dict[str, dict[str, Job]] = {}
+    errors: dict[str, Exception] = {}
+    queue: list[tuple[dict, str, int]] = []
+    plain = [b for b in boards if not b.get("facet_sets")]
+    longest = max((len(b.get("terms") or config["search_terms"]) for b in plain), default=0)
+    for i in range(longest):
+        for b in plain:
+            terms = b.get("terms") or config["search_terms"]
+            if i < len(terms):
+                queue.append((b, terms[i], 1))
+    last_hit: dict[str, float] = {}
+    while queue:
+        board, term, tries = queue.pop(0)
+        tenant = board["tenant"]
+        wait = TENANT_GAP - (time.monotonic() - last_hit.get(tenant, -TENANT_GAP))
+        if wait > 0:
+            time.sleep(wait)
+        last_hit[tenant] = time.monotonic()
         try:
-            got = fetch_board(board, board.get("terms") or config["search_terms"])
+            resp = requests.post(
+                f"https://{board['host']}/wday/cxs/{tenant}/{board['site']}/jobs",
+                headers={**HEADERS, "Accept": "application/json"}, timeout=30,
+                json={"searchText": term, "limit": RESULTS_PER_TERM,
+                      "offset": 0, "appliedFacets": {}})
+            if resp.status_code == 429 and tries < MAX_TRIES:
+                queue.append((board, term, tries + 1))
+                continue
+            resp.raise_for_status()
+            jobs = found.setdefault(tenant, {})
+            for p in resp.json().get("jobPostings", []):
+                job = _job(board, p, board["company"])
+                jobs[job.job_id] = job
+        except Exception as e:  # noqa: BLE001 - per-source isolation by design
+            errors[tenant] = e
+    for board in boards:
+        tenant = board["tenant"]
+        label = f"workday:{tenant}"
+        try:
+            if board.get("facet_sets"):
+                got = fetch_facets(board)
+            elif tenant in found:
+                # Probe-based expiry: a board missing one term's results
+                # loses nothing but that term's new postings this run.
+                got = list(found[tenant].values())
+                if tenant in errors:
+                    log.warning("%s: some searches failed (%s)", label, errors[tenant])
+            else:
+                raise errors.get(tenant) or RuntimeError("no searches ran")
             out.extend(got)
             log.info("%s: %d postings", label, len(got))
             health.record(label, ok=True, count=len(got))
