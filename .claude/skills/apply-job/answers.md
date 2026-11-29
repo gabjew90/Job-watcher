@@ -30,7 +30,9 @@ titles, dates and education: the newest file in resume/ (canonical).
 - Age: 36 as of 2026-10-05 (age range 30-39 until he turns 40)
 - Optional questions: answer every one he has an answer for (he expects
   the whole form filled, 2026-10-05); ask about any left blank.
-- Gender: Male
+- Gender: Male (gender identity: Man)
+- Sexual orientation: Heterosexual / straight (owner, 2026-11-05)
+- Transgender: No (owner, 2026-11-05)
 - Hispanic or Latino, when asked on its own: No (owner, 2026-10-03)
 - Veteran, when the form splits it: "I am not a veteran" (owner, 2026-10-03)
 
@@ -43,6 +45,12 @@ titles, dates and education: the newest file in resume/ (canonical).
   grid-connected with ride-through and load smoothing; islanded with gas
   turbines or reciprocating engines plus BESS for smoothing. Combine with
   resume facts only; name no specific markets unless he does.
+- Signature achievement ("brag", "why you" prompts; owner's framing,
+  2026-11-05): he captured a market pain point (AI data centers need
+  fast-responding power for ride-through and load smoothing), quantified
+  it (bottom-up pricing, unit economics, customer TCO/NPV/IRR models), and
+  brought a solution to market (short-duration AC-integrated 5 MWh BESS
+  container; executive approval; multi-GWh forward bookings for 2027).
 - Text-message consent: Yes (owner, 2026-10-01)
 - May we contact your current employer: No, always (owner, 2026-10-01)
 - Willing to relocate: Yes; when asked which office location(s), select all
