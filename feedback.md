@@ -155,3 +155,15 @@ hide: Solution Engineer - Structural Design @ Neara
   plain "Product Manager" titles. A standalone liquid-cooling product line
   at a thermal vendor stays strong (issue #137), and product roles for a
   single component (pumps, fans, valves) stay strong.
+- calibration (owner: "too technical", "I'm not an interconnection
+  engineer"): product leadership for transmission or interconnection
+  products whose substance is transmission engineering (power-flow and
+  congestion modelling, transmission planning data, interconnection
+  studies) bands strong, one below top, even at VP or head-of-product
+  level. I manage power and storage products; I am not a transmission or
+  interconnection engineer, and these products need that expertise. This
+  narrows the profile's line that product roles for grid or transmission
+  products score on the HIGH rules: they stay high, at strong rather than
+  top. Product roles for power equipment, BESS and data center
+  infrastructure stay top. (from issue #204, re: Wood Mackenzie VP, Head
+  of Transmission Products; was top)
