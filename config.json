@@ -349,6 +349,42 @@
       "provider": "ashby",
       "board": "lambda",
       "company": "Lambda"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "nscaleoperationsukltd",
+      "region": "eu",
+      "company": "Nscale"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "galaxydigitalservices",
+      "company": "Galaxy Digital"
+    },
+    {
+      "provider": "lever",
+      "board": "EnergyVault",
+      "company": "Energy Vault"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "armada",
+      "company": "Armada"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "redwoodmaterials",
+      "company": "Redwood Materials"
+    },
+    {
+      "provider": "ashby",
+      "board": "mavria",
+      "company": "Mavria"
+    },
+    {
+      "provider": "rippling",
+      "board": "torus",
+      "company": "Torus"
     }
   ],
   "workday_cache_url": "https://raw.githubusercontent.com/gabjew90/Job-watcher/workday-cache/workday_cache/Job-watcher.json",
@@ -921,7 +957,9 @@
     "EPC Power",
     "NextEra Energy",
     "LiquidStack",
-    "Prologis"
+    "Prologis",
+    "Energy Vault",
+    "Mavria"
   ],
   "rescore_bands": [
     "top",
