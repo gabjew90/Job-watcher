@@ -4200,9 +4200,12 @@
   "work_mode": ""
  },
  "03b83c98d397c8ca": {
+  "active": false,
   "apply_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/348731",
   "apply_url_own": true,
   "band": "weak",
+  "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Oracle",
   "date_posted": "2026-10-25",
   "first_seen": "2026-10-25",
@@ -5781,6 +5784,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Xcel Energy",
   "date_posted": "2026-10-20",
   "first_seen": "2026-10-21",
@@ -7895,6 +7899,35 @@
   "url": "https://www.edisoncareers.com/job/23542934/grid-operations-senior-advisor-pomona-ca/",
   "work_mode": "hybrid"
  },
+ "0710b367f055ffbf": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Phoenix, AZ",
+  "locations": [
+   "Phoenix, AZ"
+  ],
+  "pay": "$203K \u2013 $244K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Senior program manager overseeing modular manufacturing builds and portfolio-scale scheduling for a GPU cloud operator; program delivery, not product or strategy ownership.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Senior Program Manager, Manufacturing",
+  "url": "https://jobs.ashbyhq.com/fluidstack/1af8b76d-6c5a-4e3b-8320-a312f1e91cc5",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "0713728e58cfbc81": {
   "active": false,
   "apply_url": "",
@@ -8700,6 +8733,35 @@
   "title": "NetSuite Account Executive - Construction & Energy",
   "url": "https://www.indeed.com/viewjob?jk=81421305286aab7f",
   "work_mode": "onsite"
+ },
+ "0783754125d91d4a": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$186,000",
+  "priority": false,
+  "rationale": "Supply chain manager directing construction procurement, sourcing and contracts for energy storage projects; a procurement specialist role outside product or strategy scope.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Staff Global Supply Manager, Construction",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6233625004",
+  "work_mode": "hybrid",
+  "work_mode_by": "fetch"
  },
  "07861b29e9831765": {
   "active": false,
@@ -11611,6 +11673,38 @@
   "url": "https://www.indeed.com/viewjob?jk=7d745d6531f72e4c",
   "work_mode": "remote"
  },
+ "0a035c93623e417e": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-08-16",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Phoenix, AZ",
+  "locations": [
+   "Phoenix, AZ"
+  ],
+  "lowscore": true,
+  "pay": "$208K \u2013 $263K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Field electrical engineering handling power distribution checkout at a site, a technician-level resident engineer role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Resident Electrical Engineer (PHX)",
+  "url": "https://jobs.ashbyhq.com/fluidstack/b2583034-e63b-46a4-888a-078d74a03e2e",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "0a104a037b989b81": {
   "active": false,
   "apply_url": "",
@@ -12345,6 +12439,38 @@
   "url": "https://brookfield.wd5.myworkdayjobs.com/en-US/brookfield/job/New-York-New-York/Legal-Analyst--Infrastructure_R2052924",
   "work_mode": ""
  },
+ "0a951da95e9d2273": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-21",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, CA",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "lowscore": true,
+  "pay": "$275K \u2013 $344K",
+  "priority": false,
+  "rationale": "Security architect for AI infrastructure, a software security role unrelated to his energy and power background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Security Architect, AI Infrastructure",
+  "url": "https://jobs.ashbyhq.com/fluidstack/122c846d-d7ad-4c92-8a11-56616c221119",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "0aa5bb4e21ce7c8b": {
   "active": false,
   "band": "misfit",
@@ -12493,6 +12619,35 @@
   "title": "Simulation Infrastructure Engineer",
   "url": "https://jobs.ashbyhq.com/openai/39cd0dd8-520d-4932-80bf-7495a1d1d11b",
   "work_mode": ""
+ },
+ "0acca6da66a0091c": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV"
+  ],
+  "pay": "",
+  "priority": true,
+  "rationale": "Manages on-site commissioning of electrical, mechanical and controls systems for a new BESS manufacturing facility, a construction commissioning role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Manager,  Commissioning ",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6146631004",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "0ad13b648d12461a": {
   "active": false,
@@ -13143,6 +13298,35 @@
   "url": "https://job-boards.greenhouse.io/sbenergy/jobs/5979483004",
   "work_mode": "hybrid"
  },
+ "0b64a64078e5faba": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$164K \u2013 $206K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Controls engineering for demand management systems, a hands-on controls specialty outside his skillset.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Controls Engineer, Demand Management",
+  "url": "https://jobs.ashbyhq.com/fluidstack/d7923ce1-8a64-453d-95a2-11cd500847ac",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "0b64c1474183ccd3": {
   "active": true,
   "band": "possible",
@@ -13411,6 +13595,35 @@
   "url": "https://www.indeed.com/viewjob?jk=7c7e727def58f354",
   "work_mode": "",
   "work_mode_by": ""
+ },
+ "0bab9a23a6956596": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$190K \u2013 $253K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Engineers rotating equipment such as gas turbines and compressors for power generation, a deep technical mechanical specialty outside his skillset.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Mechanical Engineer, Power Generation",
+  "url": "https://jobs.ashbyhq.com/fluidstack/282345c4-ad02-49aa-90c3-1b435c163656",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "0bae200e1af98983": {
   "active": false,
@@ -15509,6 +15722,35 @@
   "title": "Corporate Finance",
   "url": "https://jobs.ashbyhq.com/base-power/a6d44f72-eb29-44f4-9fe1-737cc7d166a2",
   "work_mode": ""
+ },
+ "0dbfdcfdfd10c6a1": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$155K \u2013 $220K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Manages materials for compute and data storage hardware, a procurement role tied to compute infrastructure rather than energy storage.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Materials Manager, Compute & Storage",
+  "url": "https://jobs.ashbyhq.com/fluidstack/6f7402e2-dd11-4d3f-8281-ad6512848409",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "0dc132e2ccd4a501": {
   "apply_url": "https://careers.google.com/jobs/results/77625884168594118-indiana-lead/",
@@ -17991,6 +18233,35 @@
   "work_mode": "hybrid",
   "work_mode_by": "triage"
  },
+ "0f75a67b314d67e0": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$170,000",
+  "priority": true,
+  "rationale": "Performs balance-of-plant power system studies and equipment specification for BESS, a deep technical electrical engineering role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Staff Electrical Engineer, Energy Storage BoP",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6217866004",
+  "work_mode": "hybrid",
+  "work_mode_by": "fetch"
+ },
  "0f79a03a2f207149": {
   "active": false,
   "apply_url": "",
@@ -18475,6 +18746,38 @@
   "url": "https://careers.abb/global/en/job/JR00052700",
   "work_mode": "",
   "work_mode_by": ""
+ },
+ "0fe0ac740703e762": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$155K \u2013 $262K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Runs supplier quality and factory witness testing for electrical equipment, a specialist quality engineering role unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Supplier Quality Engineer, Electrical",
+  "url": "https://jobs.ashbyhq.com/fluidstack/6338295c-737f-44f4-898c-711952fd11dc",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
  },
  "0fe7701a9c59cb76": {
   "active": false,
@@ -19295,6 +19598,38 @@
   "title": "Senior Consulting Project Engineer, Substation",
   "url": "https://careers.pge.com/job/Fresno-Senior-Consulting-Project-Engineer%2C-Substation-CA-93720/1371084100/",
   "work_mode": ""
+ },
+ "10bf9c93e0d6a4d2": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-08-16",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$208K \u2013 $263K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Electrical and controls drafting and detailing for modular data center hardware, a junior technical design role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Designer/Detailer (Electrical/Controls), Modular R&D",
+  "url": "https://jobs.ashbyhq.com/fluidstack/70c3812f-d3ee-4da7-b213-94e1f707904a",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "10c00e7510a5e578": {
   "active": false,
@@ -20286,9 +20621,12 @@
   "work_mode_by": ""
  },
  "11a8c31171b7b12a": {
+  "active": false,
   "apply_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/348840",
   "apply_url_own": true,
   "band": "possible",
+  "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Oracle",
   "date_posted": "2026-11-04",
   "first_seen": "2026-11-04",
@@ -21599,7 +21937,7 @@
   },
   "seniority_match": false,
   "source": "workday",
-  "title": "Transitioning Military - Electrical/Mechanical Engineers (Data Center)",
+  "title": "Transitioning Military - Electrical/Mechanical Engineers (2027-2028)",
   "url": "https://vantagedc.wd1.myworkdayjobs.com/en-US/Vantage/job/Ashburn-Virginia/Transitioning-Military---Electrical-Mechanical-Engineers--Data-Center-_R25560",
   "work_mode": "onsite",
   "work_mode_by": "triage"
@@ -21954,6 +22292,35 @@
   "source": "greenhouse",
   "title": "Director - Engineering Center of Excellence",
   "url": "https://job-boards.greenhouse.io/onenergy/jobs/4511350009",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "13363e58331e1b4a": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$200K \u2013 $238K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Acquires power-enabled land for data center development, a real estate site-acquisition execution role.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Powered Land Acquisition",
+  "url": "https://jobs.ashbyhq.com/fluidstack/a1a333e3-e580-4662-8e74-ee0561f918e7",
   "work_mode": "",
   "work_mode_by": ""
  },
@@ -22628,7 +22995,8 @@
   "first_seen_at": "2026-10-28T19:44:18Z",
   "location": "New York, NY, USA",
   "locations": [
-   "New York, NY, USA"
+   "New York, NY, USA",
+   "New York, NY"
   ],
   "pay": "$244,000\u2013$341,000/yr",
   "priority": true,
@@ -22641,9 +23009,9 @@
    "rubric": "c790374d89"
   },
   "seniority_match": true,
-  "source": "indeed",
+  "source": "ashby",
   "title": "Director of Site Selection",
-  "url": "https://www.indeed.com/viewjob?jk=285203e7b5beac37",
+  "url": "https://jobs.ashbyhq.com/fluidstack/304d5ab8-c28b-4f09-90d4-f6490ef79703",
   "work_mode": "",
   "work_mode_by": ""
  },
@@ -25670,6 +26038,7 @@
   "apply_url_own": false,
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "ABB",
   "date_posted": "2026-10-21",
   "first_seen": "2026-10-21",
@@ -25899,6 +26268,35 @@
   "url": "https://woodmac.wd3.myworkdayjobs.com/en-US/woodmaccareers/job/CA-Calgary-Office/Senior-Consultant---Energy-Supply-Chain_JR3424",
   "work_mode": "",
   "work_mode_by": ""
+ },
+ "1765af0033ee14db": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-06",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$208K \u2013 $243K",
+  "priority": true,
+  "rationale": "Engineering lead for fuel-based (gas) power generation at a data center builder, deep generation engineering outside his gas experience.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Generation Lead, Fuel-Based Generation",
+  "url": "https://jobs.ashbyhq.com/fluidstack/ee0bafc2-bac1-4321-9ba5-134a12b37004",
+  "work_mode": "hybrid",
+  "work_mode_by": "fetch"
  },
  "1768a46d102c09ce": {
   "active": false,
@@ -28408,7 +28806,8 @@
   "first_seen_at": "2026-10-13T20:29:49Z",
   "location": "Austin, TX, USA",
   "locations": [
-   "Austin, TX, USA"
+   "Austin, TX, USA",
+   "Austin, TX"
   ],
   "pay": "$263,000\u2013$330,000/yr",
   "priority": true,
@@ -28421,9 +28820,9 @@
    "rubric": "64f09306d6"
   },
   "seniority_match": true,
-  "source": "indeed",
+  "source": "ashby",
   "title": "Microgrid Architect Lead, Power Generation",
-  "url": "https://www.indeed.com/viewjob?jk=91378c9a57d97afb",
+  "url": "https://jobs.ashbyhq.com/fluidstack/b7cff930-6593-4ada-bb7e-cb1d64512dba",
   "work_mode": "hybrid"
  },
  "19dea0273d914572": {
@@ -30092,6 +30491,38 @@
   "title": "Energy Services Technical Specialist",
   "url": "https://www.indeed.com/viewjob?jk=c3796e8001654719",
   "work_mode": ""
+ },
+ "1b15a4ac6c24fca9": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-20",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "lowscore": true,
+  "pay": "$152,500",
+  "priority": true,
+  "rationale": "Designs grid-forming and grid-following control algorithms for BESS power conversion, a deep power-electronics controls engineering role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Power Electronics Controls Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5737875004",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "1b1cea90d4b2aad8": {
   "active": false,
@@ -32467,9 +32898,12 @@
   "work_mode_by": "fetch"
  },
  "1dab0d81a43cd325": {
+  "active": false,
   "apply_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/348693",
   "apply_url_own": true,
   "band": "weak",
+  "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Oracle",
   "date_posted": "2026-10-24",
   "first_seen": "2026-10-24",
@@ -33426,7 +33860,7 @@
   "work_mode_by": ""
  },
  "1ea520cd4040c617": {
-  "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3239&rx_jobId=a1KiE000000584zUAA_1007&rx_url=https%3A%2F%2Fwww.metacareers.com%2Fjobs%2F2317631902412034%2F%3Frx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D187943%26rx_id%3De060eacf-e79d-11f1-abe6-f70a2955a4dc%26rx_job%3Da1KiE000000584zUAA_1007%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261128T220431Z%26rx_vp%3Dcpc%26utm_campaign%3DJob%252Bboard%26utm_medium%3Djobs%26utm_source%3Dindeedorganic",
+  "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3239&rx_jobId=a1KiE000000584zUAA_1007&rx_url=https%3A%2F%2Fwww.metacareers.com%2Fjobs%2F2317631902412034%2F%3Frx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D187943%26rx_id%3De060eacf-e79d-11f1-abe6-f70a2955a4dc%26rx_job%3Da1KiE000000584zUAA_1007%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261129T200406Z%26rx_vp%3Dcpc%26utm_campaign%3DJob%252Bboard%26utm_medium%3Djobs%26utm_source%3Dindeedorganic",
   "apply_url_own": true,
   "band": "weak",
   "company": "Meta",
@@ -34867,6 +35301,38 @@
   "title": "Mechanical Engineer - Plymouth, Michigan",
   "url": "https://www.indeed.com/viewjob?jk=79bdf90831d2865f",
   "work_mode": ""
+ },
+ "2013781a16a45ca3": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Armada",
+  "date_posted": "2026-10-23",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "United States (Remote)",
+  "locations": [
+   "United States (Remote)"
+  ],
+  "lowscore": true,
+  "pay": "$157,596 - $196.995",
+  "priority": false,
+  "rationale": "Senior product manager shaping federal and defense edge-compute platform capabilities; a software platform product role with no energy or power connection.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Product Manager, Federal",
+  "url": "https://job-boards.greenhouse.io/armada/jobs/5372132008",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "20210d441049effb": {
   "active": false,
@@ -37719,6 +38185,7 @@
   "active": false,
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Vantage Data Centers",
   "date_posted": "2026-09-15",
   "first_seen": "2026-09-10",
@@ -40416,6 +40883,35 @@
   "title": "(Senior) Transmission Manager",
   "url": "https://www.indeed.com/viewjob?jk=f421164b9881559d",
   "work_mode": ""
+ },
+ "24c8497fc0858b18": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-09-14",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "U.S. Remote",
+  "locations": [
+   "U.S. Remote"
+  ],
+  "pay": "$199K \u2013 $247K",
+  "priority": true,
+  "rationale": "Multi-site lead running protective relay studies and multi-state utility interconnection for behind-the-meter generation, deep technical engineering rather than strategy.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Energy Marshal, Multi-Site",
+  "url": "https://jobs.ashbyhq.com/fluidstack/08339221-b5e8-4659-a7a2-9252a0b50e50",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "24cfb762fba569d4": {
   "active": false,
@@ -43415,6 +43911,38 @@
   "url": "https://jci.wd5.myworkdayjobs.com/en-US/JCI/job/Edison-New-Jersey-United-States-of-America/Higher-Education---State-Government-Area-Sales-Manager--Sustainable-Infrastructure_WD30278970",
   "work_mode": ""
  },
+ "279e9ab743d6b85d": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-24",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$264K \u2013 $322K",
+  "priority": true,
+  "rationale": "Technical lead for controls engineering, embedded controls leadership that remains outside his skillset.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Controls Engineer, Technical Lead",
+  "url": "https://jobs.ashbyhq.com/fluidstack/51fd06d7-f572-4621-9cbe-0f43d8fcf257",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "27af54adad5bf868": {
   "active": false,
   "band": "misfit",
@@ -43550,7 +44078,8 @@
   "first_seen_at": "2026-10-08T20:00:19Z",
   "location": "Westlake Village, CA, USA",
   "locations": [
-   "Westlake Village, CA, USA"
+   "Westlake Village, CA, USA",
+   "Westlake Village, CA"
   ],
   "lowscore": true,
   "pay": "$146,000\u2013$234,000/yr",
@@ -43564,9 +44093,9 @@
    "rubric": "64f09306d6"
   },
   "seniority_match": false,
-  "source": "indeed",
+  "source": "lever",
   "title": "Senior Counsel \u2013 Project Finance & Commercial",
-  "url": "https://www.indeed.com/viewjob?jk=e33b7ca43c119ce7",
+  "url": "https://jobs.lever.co/EnergyVault/6296eb63-9b4f-4c72-85d1-a2da87a368c4",
   "work_mode": "remote"
  },
  "27e471e74db156aa": {
@@ -47741,6 +48270,35 @@
   "url": "https://www.indeed.com/viewjob?jk=e41b8cee843793a0",
   "work_mode": ""
  },
+ "2b5dfd074317e887": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-13",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$263K \u2013 $330K",
+  "priority": true,
+  "rationale": "Lead engineer for BESS power generation systems, battery engineering leadership rather than the product or commercial strategy he specializes in.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "BESS Lead Engineer, Power Generation",
+  "url": "https://jobs.ashbyhq.com/fluidstack/e1069973-2ec5-4348-8be8-a3939dc8bacf",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "2b6254e2738d3a65": {
   "active": false,
   "apply_url": "https://ats.rippling.com/riot-platforms-careers/jobs/89bd89c6-e5f8-43c7-9751-a2d83dfc358f?jobSite=Indeed",
@@ -47964,7 +48522,7 @@
   },
   "seniority_match": true,
   "source": "workday",
-  "title": "Power Systems Modeling Engineer - Distribution (Staff, Senior)",
+  "title": "Power Systems Modeling Engineer - Distribution (Entry and Staff)",
   "url": "https://xcelenergy.wd1.myworkdayjobs.com/en-US/External/job/Denver-CO-80205/Power-Systems-Modeling-Engineer---Distribution--Entry-and-Staff-_JR114290-1",
   "work_mode": "hybrid"
  },
@@ -48717,6 +49275,35 @@
   "url": "https://www.indeed.com/viewjob?jk=e894a79cc45dcbc6",
   "work_mode": ""
  },
+ "2c26d5fe007162e3": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-09-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "New York, NY",
+  "locations": [
+   "New York, NY"
+  ],
+  "pay": "$251K \u2013 $314K",
+  "priority": false,
+  "rationale": "Corporate development lead role with almost no description beyond legal boilerplate; a finance-first M&A function outside his target track.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Corporate Development Lead",
+  "url": "https://jobs.ashbyhq.com/fluidstack/96766867-32bd-4cc7-a238-e801122e7c9b",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "2c29205066b1d4aa": {
   "active": false,
   "band": "misfit",
@@ -48960,6 +49547,67 @@
   "url": "https://www.indeed.com/viewjob?jk=081fb390c937640b",
   "work_mode": "remote"
  },
+ "2c77d2ccb530f325": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-04-21",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$164K \u2013 $206K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Structural engineering for data center capacity delivery, a hands-on design specialty unrelated to his skillset.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Structural Engineer, Capacity Delivery",
+  "url": "https://jobs.ashbyhq.com/fluidstack/d99722f6-c532-43b5-b723-0b2c2db1da9d",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "2c7c3b98f12da984": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV"
+  ],
+  "pay": "",
+  "priority": false,
+  "rationale": "Senior technical program manager driving throughput, yield and uptime improvement programs on a battery materials production line; manufacturing program delivery, not product or strategy.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Technical Program Manager, Production Engineering",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6141162004",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "2c7c5e3fb8a80ccc": {
   "active": false,
   "band": "weak",
@@ -49089,6 +49737,35 @@
   "title": "Failure Analysis & System Validation Engineer",
   "url": "https://careers.amd.com/careers-home/jobs/88609?lang=en-us",
   "work_mode": "hybrid"
+ },
+ "2c8e56990470bba8": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$153,000",
+  "priority": false,
+  "rationale": "Leads UL functional-safety compliance and certification for battery energy storage systems, a specialist safety-engineering role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Functional Safety Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5978342004",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "2c8f3b4f91e91ce8": {
   "active": false,
@@ -52125,6 +52802,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Shell",
   "date_posted": "2026-11-03",
   "first_seen": "2026-11-03",
@@ -52261,6 +52939,38 @@
   "title": "Electrical Engineer, Solar PV Design",
   "url": "https://www.indeed.com/viewjob?jk=287890a721c55fe8",
   "work_mode": "remote"
+ },
+ "2fc129d0e88d80f6": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-09-10",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$210K \u2013 $260K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Senior power electronics engineer on data center thermofluids systems, hands-on hardware engineering outside his domain.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Senior Power Electronics Engineer, Thermofluids",
+  "url": "https://jobs.ashbyhq.com/fluidstack/1aa4a596-3f84-43ec-b6d9-0aae28ae377e",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "2fc4add35ee130c5": {
   "active": false,
@@ -52616,6 +53326,38 @@
   "title": "Plant Manager, Prime Power",
   "url": "https://www.indeed.com/viewjob?jk=498ee241f49cf7f6",
   "work_mode": "onsite"
+ },
+ "30441523db4b8e7e": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-10-30",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "lowscore": true,
+  "pay": "$105,000",
+  "priority": true,
+  "rationale": "Early-career analyst supporting a behind-the-meter BESS sales pipeline and RFP responses, an entry-level business-development role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "greenhouse",
+  "title": "Business Development Analyst, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5817897004",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "304c8582a82bcb1e": {
   "band": "possible",
@@ -53244,6 +53986,7 @@
   "active": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "GE Vernova",
   "date_posted": "",
   "first_seen": "2026-09-03",
@@ -53316,6 +54059,35 @@
   "title": "Sr. Network Engineer",
   "url": "https://job-boards.greenhouse.io/sbenergy/jobs/6129847004",
   "work_mode": "hybrid"
+ },
+ "30e41c7ce730d023": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-23",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$208K \u2013 $263K",
+  "priority": false,
+  "rationale": "Chief engineer specifying and commissioning prefabricated electrical skids and e-houses for data centers, deep equipment engineering rather than product leadership.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Chief Engineer, Electrical Skids & E-Houses",
+  "url": "https://jobs.ashbyhq.com/fluidstack/274c8fd3-5f6d-4f3a-854e-5d47058e64bc",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "30e75a25137b951e": {
   "active": false,
@@ -54792,7 +55564,8 @@
    "El Centro, CA, USA",
    "Pearsall, TX, USA",
    "Lost Hills, CA, USA",
-   "84 Locations"
+   "84 Locations",
+   "Dallas, TX, USA"
   ],
   "pay": "$110,837\u2013$138,547/yr",
   "priority": false,
@@ -56363,6 +57136,35 @@
   "url": "https://jobs.ashbyhq.com/formenergy/b54ffede-d458-4f34-8029-fa1548d9cf75",
   "work_mode": "",
   "work_mode_by": ""
+ },
+ "336a5fa15a716ecd": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Armada",
+  "date_posted": "2026-11-02",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "United States (Remote)",
+  "locations": [
+   "United States (Remote)"
+  ],
+  "pay": "$187,500 - $234,370",
+  "priority": false,
+  "rationale": "Senior individual contributor splitting time between defense capture and delivery of modular AI-factory data centers, a program and business-development hybrid.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Federal Infrastructure Lead, DoD/DoW",
+  "url": "https://job-boards.greenhouse.io/armada/jobs/5461308008",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "33781f22be14749a": {
   "active": false,
@@ -64562,6 +65364,35 @@
   "work_mode": "remote",
   "work_mode_by": "fetch"
  },
+ "3b4368ae647be2ca": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Energy Vault",
+  "date_posted": "2026-07-22",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "United States",
+  "locations": [
+   "United States"
+  ],
+  "pay": "",
+  "priority": true,
+  "rationale": "Principal engineer serving as senior technical authority on BESS project electrical and substation design, deep engineering leadership rather than product or strategy.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Principal Project Engineer",
+  "url": "https://jobs.lever.co/EnergyVault/ee1b54b3-0d27-40fd-b440-f6c7011e867e",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "3b437cd01f250800": {
   "active": false,
   "apply_url": "https://jobs.siemens-energy.com/en_US/CareersMarketplace/FolderDetail/Transformer-Assistant-REMOTE-/288914",
@@ -65110,6 +65941,7 @@
   "apply_url": "",
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "ABB",
   "date_posted": "2026-10-02",
   "first_seen": "2026-10-02",
@@ -65224,6 +66056,38 @@
   "title": "Specialist I, Procurement (Construction)",
   "url": "https://www.indeed.com/viewjob?jk=cd3ed8a3fb58e85b",
   "work_mode": ""
+ },
+ "3c2a0c4085e14946": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-28",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": true,
+  "rationale": "Coordinates inbound and outbound freight for BESS manufacturing, a logistics function unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Logistics Analyst (Inbound/Outbound)",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6222749004",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "3c300d240d76588d": {
   "active": false,
@@ -65506,7 +66370,8 @@
   "first_seen_at": "2026-10-22T18:49:01Z",
   "location": "San Francisco, CA, USA",
   "locations": [
-   "San Francisco, CA, USA"
+   "San Francisco, CA, USA",
+   "United States (Remote)"
   ],
   "lowscore": true,
   "pay": "$108,072\u2013$163,530/yr",
@@ -65520,9 +66385,9 @@
    "rubric": "64f09306d6"
   },
   "seniority_match": false,
-  "source": "indeed",
+  "source": "greenhouse",
   "title": "Electrical Design Engineer",
-  "url": "https://www.indeed.com/viewjob?jk=371390ecdb07ecde",
+  "url": "https://job-boards.greenhouse.io/armada/jobs/5457561008",
   "work_mode": "remote",
   "work_mode_by": "fetch"
  },
@@ -66824,6 +67689,7 @@
   "apply_url_own": false,
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Xcel Energy",
   "date_posted": "2026-11-12",
   "first_seen": "2026-11-12",
@@ -68450,6 +69316,38 @@
   "source": "ashby",
   "title": "Mechanical Engineering Manager, Air Handling Systems",
   "url": "https://jobs.ashbyhq.com/formenergy/3f98cb2e-f636-47b0-b44f-54b053fb3985",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "3f78f110f2e2287e": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-10-30",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "lowscore": true,
+  "pay": "$122,500",
+  "priority": false,
+  "rationale": "Defines reliability test plans and damage models for a new BESS hardware product, a specialist reliability engineering role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Reliability Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5836554004",
   "work_mode": "",
   "work_mode_by": ""
  },
@@ -71102,6 +72000,38 @@
   "url": "https://jobs.nexteraenergy.com/job/Juno-Beach-Product-Manager-I-NEA-FL-33408/1403662200/",
   "work_mode": ""
  },
+ "41a87d0a58aef043": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Energy Vault",
+  "date_posted": "2026-11-03",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Lugano",
+  "locations": [
+   "Lugano"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": true,
+  "rationale": "Project engineer handling technical execution of battery storage installations in Switzerland, a hands-on engineering role abroad below his target level.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "lever",
+  "title": "Project Engineer BESS",
+  "url": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
  "41ad1e3af9f6638d": {
   "active": false,
   "apply_url": "https://careers.wanzek.com/jobs/69718/job?utm_source=indeed_integration&iis=Job%20Board&iisn=Indeed&indeed-apply-token=73a2d2b2a8d6d5c0a62696875eaebd669103652d3f0c2cd5445d3e66b1592b0f",
@@ -72281,7 +73211,7 @@
  },
  "42a3ed25236d1603": {
   "active": false,
-  "apply_url": "https://careers.gevernova.com/lead-power-electronics-engineer/job/R5059314",
+  "apply_url": "https://careers.gevernova.com/lead-power-electronics-engineer/job/R5059306",
   "apply_url_own": true,
   "band": "misfit",
   "closed": "2026-11-29",
@@ -73709,6 +74639,7 @@
   "apply_url_own": false,
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Xcel Energy",
   "date_posted": "2026-11-06",
   "first_seen": "2026-11-06",
@@ -74255,6 +75186,35 @@
   "url": "https://www.indeed.com/viewjob?jk=d68e4c0a65c893ef",
   "work_mode": ""
  },
+ "4465567ca1a7df54": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-05",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "U.S. Remote",
+  "locations": [
+   "U.S. Remote"
+  ],
+  "pay": "$155K \u2013 $200K",
+  "priority": false,
+  "rationale": "Technical program manager running design reviews and component supply for electrical equipment product lines, program delivery rather than product or strategy ownership.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Technical Program Manager, Electrical Equipment",
+  "url": "https://jobs.ashbyhq.com/fluidstack/124dec2b-1d70-40ea-b97b-f755ba023281",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "44697ae5e981a2ec": {
   "active": false,
   "apply_url": "",
@@ -74346,6 +75306,35 @@
   "title": "Tax Manager",
   "url": "https://jobs.lever.co/mainspringenergy/9fab32b3-06fc-4e57-9d97-6396b3134241",
   "work_mode": "onsite"
+ },
+ "4492dee9dcc28f12": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Energy Vault",
+  "date_posted": "2026-02-15",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "United States",
+  "locations": [
+   "United States"
+  ],
+  "pay": "",
+  "priority": true,
+  "rationale": "Leads power architecture design from grid to a 50MW data center load, owning interconnection, substations and distribution, senior engineering leadership rather than product or strategy.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Lead Power Systems Engineer, Data Centers",
+  "url": "https://jobs.lever.co/EnergyVault/77771c9d-6a8a-4b66-aba7-fbadcebbc17e",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "44975dbbff2a6397": {
   "active": false,
@@ -74607,6 +75596,35 @@
   "title": "Control Development Engineer - Morrisville/Raleigh, NC",
   "url": "https://www.indeed.com/viewjob?jk=61dd5bc068096010",
   "work_mode": "hybrid"
+ },
+ "44d0154b1dafe274": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Redwood Materials",
+  "date_posted": "2026-10-30",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$200,000",
+  "priority": true,
+  "rationale": "Technical program manager driving embedded firmware, EMS and BMS software development for a new BESS product line.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Software Technical Program Manager, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5734248004",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "44d39ad3bb09f2e3": {
   "active": false,
@@ -74966,6 +75984,38 @@
   "title": "Power Systems Engineer (Starship Avionics) ",
   "url": "https://job-boards.greenhouse.io/spacex/jobs/8627410002",
   "work_mode": ""
+ },
+ "452b1310e8d2c175": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-12",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$210K \u2013 $270K",
+  "priority": false,
+  "rationale": "PCB design engineer for high-voltage power stage hardware, circuit-board design engineering outside his skillset.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "PCB Design Engineer, Power Stage Hardware",
+  "url": "https://jobs.ashbyhq.com/fluidstack/0b4f9ec6-fc34-46d6-bdbc-215386b59c3c",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "4531ce2040eff448": {
   "active": false,
@@ -75426,6 +76476,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "GE Vernova",
   "date_posted": "2026-10-21",
   "first_seen": "2026-10-22",
@@ -75556,6 +76607,35 @@
   "title": "Energy Engineering Co-op",
   "url": "https://tranetechnologies.wd12.myworkdayjobs.com/en-US/Trane_Technologies_Careers/job/Cincinnati-Ohio/Energy-Engineering-Co-op_JR-13315",
   "work_mode": ""
+ },
+ "459bd6434ff1df3c": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$230,000",
+  "priority": true,
+  "rationale": "Builds and leads a multifunctional engineering department covering service, applications, quality and reliability for a deployed BESS fleet.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Manager, Field Performance Engineering, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6014574004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
  },
  "45a1dcd56ae04f4a": {
   "active": false,
@@ -76208,7 +77288,8 @@
   "first_seen_at": "2026-11-19T22:09:33Z",
   "location": "Remote, USA",
   "locations": [
-   "Remote, USA"
+   "Remote, USA",
+   "United States (Remote)"
   ],
   "pay": "$310,000\u2013$387,000/yr",
   "priority": true,
@@ -76221,9 +77302,9 @@
    "rubric": "4f002b3bf4"
   },
   "seniority_match": true,
-  "source": "indeed",
+  "source": "greenhouse",
   "title": "Field CTO, AI Factory",
-  "url": "https://www.indeed.com/viewjob?jk=e27d60f08ea3c02e",
+  "url": "https://job-boards.greenhouse.io/armada/jobs/5486677008",
   "work_mode": "remote",
   "work_mode_by": "fetch"
  },
@@ -77579,6 +78660,38 @@
   "url": "https://job-boards.greenhouse.io/spacex/jobs/8812058002",
   "work_mode": "remote",
   "work_mode_by": "triage"
+ },
+ "47330b8d8496fe5c": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Energy Vault",
+  "date_posted": "2026-08-14",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Snyder, TX",
+  "locations": [
+   "Snyder, TX"
+  ],
+  "lowscore": true,
+  "pay": "$84,000\u2013$234,000/yr",
+  "priority": false,
+  "rationale": "Mid-level automation engineer programming PLCs and HMIs for gravity storage systems onsite in Texas, junior-to-mid engineering below his target level.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "lever",
+  "title": "Industrial Automation Engineer",
+  "url": "https://jobs.lever.co/EnergyVault/8851eccc-816b-423f-b7f5-224c95f01f8e",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
  },
  "473fd94133b336b0": {
   "active": false,
@@ -80933,6 +82046,35 @@
   "title": "Senior Technical Product Manager \u2013 GW-scale Microgrid Solutions, Morrisville/Raleigh, NC",
   "url": "https://www.indeed.com/viewjob?jk=f43e216c38b3dcd6",
   "work_mode": ""
+ },
+ "4a75059f5d99b9c9": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Torus",
+  "date_posted": "2026-10-05",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Salt Lake City, UT",
+  "locations": [
+   "Salt Lake City, UT"
+  ],
+  "pay": "$110,000-140,000",
+  "priority": true,
+  "rationale": "Hardware project manager coordinating electrical, mechanical, firmware and field teams to ship energy storage systems on schedule; program delivery, not product ownership.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "rippling",
+  "title": "Project Manager (Hardware)",
+  "url": "https://ats.rippling.com/torus/jobs/51d28630-3b66-442e-a826-249dad4d3153",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "4a78927c5e0eaeb0": {
   "active": false,
@@ -84433,6 +85575,7 @@
   "active": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "GE Vernova",
   "date_posted": "2026-10-06",
   "first_seen": "2026-08-31",
@@ -84670,6 +85813,7 @@
   "apply_url_own": false,
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Johnson Controls",
   "date_posted": "2026-10-16",
   "first_seen": "2026-10-16",
@@ -89417,6 +90561,38 @@
   "url": "https://www.indeed.com/viewjob?jk=4661e3b1f65c7216",
   "work_mode": ""
  },
+ "5321eb2a7a0b8265": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Carson City, NV; San Francisco, California, United States",
+  "locations": [
+   "Carson City, NV; San Francisco, California, United States"
+  ],
+  "lowscore": true,
+  "pay": "$145,000",
+  "priority": false,
+  "rationale": "Designs low-voltage controller hardware for BESS power converters used in data centers, a hands-on electrical design engineering role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Electrical Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6223647004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
  "5329c736a4baeeeb": {
   "active": false,
   "band": "misfit",
@@ -91021,7 +92197,8 @@
   "location": "Austin, TX, US",
   "locations": [
    "Austin, TX, US",
-   "Austin, TX, USA"
+   "Austin, TX, USA",
+   "Austin, TX"
   ],
   "pay": "$250,000\u2013$330,000/yr",
   "priority": true,
@@ -91034,9 +92211,9 @@
    "rubric": "64f09306d6"
   },
   "seniority_match": true,
-  "source": "indeed",
+  "source": "ashby",
   "title": "Power Delivery Lead (MV Distribution)",
-  "url": "https://www.indeed.com/viewjob?jk=2bdf8897b4872366",
+  "url": "https://jobs.ashbyhq.com/fluidstack/739ef420-11a1-4a9c-bd63-bcc046518550",
   "work_mode": "onsite",
   "work_mode_by": "tag"
  },
@@ -91102,6 +92279,35 @@
   "url": "https://job-boards.greenhouse.io/sbenergy/jobs/6204347004",
   "work_mode": "",
   "work_mode_by": ""
+ },
+ "54965d1626c66f42": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$162,500",
+  "priority": false,
+  "rationale": "Supply chain manager sourcing solar cell and module commodities for storage and generation products; a procurement specialist role, not product or strategy work.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Staff Global Supply Manager - Solar, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6233449004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
  },
  "54ac9a5ff07c19f3": {
   "apply_url": "https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/requisitions/preview/99911",
@@ -92205,6 +93411,38 @@
   "title": "Sr. P&C Engineer",
   "url": "https://www.indeed.com/viewjob?jk=5b97180943830bf4",
   "work_mode": ""
+ },
+ "55f70e1df75b03aa": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$208K \u2013 $263K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Fire protection engineering research and development for data centers, a specialist engineering role unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Fire Protection Engineer, R&D",
+  "url": "https://jobs.ashbyhq.com/fluidstack/71ebc83c-1afc-49bf-9560-cd06d12ba4ba",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "55f7481290af2425": {
   "band": "weak",
@@ -98336,6 +99574,35 @@
   "url": "https://www.indeed.com/viewjob?jk=da94d1d810068a6e",
   "work_mode": ""
  },
+ "5b9177e694d24d71": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-22",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$186K \u2013 $240K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Development manager role at a GPU cloud operator with minimal description beyond boilerplate; likely site development execution, a plausible but limited fit.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Development Manager",
+  "url": "https://jobs.ashbyhq.com/fluidstack/2d288a96-771e-42e6-acf0-46f7314e3a5c",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "5b942844a004f0fe": {
   "active": true,
   "band": "strong",
@@ -99639,7 +100906,8 @@
   "first_seen_at": "2026-11-29T09:58:47Z",
   "location": "Jackson, MS, USA",
   "locations": [
-   "Jackson, MS, USA"
+   "Jackson, MS, USA",
+   "Indianapolis, IN, USA"
   ],
   "pay": "$133,634\u2013$173,724/yr",
   "priority": true,
@@ -99654,7 +100922,7 @@
   "seniority_match": true,
   "source": "indeed",
   "title": "Senior Commissioning Manager, Portfolio Delivery (Remote)",
-  "url": "https://www.indeed.com/viewjob?jk=c193c56373ba7a2e",
+  "url": "https://www.indeed.com/viewjob?jk=4b0fa613103c57a1",
   "work_mode": "remote",
   "work_mode_by": "fetch"
  },
@@ -100073,6 +101341,38 @@
   "url": "https://www.indeed.com/viewjob?jk=008389eab193a90d",
   "work_mode": "",
   "work_mode_by": ""
+ },
+ "5cfb9e1cd6ac0889": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-24",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": true,
+  "rationale": "Designs and commissions industrial networks for BESS and microgrid sites, a hands-on network engineering role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Network Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6270789004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
  },
  "5d05bed358880b62": {
   "active": false,
@@ -104660,6 +105960,36 @@
   "url": "https://careers.pge.com/job/Auburn-Power-Generation-Project-Controls-Analyst-CA-95602/1437746300/",
   "work_mode": "hybrid"
  },
+ "61f415b7f3d95a09": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "strong",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States",
+   "Carson City, NV"
+  ],
+  "pay": "$160,000",
+  "priority": false,
+  "rationale": "Leads the digital and AI-tooling roadmap for an EPC organization building BESS and solar projects, a senior data and AI product role within energy.",
+  "score": 75,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Digital Transformation Lead, EPC",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5998668004",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "61f4dbe4dfbccb27": {
   "active": false,
   "band": "misfit",
@@ -106981,6 +108311,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Equinix",
   "date_posted": "2026-09-18",
   "first_seen": "2026-10-16",
@@ -108286,6 +109617,38 @@
   "title": "Senior Infrastructure Engineer - Data Center",
   "url": "https://www.indeed.com/viewjob?jk=9c5a249389d70a2c",
   "work_mode": ""
+ },
+ "64d2ae93ad65dc83": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$200K \u2013 $300K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Analyzes IT infrastructure capacity, a data role focused on compute systems rather than energy, below his target level.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "IT Infrastructure Capacity Analyst",
+  "url": "https://jobs.ashbyhq.com/fluidstack/027daffa-5f75-4efa-b294-283876770240",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "64d557df96cea38a": {
   "active": false,
@@ -109911,6 +111274,7 @@
   "apply_url_own": false,
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Hitachi",
   "date_posted": "2026-11-10",
   "first_seen": "2026-11-10",
@@ -110640,6 +112004,35 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "672f2d26fd5d06d0": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$130,000",
+  "priority": true,
+  "rationale": "Owns failure analysis and corrective actions for deployed BESS fleet quality issues, a field quality engineering role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Field Quality Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5835346004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
  "67346b206a2a655a": {
   "apply_url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/20283173",
   "apply_url_own": true,
@@ -111273,6 +112666,35 @@
   "title": "Engineer 2- Physical",
   "url": "https://www.indeed.com/viewjob?jk=a9b6ab10a031182a",
   "work_mode": ""
+ },
+ "67ef0aaf3af13e5a": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Galaxy Digital",
+  "date_posted": "2026-09-25",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Dallas, Texas",
+  "locations": [
+   "Dallas, Texas"
+  ],
+  "pay": "",
+  "priority": false,
+  "rationale": "PMO project manager coordinating cross-functional dependencies across growth, development and power teams at a crypto miner, program delivery rather than product or strategy.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "PMO Project Manager (Growth, Development, Power) ",
+  "url": "https://job-boards.greenhouse.io/galaxydigitalservices/jobs/6208552004",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "67f236d13c3e22b8": {
   "active": true,
@@ -112172,6 +113594,7 @@
   "active": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "ServiceTitan",
   "date_posted": "2026-09-24",
   "first_seen": "2026-09-24",
@@ -112226,6 +113649,35 @@
   "title": "Interconnection Manager",
   "url": "https://www.indeed.com/viewjob?jk=84b113676d8f23c6",
   "work_mode": ""
+ },
+ "68b8f467e757ccd2": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Brookfield",
+  "date_posted": "",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Toronto, Ontario",
+  "locations": [
+   "Toronto, Ontario"
+  ],
+  "pay": "",
+  "priority": false,
+  "rationale": "Director of capital markets at an infrastructure investor with no further description given; a finance-first capital-raising function, not his target track.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "workday",
+  "title": "Director, Capital Markets",
+  "url": "https://brookfield.wd5.myworkdayjobs.com/en-US/brookfield/job/Toronto-Ontario/Director--Capital-Markets_R2053863",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "68bc3cb88cda2eb2": {
   "active": false,
@@ -113516,6 +114968,38 @@
   "work_mode": "hybrid",
   "work_mode_by": "fetch"
  },
+ "69f8218111ca1348": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-20",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": true,
+  "rationale": "Directs structural drafting and CAD standards for BESS and industrial facility construction, a structural design role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Staff EPC Designer, Structural",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6262718004",
+  "work_mode": "hybrid",
+  "work_mode_by": "fetch"
+ },
  "69facc13b0495bff": {
   "active": false,
   "band": "weak",
@@ -114296,7 +115780,8 @@
   "first_seen_at": "2026-10-27T21:28:58Z",
   "location": "Denver, CO, USA",
   "locations": [
-   "Denver, CO, USA"
+   "Denver, CO, USA",
+   "Sterling, VA, USA"
   ],
   "pay": "$260,000\u2013$280,000/yr",
   "priority": false,
@@ -114311,7 +115796,7 @@
   "seniority_match": true,
   "source": "indeed",
   "title": "Vice President, Reliability Management System, NA",
-  "url": "https://www.indeed.com/viewjob?jk=1045efb08da129f9",
+  "url": "https://www.indeed.com/viewjob?jk=91b5ae4579398976",
   "work_mode": "hybrid",
   "work_mode_by": "fetch"
  },
@@ -115650,6 +117135,38 @@
   "title": "Pile Install Superintendent, SDI Services",
   "url": "https://www.indeed.com/viewjob?jk=efd5c7333ea5d265",
   "work_mode": ""
+ },
+ "6c25ae622036dc2f": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-12",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$210K \u2013 $270K",
+  "priority": false,
+  "rationale": "Controls and firmware engineer for power electronics, embedded controls engineering explicitly outside his skillset.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Controls and Firmware Engineer, Power Electronics",
+  "url": "https://jobs.ashbyhq.com/fluidstack/2ad45104-0c05-45e9-9d76-3c38b2ea623d",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "6c457b80557109a8": {
   "active": false,
@@ -117885,6 +119402,35 @@
   "url": "https://www.indeed.com/viewjob?jk=e981fe5f418cee5b",
   "work_mode": ""
  },
+ "6e5d0acfd4033e93": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$190,000",
+  "priority": true,
+  "rationale": "Owns design and engineering coordination for BESS construction and infrastructure projects through an EPC team, a construction design management role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Staff BESS Design Manager, EPC",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6008364004",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "6e63aca7c10b7652": {
   "active": false,
   "band": "possible",
@@ -118541,7 +120087,8 @@
   "first_seen_at": "2026-10-08T20:00:19Z",
   "location": "Austin, TX, USA",
   "locations": [
-   "Austin, TX, USA"
+   "Austin, TX, USA",
+   "Austin, TX"
   ],
   "pay": "$250,000\u2013$330,000/yr",
   "priority": true,
@@ -118554,9 +120101,9 @@
    "rubric": "64f09306d6"
   },
   "seniority_match": true,
-  "source": "indeed",
+  "source": "ashby",
   "title": "Plant Controls Lead (EMS/PPC)",
-  "url": "https://www.indeed.com/viewjob?jk=c742a7f37dd39744",
+  "url": "https://jobs.ashbyhq.com/fluidstack/ac945197-00f5-421b-9515-07799cbbf447",
   "work_mode": "onsite",
   "work_mode_by": "tag"
  },
@@ -121320,6 +122867,7 @@
   "active": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Wood Mackenzie",
   "date_posted": "",
   "first_seen": "2026-09-14",
@@ -121883,6 +123431,35 @@
   "url": "https://jobs.lever.co/intersect/6df8abf2-9ff6-438a-b1f5-85970a94e29b",
   "work_mode": "remote",
   "work_mode_by": "fetch"
+ },
+ "7187a58c42f896a4": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-04",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "New York, NY",
+  "locations": [
+   "New York, NY"
+  ],
+  "pay": "$200K \u2013 $300K",
+  "priority": false,
+  "rationale": "Leads strategic land, power and financing transactions for data center sites, a deal-execution leadership role rather than product or strategy.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Strategic Transactions Lead",
+  "url": "https://jobs.ashbyhq.com/fluidstack/ff88dfc6-7a68-4113-bd76-de745e9a6b3d",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "718effd9d31bef70": {
   "active": false,
@@ -123574,6 +125151,38 @@
   "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-CA-Remote/Senior-AI-Solutions-Architect---Materials-Science-and-Chemistry_JR2023181",
   "work_mode": ""
  },
+ "731d7e394767eeab": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Armada",
+  "date_posted": "2026-10-23",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "United States (Remote)",
+  "locations": [
+   "United States (Remote)"
+  ],
+  "lowscore": true,
+  "pay": "$130,800 - $163,500",
+  "priority": false,
+  "rationale": "Owns constructability review and build playbooks for modular data center deployments, a hands-on construction engineering role, not product or strategy.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Data Center Constructability Engineer",
+  "url": "https://job-boards.greenhouse.io/armada/jobs/5409777008",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "7323a790ec91c91c": {
   "active": false,
   "band": "weak",
@@ -124044,6 +125653,35 @@
   "title": "Energy & Project Finance Associate Attorney",
   "url": "https://www.indeed.com/viewjob?jk=0aa568d73eb27c43",
   "work_mode": "hybrid"
+ },
+ "7396087ad11f62b5": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-20",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$155K \u2013 $200K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Technical program manager for R&D at a GPU cloud operator, working on-site across labs, construction areas and data halls; physical program delivery, not product or strategy.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Technical Program Manager, R&D",
+  "url": "https://jobs.ashbyhq.com/fluidstack/1c3617df-e4cf-4749-8110-290edf842284",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
  },
  "7398ca4e0744e734": {
   "active": false,
@@ -127157,6 +128795,38 @@
   "work_mode": "remote",
   "work_mode_by": "fetch"
  },
+ "764e1a6fddb2aa14": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-09-10",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$210K \u2013 $260K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Structural engineer for data center thermofluids equipment, pure structural design work unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Structural Engineer, Thermofluids",
+  "url": "https://jobs.ashbyhq.com/fluidstack/0dc859cd-6db8-48d5-97ce-effee7fa57bc",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "764f462c5d5d98d1": {
   "active": false,
   "band": "possible",
@@ -128236,8 +129906,8 @@
   },
   "seniority_match": true,
   "source": "phenom",
-  "title": "Development Program Manager (Data Center Construction MEPR)",
-  "url": "https://careers.qtsdatacenters.com/us/en/job/R2026-2371",
+  "title": "Development Program Manager (Data Center Construction Development Schedule Management)",
+  "url": "https://careers.qtsdatacenters.com/us/en/job/R2026-0804",
   "work_mode": ""
  },
  "776ebe4eef48b6e3": {
@@ -128620,6 +130290,7 @@
   "apply_url": "",
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Talen Energy",
   "date_posted": "2026-09-28",
   "first_seen": "2026-09-25",
@@ -128682,7 +130353,8 @@
   "first_seen_at": "2026-10-03T18:03:03Z",
   "location": "San Francisco, CA, US",
   "locations": [
-   "San Francisco, CA, US"
+   "San Francisco, CA, US",
+   "San Francisco, CA"
   ],
   "pay": "$224,000\u2013$300,000/yr",
   "priority": false,
@@ -128695,9 +130367,9 @@
    "rubric": "0430967658"
   },
   "seniority_match": false,
-  "source": "indeed",
+  "source": "ashby",
   "title": "Product Engineer, Infrastructure Development & Delivery",
-  "url": "https://www.indeed.com/viewjob?jk=b65a55a98745c34e",
+  "url": "https://jobs.ashbyhq.com/fluidstack/b1f04ac9-e0a0-430c-a77b-41ff56dd643a",
   "work_mode": "onsite"
  },
  "77b81d68425c3334": {
@@ -129763,6 +131435,38 @@
   "title": "Principal Data Center Design Manager",
   "url": "https://www.indeed.com/viewjob?jk=61ac645c4c5d7144",
   "work_mode": ""
+ },
+ "78946e0467331470": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": false,
+  "rationale": "Entry-level production associate assembling energy storage stalls on a factory floor, a manufacturing trade role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "greenhouse",
+  "title": "Production Associate, Energy",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6252097004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
  },
  "789f349a6073a0c8": {
   "active": false,
@@ -135735,7 +137439,8 @@
   "first_seen_at": "2026-11-29T09:58:47Z",
   "location": "New Albany, OH, USA",
   "locations": [
-   "New Albany, OH, USA"
+   "New Albany, OH, USA",
+   "Roanoke, VA, USA"
   ],
   "pay": "$160,434\u2013$208,566/yr",
   "priority": false,
@@ -135750,7 +137455,7 @@
   "seniority_match": true,
   "source": "indeed",
   "title": "Manager, Transmission System Operations Engineering - East (AP/KY)",
-  "url": "https://www.indeed.com/viewjob?jk=ee6a67f4e92331b7",
+  "url": "https://www.indeed.com/viewjob?jk=2de2262930363964",
   "work_mode": "",
   "work_mode_by": ""
  },
@@ -138306,7 +140011,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
-  "closed_notified": "2026-11-27",
+  "closed_notified": "2026-11-29",
   "company": "QTS",
   "date_posted": "2026-11-03",
   "first_seen": "2026-11-03",
@@ -138406,6 +140111,38 @@
   "url": "https://fluenceenergy.wd12.myworkdayjobs.com/en-US/fluenceenergy-jobs/job/United-Kingdom---Remote/Senior-Project-Manager-BESS_JR101485",
   "work_mode": "remote",
   "work_mode_by": "triage"
+ },
+ "80834c20de6d6533": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-12",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$210K \u2013 $270K",
+  "priority": false,
+  "rationale": "Power electronics engineer designing SiC DC-DC converters at the bench, hands-on hardware engineering unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Power Electronics Engineer",
+  "url": "https://jobs.ashbyhq.com/fluidstack/82d74d52-dd23-4c90-92b4-2a67f064969f",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "808596be1e55aecc": {
   "active": false,
@@ -141393,6 +143130,35 @@
   "title": "Solar PV Project Engineer, Senior or Staff",
   "url": "https://www.indeed.com/viewjob?jk=965896097c839c65",
   "work_mode": "onsite"
+ },
+ "839b30672c6b5be5": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-06-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$155K \u2013 $200K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Runs utility-scale solar-plus-storage project construction from notice to proceed through commercial operation, a construction-delivery project management role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Solar Project Manager",
+  "url": "https://jobs.ashbyhq.com/fluidstack/b88b8359-5c67-4302-964a-d7c7fe54a814",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "839c917827c94937": {
   "active": false,
@@ -145333,6 +147099,38 @@
   "url": "https://bloomenergy.wd1.myworkdayjobs.com/en-US/BloomEnergyCareers/job/Newark-Delaware/Senior-Energy-Transition-Champion_JR-19241",
   "work_mode": ""
  },
+ "86e33f8a4f8c58fa": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-08",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Lubbock, TX",
+  "locations": [
+   "Lubbock, TX"
+  ],
+  "lowscore": true,
+  "pay": "$202K \u2013 $258K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Hands-on electrical operations and commissioning for data center electrical systems, a field technician-level role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Staff Electrical Operator",
+  "url": "https://jobs.ashbyhq.com/fluidstack/7448b2b4-1c3a-451e-8b8e-01d60fac58e9",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "86e5af5978fd27df": {
   "active": false,
   "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3427&rx_jobId=200691134-2903-en-US&rx_url=https%3A%2F%2Fjobs.apple.com%2Fen-us%2Fdetails%2F200691134-2903%3Fboard_id%3DJB001%26rx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D122365%26rx_id%3D4d7ead35-d7fe-11f1-a2d6-0328b4b5feb8%26rx_job%3D200691134-2903-en-US%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261105T200433Z%26rx_vp%3Dcpc",
@@ -145396,6 +147194,35 @@
   "title": "Solar Project Engineer",
   "url": "https://www.indeed.com/viewjob?jk=b8110401ecd32c1a",
   "work_mode": "hybrid",
+  "work_mode_by": "fetch"
+ },
+ "8709eb983c058b86": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Armada",
+  "date_posted": "2026-11-23",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Norway (Remote)",
+  "locations": [
+   "Norway (Remote)"
+  ],
+  "pay": "",
+  "priority": false,
+  "rationale": "Senior technical program manager coordinating hardware, IT and construction workstreams for data center build projects, remote from Norway; program delivery, not product or strategy.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Technical Program Manager",
+  "url": "https://job-boards.greenhouse.io/armada/jobs/5486107008",
+  "work_mode": "remote",
   "work_mode_by": "fetch"
  },
  "870cf5715a0c7a5b": {
@@ -148782,6 +150609,38 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "8a4620d6dd3b77ec": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Energy Vault",
+  "date_posted": "2026-09-28",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Westlake Village, CA",
+  "locations": [
+   "Westlake Village, CA"
+  ],
+  "lowscore": true,
+  "pay": "$154,000\u2013$246,000/yr",
+  "priority": true,
+  "rationale": "Individual-contributor sales role closing BESS and data center deals against revenue and MWh quotas, quota-carrying sales unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Director, Sales",
+  "url": "https://jobs.lever.co/EnergyVault/db0a35e5-8110-4093-864f-302ea7c4b073",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "8a4ac99839b0c0ea": {
   "active": false,
   "band": "misfit",
@@ -151256,6 +153115,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Johnson Controls",
   "date_posted": "2026-10-21",
   "first_seen": "2026-10-21",
@@ -152786,6 +154646,38 @@
   "title": "Principal Electrical Engineer",
   "url": "https://bloomenergy.wd1.myworkdayjobs.com/en-US/BloomEnergyCareers/job/San-Jose-California/Principal-Electrical-Engineer_JR-24297",
   "work_mode": "remote"
+ },
+ "8e53d1bb8f184310": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Energy Vault",
+  "date_posted": "2026-07-24",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Westlake Village, CA",
+  "locations": [
+   "Westlake Village, CA"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": true,
+  "rationale": "Individual-contributor sales role carrying revenue and MWh quotas for storage and data center deals, a sales function he hasn't held.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "VP, Sales",
+  "url": "https://jobs.lever.co/EnergyVault/73d943f9-f0d7-4f96-b4b4-e5b8dd228f0c",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "8e5a4352df0f2e5e": {
   "active": false,
@@ -156881,6 +158773,35 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "91d7bb43cb78357a": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, CA",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "pay": "$176K \u2013 $224K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Manages forecasting of data center capacity needs, a data-driven planning role within the data center industry.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Data Center Forecasting Manager",
+  "url": "https://jobs.ashbyhq.com/fluidstack/3603279e-27c9-4a6e-9e7c-c48fc907d1b6",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "91d8d2e68aa246a3": {
   "active": false,
   "band": "misfit",
@@ -157585,7 +159506,8 @@
   "locations": [
    "Springfield, IL, USA",
    "Baton Rouge, LA, USA",
-   "Pierre, SD, USA"
+   "Pierre, SD, USA",
+   "Topeka, KS, USA"
   ],
   "pay": "$110,837\u2013$138,547/yr",
   "priority": true,
@@ -157600,7 +159522,7 @@
   "seniority_match": true,
   "source": "indeed",
   "title": "HV Preconstruction Project Manager (Remote)",
-  "url": "https://www.indeed.com/viewjob?jk=dd3147abd1d226a6",
+  "url": "https://www.indeed.com/viewjob?jk=2beabdf26db71aea",
   "work_mode": "remote"
  },
  "92831fdb696ac4f0": {
@@ -159436,6 +161358,35 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "94369dab300be31e": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Energy Vault",
+  "date_posted": "2026-11-03",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Switzerland (Remote)",
+  "locations": [
+   "Switzerland (Remote)"
+  ],
+  "pay": "",
+  "priority": false,
+  "rationale": "Remote project manager for battery storage systems based in Switzerland, program delivery requiring the local market rather than his target function.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Projektmanager Batteriespeichersysteme",
+  "url": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "9440b5694e74753a": {
   "active": false,
   "apply_url": "https://grnh.se/j0bwwyq67us",
@@ -160046,6 +161997,38 @@
   "title": "Training Coordinator, Data Center Manufacturing",
   "url": "https://www.indeed.com/viewjob?jk=7af88df31078052d",
   "work_mode": ""
+ },
+ "94d6bfdbf53cc71c": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, CA",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "lowscore": true,
+  "pay": "$173K \u2013 $279K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Facilities production engineering for data centers, a hands-on operations role unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Production Engineer, Facilities",
+  "url": "https://jobs.ashbyhq.com/fluidstack/6e705aa9-fb62-4ecf-a86d-67bb900fba5b",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "94d9c13f5da864ed": {
   "apply_url": "https://recruiting2.ultipro.com/JSA1000AC/JobBoard/02c4b8e2-ad04-4c29-a3e2-af8b5a7b8ee2/OpportunityDetail?opportunityId=8f1d25e2-9a40-4a69-9914-bc7f70e0696c&postingId=8610b164-3923-4bc4-a73a-f17485c7cd56",
@@ -160845,6 +162828,35 @@
   "url": "https://www.indeed.com/viewjob?jk=a882f46381dcb91c",
   "work_mode": "",
   "work_mode_by": ""
+ },
+ "95c1fc19d1922bdd": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$167,500",
+  "priority": true,
+  "rationale": "Field engineer bridging BESS product design and field deployment to improve installability and serviceability; hands-on validation engineering, not product management.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Staff Field Applications Engineer",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6219598004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
  },
  "95c7113ed1a30b12": {
   "active": false,
@@ -162257,6 +164269,35 @@
   "url": "https://jobs.ashbyhq.com/formenergy/c413eb3d-fc7e-4602-8119-9c0788c3ea88",
   "work_mode": "hybrid"
  },
+ "971e08ae336243a0": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Energy Vault",
+  "date_posted": "2026-10-15",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "United States",
+  "locations": [
+   "United States"
+  ],
+  "pay": "",
+  "priority": true,
+  "rationale": "Leads global cost estimation for BESS and data center EPC proposals, a construction-estimating specialty outside his product or strategy focus.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Senior Manager, EPC Estimation",
+  "url": "https://jobs.lever.co/EnergyVault/8d69d566-e002-43ac-ba07-82672fcc6b67",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "9732dda1ca0454d2": {
   "active": false,
   "band": "misfit",
@@ -163234,6 +165275,38 @@
   "url": "https://www.indeed.com/viewjob?jk=a9756db87322b1ad",
   "work_mode": "remote"
  },
+ "97e94a29acd41d44": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Energy Vault",
+  "date_posted": "2026-10-14",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Westlake Village, CA",
+  "locations": [
+   "Westlake Village, CA"
+  ],
+  "lowscore": true,
+  "pay": "$104,000\u2013$166,000/yr",
+  "priority": false,
+  "rationale": "Project accounting manager overseeing financial reporting across BESS project lifecycles, a finance function unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Project Accounting Manager",
+  "url": "https://jobs.lever.co/EnergyVault/951e4eb8-d588-4e18-af8f-8fa0a6a0fc7e",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "97efdeb5ac66ba9e": {
   "active": false,
   "band": "weak",
@@ -164086,6 +166159,35 @@
   "url": "https://www.indeed.com/viewjob?jk=08a4dfc1b7ad038d",
   "work_mode": ""
  },
+ "9907c721c9e6224e": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-23",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$320K \u2013 $400K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Leads a mechanical engineering R&D team for data center hardware, a specialist engineering leadership role outside his domain.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Mechanical Engineer, R&D Team Lead",
+  "url": "https://jobs.ashbyhq.com/fluidstack/856a57d3-cd1d-44e0-8776-ac4ebb2ad28b",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "99240535be33c308": {
   "active": false,
   "band": "misfit",
@@ -164878,6 +166980,38 @@
   "title": "Specialist I, Equipment",
   "url": "https://www.indeed.com/viewjob?jk=d74f1ff0b7e4a08b",
   "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
+ "99f6d24debd0a680": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-20",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": true,
+  "rationale": "Structural engineer leading BESS foundation and industrial facility design from concept through construction; pure structural design engineering, not product or strategy work.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "greenhouse",
+  "title": "Staff EPC Structural Engineer",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6262719004",
+  "work_mode": "hybrid",
   "work_mode_by": "fetch"
  },
  "99faddbc5c31bf9b": {
@@ -166877,6 +169011,35 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "9c05b617d3de1633": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "strong",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-24",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$274K \u2013 $357K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Owns large-load utility interconnection, tariff-based power cost modeling and cross-functional energy decisions for new data center sites, a senior energy strategy role.",
+  "score": 75,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Energy Lead",
+  "url": "https://jobs.ashbyhq.com/fluidstack/5d6794ab-c7c0-4a23-8c14-1645d4672448",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "9c0c641174b83d92": {
   "active": false,
   "apply_url": "",
@@ -167636,6 +169799,35 @@
   "url": "https://gevernova.wd5.myworkdayjobs.com/en-US/Vernova_ExternalSite/job/Niskayuna/Advanced-Program-Manager_R5054280-2",
   "work_mode": ""
  },
+ "9c7b750632ec4d69": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "New York, NY",
+  "locations": [
+   "New York, NY"
+  ],
+  "pay": "$200K \u2013 $300K",
+  "priority": false,
+  "rationale": "Leads data center lease negotiations with landlords, translating power and cooling needs into lease terms, real-estate deal-lead work rather than energy strategy.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Strategic Negotiator",
+  "url": "https://jobs.ashbyhq.com/fluidstack/78e4a076-9c2b-451b-b9f3-721e1fe2824d",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "9c85318f2c007c2f": {
   "active": false,
   "band": "possible",
@@ -168203,6 +170395,35 @@
   "title": "Site Operations Lead",
   "url": "https://job-boards.greenhouse.io/sbenergy/jobs/5979555004",
   "work_mode": "hybrid"
+ },
+ "9cf6a924d2082788": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-23",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$125,000",
+  "priority": false,
+  "rationale": "Leads mechanical design of a new high-power electromechanical product from concept through manufacturing scale-up, a hands-on mechanical engineering role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Mechanical Design Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5835808004",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "9cfd17ad4addca77": {
   "apply_url": "https://careers-lspower.icims.com/jobs/1961/job?utm_source=indeed_integration&iis=Job%20Board&iisn=Indeed&indeed-apply-token=73a2d2b2a8d6d5c0a62696875eaebd669103652d3f0c2cd5445d3e66b1592b0f",
@@ -169965,6 +172186,38 @@
   "title": "Process Engineer (Deployments)",
   "url": "https://jobs.ashbyhq.com/base-power/41b61c4d-8ad1-4d34-ba83-0c9a8b55b0b9",
   "work_mode": ""
+ },
+ "9e53450a43c01cc3": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "lowscore": true,
+  "pay": "$152,000",
+  "priority": true,
+  "rationale": "Hands-on engineer reverse-engineering OEM battery management systems and validating state-estimation algorithms for second-life BESS packs, deep embedded engineering.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Battery Software & Controls Integration Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6238340004",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
  },
  "9e5673b0c339c366": {
   "apply_url": "https://careers.lightsourcebp.com/job/Denver-Manager%2C-Electrical-Engineering-CO-80002/1373148657/",
@@ -172067,6 +174320,38 @@
   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5390791008",
   "work_mode": "hybrid"
  },
+ "a0036ee694fefede": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-09-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Buffalo, NY",
+  "locations": [
+   "Buffalo, NY"
+  ],
+  "lowscore": true,
+  "pay": "$155K \u2013 $185K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Health, safety and environment engineering on active construction sites, a field-based safety specialist role unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "HSE Engineer",
+  "url": "https://jobs.ashbyhq.com/fluidstack/eb0ebe80-9abd-4c51-921a-2184a5dffe8a",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "a00a0b66ea1f028f": {
   "active": false,
   "apply_url": "https://recruiting2.ultipro.com/ADB1000ADBC/JobBoard/41648143-db27-4906-836e-7f9a417d1a19/OpportunityDetail?opportunityId=582bbd3a-2842-4922-9530-61883aee43b7&postingId=f514c17a-bf85-4901-8221-9fbcdb2e2c83",
@@ -172344,6 +174629,35 @@
   "url": "https://www.indeed.com/viewjob?jk=096fe4de8cebdb32",
   "work_mode": "remote"
  },
+ "a02189f6d1f3c14e": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$222,000",
+  "priority": true,
+  "rationale": "Leads a team building embedded firmware and control software for BESS power electronics, a deep technical engineering leadership role.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Manager, Power Electronics Controls and Software",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6242474004",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "a026ad1c3a805389": {
   "active": false,
   "band": "weak",
@@ -172526,6 +174840,7 @@
   "active": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "NVIDIA",
   "date_posted": "2026-11-09",
   "first_seen": "2026-08-28",
@@ -173586,6 +175901,38 @@
   "url": "https://www.indeed.com/viewjob?jk=93e03ba5dee9cac3",
   "work_mode": ""
  },
+ "a168df4aeaba22e9": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-05",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$183K \u2013 $222K",
+  "priority": true,
+  "rationale": "Senior manager overseeing corporate health programs, an HR/benefits function unrelated to energy or product work.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Senior Manager, Corporate Health",
+  "url": "https://jobs.ashbyhq.com/fluidstack/5abefff8-bf2b-4167-b8aa-23d08899d1b5",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "a170687ffeaa7ca9": {
   "active": false,
   "band": "misfit",
@@ -174589,6 +176936,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Wood Mackenzie",
   "date_posted": "2026-10-07",
   "first_seen": "2026-10-07",
@@ -177068,6 +179416,38 @@
   "title": "Senior Manager, Critical Operations",
   "url": "https://qtsdatacenters.wd5.myworkdayjobs.com/en-US/qts/job/York-SC/Senior-Manager--Critical-Operations_R2026-1943-2",
   "work_mode": "remote"
+ },
+ "a4e24e665a51dbd3": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Mavria",
+  "date_posted": "2026-11-09",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "The Woodlands, TX",
+  "locations": [
+   "The Woodlands, TX"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": false,
+  "rationale": "Electrical engineer defining MV/LV distribution and switchgear design for modular data center power modules; mid-level design engineering, not product or strategy scope.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Electrical Engineer",
+  "url": "https://jobs.ashbyhq.com/mavria/ee4eadbd-c020-4a6e-b044-c7e172a4c89c",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "a4e8a173ae058da1": {
   "active": false,
@@ -182631,6 +185011,35 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "a9a527cb633cb4be": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Redwood Materials",
+  "date_posted": "2026-10-30",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$162,500",
+  "priority": false,
+  "rationale": "Develops multiphysics and techno-economic models driving design decisions for a new energy storage system, a technical modeling engineering role.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Sr. System Modeling Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5737110004",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "a9a66a1eda7b23ea": {
   "active": false,
   "band": "misfit",
@@ -185882,6 +188291,7 @@
   "apply_url": "https://xcelenergy.wd1.myworkdayjobs.com/External/job/Maple-Grove-MN-55369/Distribution-Planning-Engineer--Entry--Staff--Senior--or-Principal-_JR115782",
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Xcel Energy",
   "date_posted": "2026-08-20",
   "first_seen": "2026-08-21",
@@ -187657,6 +190067,35 @@
   "url": "https://jobs.ashbyhq.com/formenergy/482f7f70-0862-4e32-8506-24f89d5d6f23",
   "work_mode": "onsite"
  },
+ "ae3e85fbd5bd3281": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV"
+  ],
+  "pay": "",
+  "priority": false,
+  "rationale": "Senior operations program manager running procurement, training and continuous improvement for a battery materials plant; manufacturing operations delivery, not energy strategy.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Operations Program Manager",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6139223004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
  "ae40333abbb1fd24": {
   "active": false,
   "band": "weak",
@@ -188795,6 +191234,35 @@
   "url": "https://job-boards.greenhouse.io/spacex/jobs/8687953002",
   "work_mode": ""
  },
+ "af44894f12a802ef": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$165,000",
+  "priority": false,
+  "rationale": "Leads system-level requirements and architecture integration for a new BESS product, a deep technical systems engineering role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Systems Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6007517004",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "af4f1653d0e7b7db": {
   "active": false,
   "apply_url": "https://careers-edf-re.icims.com/jobs/5176/job",
@@ -189663,6 +192131,38 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "b005a60250a4829d": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-02",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$144K \u2013 $189K",
+  "priority": true,
+  "rationale": "Civil design drafting for data center capacity delivery, a junior technical design role below his target level.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Civil Designer, Capacity Delivery",
+  "url": "https://jobs.ashbyhq.com/fluidstack/f2d9b5d9-ebf3-4f9a-bf6b-5d22533b9194",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "b00fb775869537e6": {
   "band": "weak",
   "company": "Mortenson Construction",
@@ -190084,6 +192584,35 @@
   "url": "https://careers.amd.com/careers-home/jobs/77008?lang=en-us",
   "work_mode": ""
  },
+ "b08d9124e0c61051": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-05",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$208K \u2013 $263K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Oversees design workstreams on active data center construction sites, a field-based construction design role far from his background.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Design Manager",
+  "url": "https://jobs.ashbyhq.com/fluidstack/f6edfeee-b79b-49ec-b30f-6fa6edb83582",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "b09740e5af4d3dab": {
   "apply_url": "https://jobs.ashbyhq.com/transgrid-energy/ad4bea03-8163-4a15-a48a-480dd9ca2fba?utm_source=MqX9elXXvV",
   "apply_url_own": true,
@@ -190308,6 +192837,38 @@
   "title": "Network Engineer, AI Infrastructure (Starshield)",
   "url": "https://job-boards.greenhouse.io/spacex/jobs/8808184002",
   "work_mode": ""
+ },
+ "b0c44e8fe7ab623e": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Armada",
+  "date_posted": "2026-11-19",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Australia (Remote)",
+  "locations": [
+   "Australia (Remote)"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": false,
+  "rationale": "On-site construction manager driving a modular data center through installation and commissioning to ready-for-service, a field construction role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Data Center Construction Manager",
+  "url": "https://job-boards.greenhouse.io/armada/jobs/5471171008",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "b0cc3c694f70badd": {
   "active": false,
@@ -191988,6 +194549,38 @@
   "source": "ashby",
   "title": "Infrastructure Design Engineer",
   "url": "https://jobs.ashbyhq.com/crusoe/3dffdca3-5f70-4857-aa5f-225c89fae144"
+ },
+ "b304a9f7ca00f152": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-09-10",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, CA",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "lowscore": true,
+  "pay": "$224K \u2013 $300K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Builds commissioning and construction-tracking software for data center infrastructure delivery, a hands-on software engineering role, not product or strategy.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Decision Engineer, Infrastructure Development & Delivery",
+  "url": "https://jobs.ashbyhq.com/fluidstack/4d9e6d9f-d1f5-4e56-b743-a0f082fb7217",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "b30631e7a422c802": {
   "active": false,
@@ -193732,6 +196325,37 @@
   "url": "https://www.indeed.com/viewjob?jk=a033e974ad58b998",
   "work_mode": "onsite"
  },
+ "b4d7d7a986915009": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV",
+   "San Francisco, California, United States",
+   "Carson City, NV"
+  ],
+  "pay": "$190,000",
+  "priority": true,
+  "rationale": "Leads electrical design and interconnection studies for utility-scale BESS projects, a deep technical design engineering role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Staff BESS Electrical Design Engineer, EPC",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5991855004",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "b4dd21e93a7b1113": {
   "active": false,
   "band": "misfit",
@@ -195194,6 +197818,35 @@
   "url": "https://www.indeed.com/viewjob?jk=c72ee3dbe756362d",
   "work_mode": ""
  },
+ "b653a7f2bcf3d50d": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Armada",
+  "date_posted": "2026-10-23",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Bellevue Office, Sunset Corporate Campus",
+  "locations": [
+   "Bellevue Office, Sunset Corporate Campus"
+  ],
+  "pay": "$239,920",
+  "priority": false,
+  "rationale": "Executive owner of data center facility operations, capacity planning and workforce readiness across a modular data center fleet, an operations leadership role.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Vice President, Data Center Operations",
+  "url": "https://job-boards.greenhouse.io/armada/jobs/5400287008",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "b653bcacf17af1e0": {
   "active": false,
   "band": "weak",
@@ -195545,6 +198198,38 @@
   "url": "https://www.indeed.com/viewjob?jk=1aab120faa39b908",
   "work_mode": ""
  },
+ "b69dbfca1aac81a5": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Energy Vault",
+  "date_posted": "2026-11-13",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Melbourne, VIC",
+  "locations": [
+   "Melbourne, VIC"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": false,
+  "rationale": "Administrative assistant supporting APAC HR and operations leadership, a support role far below his target level.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "lever",
+  "title": "Administrative Assistant",
+  "url": "https://jobs.lever.co/EnergyVault/0ca92121-e881-4617-b2cb-c64d685f38d9",
+  "work_mode": "hybrid",
+  "work_mode_by": "fetch"
+ },
  "b6bdd993c9585b23": {
   "active": false,
   "apply_url": "",
@@ -195752,6 +198437,35 @@
   "title": "Analyst, Investments (Energy)",
   "url": "https://brookfield.wd5.myworkdayjobs.com/en-US/brookfield/job/So-Paulo-So-Paulo-Brazil/Analyst--Investments--Energy-_R2049725",
   "work_mode": ""
+ },
+ "b6fc3bcbd133468a": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$210K \u2013 $300K",
+  "priority": true,
+  "rationale": "Designs HV and MV substations from one-line through utility review and energization, a deep technical electrical design specialty.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Electrical Engineer, Substation Design R&D",
+  "url": "https://jobs.ashbyhq.com/fluidstack/94d86c46-5bb4-4e1d-8ad4-c66773eb21b7",
+  "work_mode": "hybrid",
+  "work_mode_by": "fetch"
  },
  "b6fd57601728ba39": {
   "active": false,
@@ -196887,6 +199601,35 @@
   "title": "Shipping and Receiving Clerk",
   "url": "https://www.indeed.com/viewjob?jk=cdf21075421fae9b",
   "work_mode": "onsite"
+ },
+ "b7d45ffc4c515dd4": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Energy Vault",
+  "date_posted": "2026-09-10",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Japan",
+  "locations": [
+   "Japan"
+  ],
+  "pay": "",
+  "priority": true,
+  "rationale": "Manages BESS project execution and design in Japan, a field engineering role far from his product or strategy focus.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Senior Project Engineer \u2013 Japan",
+  "url": "https://jobs.lever.co/EnergyVault/876410fe-1d3f-417e-93d2-f5c0fa83b70a",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "b7d6c5a98ddf0440": {
   "active": false,
@@ -199026,7 +201769,7 @@
   "work_mode_by": ""
  },
  "b9d7e9727e06903c": {
-  "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3239&rx_jobId=a1KiE0000004uwTUAQ_1001&rx_url=https%3A%2F%2Fwww.metacareers.com%2Fjobs%2F1479650870757468%2F%3Frx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D187943%26rx_id%3D1a441d96-e8ed-11f1-b10b-77c66a094aba%26rx_job%3Da1KiE0000004uwTUAQ_1001%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261129T100404Z%26rx_vp%3Dcpc%26utm_campaign%3DJob%252Bboard%26utm_medium%3Djobs%26utm_source%3Dindeedorganic",
+  "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3239&rx_jobId=a1KiE0000004uwTUAQ_1001&rx_url=https%3A%2F%2Fwww.metacareers.com%2Fjobs%2F1479650870757468%2F%3Frx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D187943%26rx_id%3D1a441d96-e8ed-11f1-b10b-77c66a094aba%26rx_job%3Da1KiE0000004uwTUAQ_1001%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261129T200406Z%26rx_vp%3Dcpc%26utm_campaign%3DJob%252Bboard%26utm_medium%3Djobs%26utm_source%3Dindeedorganic",
   "apply_url_own": true,
   "band": "weak",
   "company": "Meta",
@@ -200171,7 +202914,7 @@
   "work_mode": ""
  },
  "bb60a6d3d066187e": {
-  "apply_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/349625",
+  "apply_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/351616",
   "apply_url_own": true,
   "band": "possible",
   "company": "Oracle",
@@ -201390,10 +204133,43 @@
   "url": "https://www.indeed.com/viewjob?jk=3c946a644a768bfc",
   "work_mode": "onsite"
  },
+ "bc9e4d8b5e028a1e": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Barber Lake, TX",
+  "locations": [
+   "Barber Lake, TX"
+  ],
+  "lowscore": true,
+  "pay": "$147K \u2013 $182K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Hands-on IT engineering at a data center site, a field-level technical role below his target seniority.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "IT Engineer, Data Center",
+  "url": "https://jobs.ashbyhq.com/fluidstack/ac7b19a6-abbe-4f60-8421-7658cb3cb6ef",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "bca156cfdef03bf5": {
   "active": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Vantage Data Centers",
   "date_posted": "2026-11-11",
   "first_seen": "2026-09-14",
@@ -201424,6 +204200,7 @@
   "apply_url_own": false,
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Eversource Energy",
   "date_posted": "2026-10-14",
   "first_seen": "2026-10-14",
@@ -201448,6 +204225,38 @@
   "url": "https://eversource.wd1.myworkdayjobs.com/en-US/ExternalSite/job/Berlin-CT/Lead-Engineer--Grid-Operations-Technology--Hybrid-Schedule--_R-032113",
   "work_mode": "hybrid",
   "work_mode_by": "triage"
+ },
+ "bcbef4a463ac7449": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Armada",
+  "date_posted": "2026-10-30",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "United States (Remote)",
+  "locations": [
+   "United States (Remote)"
+  ],
+  "lowscore": true,
+  "pay": "$157,596 - $196,995",
+  "priority": true,
+  "rationale": "Hands-on senior engineer building the commissioning program for modular AI data centers from factory test through site handover.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Data Center Commissioning Engineer",
+  "url": "https://job-boards.greenhouse.io/armada/jobs/5458611008",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "bcc74f7bc0fad082": {
   "active": false,
@@ -201574,6 +204383,7 @@
   "apply_url": "",
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Eversource Energy",
   "date_posted": "2026-09-18",
   "first_seen": "2026-09-25",
@@ -205568,6 +208378,38 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "c02ebd8621fb985d": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "lowscore": true,
+  "pay": "$130,000",
+  "priority": true,
+  "rationale": "Owns technical escalation and root-cause diagnostics for deployed BESS systems, a field service engineering role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Service Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5823618004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
  "c0316132560018f1": {
   "active": false,
   "band": "misfit",
@@ -207101,6 +209943,35 @@
   "url": "https://www.edisoncareers.com/job/23767768/outage-management-communications-senior-specialist-irwindale-ca/",
   "work_mode": "hybrid"
  },
+ "c1e45b6e56f99ec6": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-11",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Lubbock, TX",
+  "locations": [
+   "Lubbock, TX"
+  ],
+  "pay": "$202K \u2013 $258K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Controls engineering for data center operations, including behind-the-meter generation systems, a hands-on controls specialty outside his skillset.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Controls Engineer - Data Center Operations",
+  "url": "https://jobs.ashbyhq.com/fluidstack/82814b5d-1c3c-4c52-98f9-6a740334a4e7",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "c1ededa57b4a9643": {
   "active": false,
   "band": "misfit",
@@ -207344,7 +210215,8 @@
   "first_seen_at": "2026-10-03T18:03:03Z",
   "location": "San Francisco, CA, US",
   "locations": [
-   "San Francisco, CA, US"
+   "San Francisco, CA, US",
+   "San Francisco, CA"
   ],
   "pay": "$224,000\u2013$300,000/yr",
   "priority": false,
@@ -207357,9 +210229,9 @@
    "rubric": "0430967658"
   },
   "seniority_match": false,
-  "source": "indeed",
+  "source": "ashby",
   "title": "Forward Deployed Engineer, Infrastructure Development & Delivery",
-  "url": "https://www.indeed.com/viewjob?jk=b8aafea611d843a3",
+  "url": "https://jobs.ashbyhq.com/fluidstack/c3d2563b-c884-4e8e-9f1d-aa4163aad4df",
   "work_mode": "onsite"
  },
  "c221196eaa716a08": {
@@ -208181,7 +211053,7 @@
   "work_mode": "hybrid"
  },
  "c2c1c8b9da1b25cb": {
-  "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3239&rx_jobId=a1KiE0000005GDpUAM_1001&rx_url=https%3A%2F%2Fwww.metacareers.com%2Fjobs%2F4276370712655722%2F%3Frx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D187943%26rx_id%3D0d401405-e867-11f1-9c6b-41439f024194%26rx_job%3Da1KiE0000005GDpUAM_1001%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261129T100404Z%26rx_vp%3Dcpc%26utm_campaign%3DJob%252Bboard%26utm_medium%3Djobs%26utm_source%3Dindeedorganic",
+  "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3239&rx_jobId=a1KiE0000005GDpUAM_1001&rx_url=https%3A%2F%2Fwww.metacareers.com%2Fjobs%2F4276370712655722%2F%3Frx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D187943%26rx_id%3D0d401405-e867-11f1-9c6b-41439f024194%26rx_job%3Da1KiE0000005GDpUAM_1001%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261129T200406Z%26rx_vp%3Dcpc%26utm_campaign%3DJob%252Bboard%26utm_medium%3Djobs%26utm_source%3Dindeedorganic",
   "apply_url_own": true,
   "band": "weak",
   "company": "Meta",
@@ -208942,6 +211814,38 @@
   "source": "indeed",
   "title": "Senior Principal, NAM Codes & Standards Leader",
   "url": "https://www.indeed.com/viewjob?jk=faa136df7bcad0ab",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "c3a4266769bde009": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Torus",
+  "date_posted": "2026-08-03",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Salt Lake City, UT",
+  "locations": [
+   "Salt Lake City, UT"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": false,
+  "rationale": "General interest submission to Torus with no specific role attached; not an actual job opening to evaluate.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "rippling",
+  "title": "General Interest \u2013 Recharge Your Career \u2013 Join our Team in Energy Storage & Management",
+  "url": "https://ats.rippling.com/torus/jobs/bdf68b70-7dbe-4f61-821e-ac4199ef78b6",
   "work_mode": "",
   "work_mode_by": ""
  },
@@ -210337,6 +213241,38 @@
   "work_mode": "onsite",
   "work_mode_by": "triage"
  },
+ "c52d3f0c67bd2a8f": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-04-02",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "New York, NY",
+  "locations": [
+   "New York, NY"
+  ],
+  "lowscore": true,
+  "pay": "$182K \u2013 $224K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Infrastructure security engineering for internal systems, a cybersecurity specialist role unrelated to energy or product strategy.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Security Engineer, Infrastructure",
+  "url": "https://jobs.ashbyhq.com/fluidstack/721d5405-71d5-427c-9e66-7f3c7f5018a6",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "c52e1984165486e7": {
   "band": "weak",
   "company": "Form Energy",
@@ -211204,6 +214140,35 @@
   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5446290008",
   "work_mode": "hybrid"
  },
+ "c606806b1cdab272": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$220,000",
+  "priority": true,
+  "rationale": "Builds and leads teams delivering simulation, test automation and fleet analytics for BESS hardware and software, a technical engineering leadership role.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Manager, Software Test & Validation",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6242475004",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "c60a55a6054402b7": {
   "apply_url": "",
   "apply_url_own": false,
@@ -211494,6 +214459,35 @@
   "work_mode": "hybrid",
   "work_mode_by": "fetch"
  },
+ "c663652b98dd8914": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Energy Vault",
+  "date_posted": "2026-11-23",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Narrabri, NSW",
+  "locations": [
+   "Narrabri, NSW"
+  ],
+  "pay": "",
+  "priority": true,
+  "rationale": "Construction manager running day-to-day BESS construction execution on an Australian job site, field construction delivery rather than his target scope.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Construction Manager \u2013 APAC",
+  "url": "https://jobs.lever.co/EnergyVault/3c0d11eb-6085-482d-9623-07349fe00191",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
  "c666c9c0298f5289": {
   "active": false,
   "band": "misfit",
@@ -211598,6 +214592,7 @@
   "apply_url_own": false,
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "GE Vernova",
   "date_posted": "2026-10-19",
   "first_seen": "2026-10-19",
@@ -213483,7 +216478,9 @@
   "first_seen_at": "2026-11-24T23:43:40Z",
   "location": "San Francisco, CA, USA",
   "locations": [
-   "San Francisco, CA, USA"
+   "San Francisco, CA, USA",
+   "Carson City, NV",
+   "San Francisco, California, United States"
   ],
   "lowscore": true,
   "pay": "$187,500\u2013$247,500/yr",
@@ -213497,9 +216494,9 @@
    "rubric": "92bb5e3acf"
   },
   "seniority_match": true,
-  "source": "indeed",
+  "source": "greenhouse",
   "title": "Staff Battery Safety and Certification Engineer",
-  "url": "https://www.indeed.com/viewjob?jk=3abbbef719ae5fa9",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6269333004",
   "work_mode": "hybrid",
   "work_mode_by": "fetch"
  },
@@ -215872,7 +218869,7 @@
   "source": "workday",
   "title": "DSX Electrical Engineer",
   "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/DSX-Electrical-Engineer_JR2029082",
-  "work_mode": "",
+  "work_mode": "onsite",
   "work_mode_by": ""
  },
  "ca89fe693509e51a": {
@@ -218672,6 +221669,35 @@
   "url": "https://nextracker.wd5.myworkdayjobs.com/en-US/nextpower_careers/job/Sorocaba-Sao-Paulo---BRA/Staff-Engineering-Program-Manager_NX-4947",
   "work_mode": ""
  },
+ "cccf45ec3d79e7b4": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$119K \u2013 $200K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Analyzes data center capacity as an individual contributor, a data role with no stated leadership scope.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Data Center Capacity Analyst",
+  "url": "https://jobs.ashbyhq.com/fluidstack/8e61d2ac-9257-4870-813c-7c6ac1e6a621",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "ccd4e08c70700f14": {
   "apply_url": "https://www.amazon.jobs/jobs/10598808/data-scientist-aws-infrastructure-services-science?cmpid=DA_INAD200785B",
   "apply_url_own": true,
@@ -219609,6 +222635,35 @@
   "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Brazil-Sao-Paulo/Senior-Solutions-Architect--Energy-Industry_JR2012359",
   "work_mode": ""
  },
+ "cd7212a379efdbb9": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-26",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$128K \u2013 $156K",
+  "priority": true,
+  "rationale": "Energy Associate role at a data center builder, an early-career title below his target seniority.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Energy Associate",
+  "url": "https://jobs.ashbyhq.com/fluidstack/0acce278-a93d-448f-8a60-d7dd07d6cce8",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "cd744496070d64de": {
   "active": false,
   "apply_url": "",
@@ -219703,6 +222758,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Ferrovial",
   "date_posted": "2026-10-26",
   "first_seen": "2026-10-26",
@@ -219976,6 +223032,38 @@
   "source": "indeed",
   "title": "Project Manager - Energy",
   "url": "https://www.indeed.com/viewjob?jk=2da0f874acdaf16a",
+  "work_mode": "hybrid",
+  "work_mode_by": "fetch"
+ },
+ "cdc93cd34a730d2f": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$210K \u2013 $300K",
+  "priority": false,
+  "rationale": "Designs protection and controls schemes for data center electrical systems, a deep technical specialty unrelated to his skillset.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Electrical Engineer, Protection and Controls R&D",
+  "url": "https://jobs.ashbyhq.com/fluidstack/18e1ab08-3ed1-43d0-8f1d-85b07c323ed9",
   "work_mode": "hybrid",
   "work_mode_by": "fetch"
  },
@@ -221126,6 +224214,38 @@
   "url": "https://www.indeed.com/viewjob?jk=65f5e716b13be580",
   "work_mode": "hybrid"
  },
+ "cecd5ecc006fc095": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Energy Vault",
+  "date_posted": "2026-11-06",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Westlake Village, CA",
+  "locations": [
+   "Westlake Village, CA"
+  ],
+  "lowscore": true,
+  "pay": "$146,000\u2013$190,000/yr",
+  "priority": false,
+  "rationale": "In-house counsel negotiating EPC contracts for utility-scale storage projects, a legal function outside his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Senior Counsel - Commercial",
+  "url": "https://jobs.lever.co/EnergyVault/746b8151-a194-4392-b0a6-284cb26572dd",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "ced1d3e61f46fce0": {
   "active": false,
   "band": "misfit",
@@ -221358,6 +224478,35 @@
   "url": "https://job-boards.greenhouse.io/coreweave/jobs/4685542006",
   "work_mode": "onsite"
  },
+ "cf1162845704679a": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-04",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$210K \u2013 $300K",
+  "priority": true,
+  "rationale": "Runs load flow, short circuit and stability studies on data center power systems, a deep technical power-systems engineering role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Electrical Engineer, Power Systems R&D",
+  "url": "https://jobs.ashbyhq.com/fluidstack/d107dc26-3d4f-47df-8582-1a7e8fe8f4ca",
+  "work_mode": "hybrid",
+  "work_mode_by": "fetch"
+ },
  "cf2b07ed4bb3fc1e": {
   "active": false,
   "apply_url": "https://tetratech.referrals.selectminds.com/jobs/energy-analyst-57656",
@@ -221472,6 +224621,35 @@
   "title": "Electrical Design Engineer \u2013 Power Transformers (f/m/d)",
   "url": "https://hitachi.wd1.myworkdayjobs.com/en-US/hitachi/job/Lodz-Lodz-Poland/Electrical-Design-Engineer---Power-Transformers--f-m-d-_R0128553",
   "work_mode": ""
+ },
+ "cf43b6678c9a5b01": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Energy Vault",
+  "date_posted": "2026-11-06",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "United States",
+  "locations": [
+   "United States"
+  ],
+  "pay": "",
+  "priority": false,
+  "rationale": "Senior civil engineer handling earthworks, foundations and structural connections for BESS and data center sites, deep civil design work rather than product or strategy.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Civil Engineer",
+  "url": "https://jobs.lever.co/EnergyVault/20457d59-bd31-4491-990e-9e230d7ac10a",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "cf447652d23bd215": {
   "active": false,
@@ -223674,7 +226852,8 @@
   "first_seen_at": "2026-11-10T21:14:28Z",
   "location": "Sparks, NV, USA",
   "locations": [
-   "Sparks, NV, USA"
+   "Sparks, NV, USA",
+   "McCarran, NV"
   ],
   "lowscore": true,
   "pay": "",
@@ -223688,9 +226867,9 @@
    "rubric": "4f002b3bf4"
   },
   "seniority_match": false,
-  "source": "indeed",
+  "source": "greenhouse",
   "title": "Lead Production Associate, Energy Storage",
-  "url": "https://www.indeed.com/viewjob?jk=2b47ee1d186d276b",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6252031004",
   "work_mode": "onsite",
   "work_mode_by": "fetch"
  },
@@ -223785,6 +226964,38 @@
   "url": "https://www.indeed.com/viewjob?jk=6efe21916602c987",
   "work_mode": "onsite",
   "work_mode_by": "fetch"
+ },
+ "d143a6bc99d177fc": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-08-26",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$208K \u2013 $263K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Senior technical lead designing medium-voltage DC power systems for data centers, deep power-electronics engineering outside his skillset.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "MV DC Systems, Technical Lead",
+  "url": "https://jobs.ashbyhq.com/fluidstack/e40ace56-93ca-479c-ae84-7b60295b945c",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "d144710695d24e99": {
   "active": false,
@@ -227282,6 +230493,38 @@
   "url": "https://www.indeed.com/viewjob?jk=e00b3593589ca06d",
   "work_mode": ""
  },
+ "d4a91862a068a24a": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "lowscore": true,
+  "pay": "$145,000",
+  "priority": false,
+  "rationale": "Runs high-voltage validation tests and root-cause debugging on BESS power electronics, a bench test engineering role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Electrical Hardware Test Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6220784004",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "d4ab59dff912fc53": {
   "active": false,
   "apply_url": "https://careers.truist.com/us/en/job/TBJTBFUSR0120798EXTERNALENUS/IT-Data-Center-Physical-Infrastructure-Planner?utm_source=indeed&utm_medium=phenom-feeds",
@@ -229400,6 +232643,64 @@
   "url": "https://www.amazon.jobs/en/jobs/10582259/sr-power-systems-engineer-generation-aws-global-energy",
   "work_mode": ""
  },
+ "d68ff30be7035aa8": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-25",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$163K \u2013 $194K",
+  "priority": true,
+  "rationale": "Technical program manager for gas infrastructure, program delivery in natural gas, both outside his target function and experience.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Technical Program Manager, Gas",
+  "url": "https://jobs.ashbyhq.com/fluidstack/3e220472-f89d-4dc6-8122-ab9b1530b578",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "d6a8e4fa68e9ac53": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-06-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$155K \u2013 $200K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Manages solar construction execution, a field construction delivery role rather than product or strategy.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Solar Construction Manager",
+  "url": "https://jobs.ashbyhq.com/fluidstack/1ae0b189-01c5-4835-ad84-a59d461fd27e",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "d6c2c41a6e8855b0": {
   "active": false,
   "band": "possible",
@@ -231275,6 +234576,38 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "d8cddec757cc7468": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Carson City, NV",
+  "locations": [
+   "Carson City, NV"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": true,
+  "rationale": "Hands-on PCB design and bench testing for BESS power electronics boards, a hardware design engineering role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Electronics Design Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6223627004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
  "d8d7e0408a0611b1": {
   "active": false,
   "apply_url": "https://jobs.gem.com/groq/am9icG9zdDpgjU_CjesC_OjCEJRO2lIK",
@@ -231598,6 +234931,64 @@
   "url": "https://www.indeed.com/viewjob?jk=99deb69a88767d54",
   "work_mode": "onsite",
   "work_mode_by": "triage"
+ },
+ "d903d21bdd5c2f77": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-23",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$185,000",
+  "priority": true,
+  "rationale": "Owns end-to-end schedule, budget and risk for BESS projects from scoping through commissioning, a program management role.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Staff BESS Project Engineer",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6265431004",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "d91705d07ba32dcf": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-18",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$203K \u2013 $357K",
+  "priority": true,
+  "rationale": "Engineering lead for natural gas supply to data centers, gas-specific technical leadership outside his core experience.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Gas Lead",
+  "url": "https://jobs.ashbyhq.com/fluidstack/03f7d45b-2c19-4702-803f-8a5c659581ed",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "d918c060d637899a": {
   "band": "weak",
@@ -233206,6 +236597,38 @@
   "url": "https://www.indeed.com/viewjob?jk=cfd65527df65757a",
   "work_mode": ""
  },
+ "da44f8b11238b67d": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-12",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$210K \u2013 $270K",
+  "priority": false,
+  "rationale": "Protection engineer designing DC breaker and fault-current schemes for data center power systems, deep protection engineering outside his skillset.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "DC Power Systems and Protection Engineer",
+  "url": "https://jobs.ashbyhq.com/fluidstack/0caa4308-9a09-466d-ba03-b809595e8d41",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "da4de8890d81a762": {
   "active": false,
   "band": "misfit",
@@ -233251,7 +236674,8 @@
   "first_seen_at": "2026-10-23T18:36:29Z",
   "location": "Montpelier, VT, USA",
   "locations": [
-   "Montpelier, VT, USA"
+   "Montpelier, VT, USA",
+   "Augusta, ME, USA"
   ],
   "pay": "$110,837\u2013$138,547/yr",
   "priority": true,
@@ -233266,7 +236690,7 @@
   "seniority_match": true,
   "source": "indeed",
   "title": "HV Project Manager (Remote)",
-  "url": "https://www.indeed.com/viewjob?jk=3338cb862d09a091",
+  "url": "https://www.indeed.com/viewjob?jk=fec217ac6a089a3a",
   "work_mode": "remote",
   "work_mode_by": "fetch"
  },
@@ -235076,6 +238500,7 @@
   "apply_url_own": false,
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Wood Mackenzie",
   "date_posted": "2026-11-06",
   "first_seen": "2026-11-06",
@@ -237751,6 +241176,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Vantage Data Centers",
   "date_posted": "2026-10-05",
   "first_seen": "2026-10-05",
@@ -238136,6 +241562,38 @@
   "work_mode": "remote",
   "work_mode_by": "fetch"
  },
+ "df1f2712955534ce": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-15",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$396K \u2013 $435.6K",
+  "priority": false,
+  "rationale": "Head of Supply Chain for a data center builder, a procurement and logistics leadership function unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Head of Supply Chain",
+  "url": "https://jobs.ashbyhq.com/fluidstack/73b3ce38-c85e-434f-b38a-4bd7dbfca11e",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "df2a09b9149805d6": {
   "active": false,
   "apply_url": "https://apply-v41.jobsync.io/indeed/r-app/ab6efd1ebe6761f7197601206791a80853d182c5a4222036ad31dc7d/",
@@ -238165,6 +241623,38 @@
   "source": "indeed",
   "title": "Site Supervisor - Data Center",
   "url": "https://www.indeed.com/viewjob?jk=e1b270bb6bb1065d",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "df2ad3e2bf6b2dc8": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "lowscore": true,
+  "pay": "$152,500",
+  "priority": false,
+  "rationale": "Builds simulation and automated test frameworks validating BESS power electronics and controllers, a software validation engineering role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Software Validation Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6238341004",
   "work_mode": "",
   "work_mode_by": ""
  },
@@ -238831,6 +242321,38 @@
   "title": "Executive Director - Thermal (E3 Consulting)",
   "url": "https://www.indeed.com/viewjob?jk=6fee78c9a1e43339",
   "work_mode": "hybrid"
+ },
+ "dfb59ee996a517df": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-03-15",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$164K \u2013 $230K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Civil engineering for data center site capacity delivery, a hands-on specialist design role below his target seniority and domain.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Civil Engineer, Capacity Delivery",
+  "url": "https://jobs.ashbyhq.com/fluidstack/34ee2505-a7dc-4697-800e-40ac0bb79a5a",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "dfb9a43130ccd79f": {
   "active": false,
@@ -240096,6 +243618,38 @@
   "url": "https://jobs.nexteraenergy.com/job/Palm-Beach-Gardens-Principal-Power-Generation-Engineer-Steam-Turbine-FL-33410/1382746000/",
   "work_mode": ""
  },
+ "e0e1f1029bf7062d": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Energy Vault",
+  "date_posted": "2026-10-14",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Westlake Village, CA",
+  "locations": [
+   "Westlake Village, CA"
+  ],
+  "lowscore": true,
+  "pay": "$104,000\u2013$166,000/yr",
+  "priority": false,
+  "rationale": "Accounting manager for an energy storage IPP, a finance and accounting function unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Accounting Manager",
+  "url": "https://jobs.lever.co/EnergyVault/4f50b85d-d60d-426e-b581-21da4d37e9fd",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "e0e5f3468768907d": {
   "active": false,
   "apply_url": "",
@@ -240257,7 +243811,8 @@
   "first_seen_at": "2026-10-14T18:30:43Z",
   "location": "Austin, TX, USA",
   "locations": [
-   "Austin, TX, USA"
+   "Austin, TX, USA",
+   "Austin, TX"
   ],
   "pay": "$263,000\u2013$330,000/yr",
   "priority": true,
@@ -240270,9 +243825,9 @@
    "rubric": "64f09306d6"
   },
   "seniority_match": true,
-  "source": "indeed",
+  "source": "ashby",
   "title": "PCS Lead Engineer, Power Generation",
-  "url": "https://www.indeed.com/viewjob?jk=172972ae4f04a27d",
+  "url": "https://jobs.ashbyhq.com/fluidstack/272866bf-3571-4eca-b6cc-051e052759cd",
   "work_mode": "hybrid",
   "work_mode_by": "triage"
  },
@@ -242492,6 +246047,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "GE Vernova",
   "date_posted": "2026-10-16",
   "first_seen": "2026-10-16",
@@ -243810,6 +247366,35 @@
   "url": "https://jobs.lever.co/mainspringenergy/5f0edf7e-1831-43ce-8b2f-3b9e794eab89",
   "work_mode": "onsite"
  },
+ "e4584598ddc5a577": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-02",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "New York, NY",
+  "locations": [
+   "New York, NY"
+  ],
+  "pay": "$224K \u2013 $300K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Forward-deployed software engineer building automation tools and dashboards for data center operations, hands-on coding rather than product or energy strategy.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Product Engineer, Data Center Automation",
+  "url": "https://jobs.ashbyhq.com/fluidstack/898454d6-3c07-452c-b0cb-de370942f22c",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "e459c7390bc89820": {
   "active": false,
   "band": "weak",
@@ -244745,6 +248330,35 @@
   "work_mode": "hybrid",
   "work_mode_by": "fetch"
  },
+ "e52071bf48011e42": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Energy Vault",
+  "date_posted": "2026-11-13",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Australia",
+  "locations": [
+   "Australia"
+  ],
+  "pay": "",
+  "priority": true,
+  "rationale": "Player-coach manager leading an APAC BESS project engineering team through design and delivery, engineering and program leadership rather than product or strategy.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Manager, Project Engineering APAC",
+  "url": "https://jobs.lever.co/EnergyVault/1a3526c2-3768-4813-97ed-4cedfa1a1d1c",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "e5246cbb05a80551": {
   "active": false,
   "band": "misfit",
@@ -245584,8 +249198,8 @@
   },
   "seniority_match": false,
   "source": "phenom",
-  "title": "Development Project Manager (Data Center Construction OFCI)",
-  "url": "https://careers.qtsdatacenters.com/us/en/job/R2026-2451",
+  "title": "Development Project Manager (Data Center Construction OFCIR)",
+  "url": "https://careers.qtsdatacenters.com/us/en/job/R2026-1639",
   "work_mode": ""
  },
  "e5b0c3f76c1a8d3a": {
@@ -245668,6 +249282,38 @@
   "source": "indeed",
   "title": "Senior Director of Business Intelligence and AI Analytics (Nashville, TN)",
   "url": "https://www.indeed.com/viewjob?jk=9d85186f42a5643d",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "e5d5a736e4bca56e": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-08-16",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$164K \u2013 $206K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Field electrical CAD engineer for modular data center hardware on active construction sites, a hands-on design role far below product or strategy scope.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Electrical Engineer, Modular R&D",
+  "url": "https://jobs.ashbyhq.com/fluidstack/eff09a79-f8f6-42fe-b665-163a96555868",
   "work_mode": "",
   "work_mode_by": ""
  },
@@ -246285,6 +249931,35 @@
   "source": "greenhouse",
   "title": "Manager, Technical Accounting",
   "url": "https://job-boards.greenhouse.io/sbenergy/jobs/5995354004",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "e68bd1e2f55dee44": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$300K \u2013 $365K",
+  "priority": true,
+  "rationale": "Heads electrical engineering as the function lead across concurrent data center builds, an engineering leadership role rather than product or strategy.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Electrical Team Lead, Capacity Delivery",
+  "url": "https://jobs.ashbyhq.com/fluidstack/e1fa63fd-48de-454d-8212-825a2173498d",
   "work_mode": "",
   "work_mode_by": ""
  },
@@ -247408,6 +251083,38 @@
   "title": "Engineering Manager, Kubernetes Infrastructure (Bare Metal)",
   "url": "https://job-boards.greenhouse.io/coreweave/jobs/4703779006",
   "work_mode": "hybrid"
+ },
+ "e75b3a0b1356d2bd": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-08-11",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "New York, NY",
+  "locations": [
+   "New York, NY"
+  ],
+  "lowscore": true,
+  "pay": "$164K \u2013 $206K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Deploys and burns in compute hardware for data centers, a hands-on hardware operations role unrelated to energy or power.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Compute Engineer, Deployment",
+  "url": "https://jobs.ashbyhq.com/fluidstack/73a25138-e2eb-4490-8fdb-c7b9f4938395",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
  },
  "e75e834205f52027": {
   "active": false,
@@ -249342,6 +253049,38 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "e9132694aa333153": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Mavria",
+  "date_posted": "2026-11-09",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "The Woodlands, TX",
+  "locations": [
+   "The Woodlands, TX"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": false,
+  "rationale": "Network architecture engineer designing data center fabric, cabling and interconnects for AI and GPU sites; hands-on network/IT infrastructure engineering, wrong field.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Network Architecture Engineer",
+  "url": "https://jobs.ashbyhq.com/mavria/2fa07abd-4046-4c8b-96ad-13d67b626ebb",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "e915eceddcd573bc": {
   "active": false,
   "apply_url": "https://careers.mastec.com/jobs/70790/job?utm_source=indeed_integration&iis=Job%20Board&iisn=Indeed&indeed-apply-token=73a2d2b2a8d6d5c0a62696875eaebd669103652d3f0c2cd5445d3e66b1592b0f",
@@ -250195,6 +253934,38 @@
   "title": "BESS Engineer 1 - Controls",
   "url": "https://www.indeed.com/viewjob?jk=ab91d77238fcd498",
   "work_mode": "onsite"
+ },
+ "e9c4f1744cea5902": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-21",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$164K \u2013 $206K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Environmental engineering for data center design and permitting, a specialist engineering role unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": false,
+  "source": "ashby",
+  "title": "Environmental Engineer, Data Center Design",
+  "url": "https://jobs.ashbyhq.com/fluidstack/42bf4295-ad24-43d3-a706-57cd350e503d",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "e9c88a583b1dcfe3": {
   "active": false,
@@ -251126,6 +254897,35 @@
   "work_mode": "",
   "work_mode_by": ""
  },
+ "eaad4590be6107a3": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-13",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$263K \u2013 $330K",
+  "priority": true,
+  "rationale": "Chief engineer for power generation systems at a data center builder, deep generation engineering leadership rather than product or strategy.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Chief Engineer, Power Generation",
+  "url": "https://jobs.ashbyhq.com/fluidstack/96d205a7-96ef-4d51-aa68-4775dfb0219a",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "eab0a22230030a01": {
   "apply_url": "https://apply.workable.com/j/705D6EC6C8",
   "apply_url_own": true,
@@ -251662,6 +255462,38 @@
   "url": "https://job-boards.greenhouse.io/spacex/jobs/8516120002",
   "work_mode": ""
  },
+ "eb1e80ef5084cabe": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-10-30",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "lowscore": true,
+  "pay": "$125,000",
+  "priority": true,
+  "rationale": "Designs high-voltage, high-power converters for utility-scale BESS, a hands-on power electronics design engineering role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Power Electronics Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5737886004",
+  "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
  "eb2da8df14065a16": {
   "active": false,
   "apply_url": "",
@@ -252136,6 +255968,38 @@
   "work_mode": "onsite",
   "work_mode_by": "triage"
  },
+ "eb85f06b2bcef836": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-12",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$210K \u2013 $270K",
+  "priority": false,
+  "rationale": "Mechanical and thermal engineer for power electronics hardware, hands-on thermal design engineering outside his domain.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Mechanical and Thermal Engineer, Power Electronics",
+  "url": "https://jobs.ashbyhq.com/fluidstack/d4d60b02-26fb-4330-8840-b07dff61be0b",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "eb8f5163e372e0ba": {
   "active": false,
   "band": "misfit",
@@ -252263,6 +256127,38 @@
   "title": "Solar Funding & Documentation Contractor",
   "url": "https://www.indeed.com/viewjob?jk=071f74a4ca21931b",
   "work_mode": "remote"
+ },
+ "ebabd416c7c4f36a": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "McCarran, NV",
+  "locations": [
+   "McCarran, NV"
+  ],
+  "lowscore": true,
+  "pay": "",
+  "priority": true,
+  "rationale": "Owns material planning and MRP for BESS production commodities, a supply-chain planning role unrelated to his background.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Senior Production Material Planner, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6228525004",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "ebba9293036e3a60": {
   "active": false,
@@ -252485,6 +256381,35 @@
   "title": "Automation Controls Engineer, Recycling & Battery Materials",
   "url": "https://www.indeed.com/viewjob?jk=228a6a5c7412ec46",
   "work_mode": ""
+ },
+ "ebe05bf712a46a40": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-11-12",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$215K \u2013 $288K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Leads government relations, likely covering permitting and utility matters for data center development, a policy and regulatory specialist function.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Government Relations Lead",
+  "url": "https://jobs.ashbyhq.com/fluidstack/0a21f9cb-29b0-4e4d-bd74-b1bbbe5e907f",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "ebe12b44a6deee7f": {
   "apply_url": "https://iren.careers.hibob.com/jobs/f7ac2acd-1529-466d-a204-fb3eff3e2a6f",
@@ -252773,6 +256698,35 @@
   "url": "https://www.indeed.com/viewjob?jk=220f40ead6f96962",
   "work_mode": ""
  },
+ "ec2c69366c01992b": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$199K \u2013 $262K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Sources and quality-manages electrical equipment such as switchgear and transformers, a procurement specialist role unrelated to product or strategy.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Sourcing Manager, Electrical",
+  "url": "https://jobs.ashbyhq.com/fluidstack/ae6efcf4-5f92-4535-999e-017443c8822c",
+  "work_mode": "onsite",
+  "work_mode_by": "triage"
+ },
  "ec307a3c6a520710": {
   "active": false,
   "apply_url": "",
@@ -252919,6 +256873,35 @@
   "source": "indeed",
   "title": "Director, Delivery Operations & Enablement",
   "url": "https://www.indeed.com/viewjob?jk=0aa770a2489d006e",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
+ "ec5d24b0dce361bc": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Redwood Materials",
+  "date_posted": "2026-11-29",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, California, United States",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "pay": "$125,000",
+  "priority": false,
+  "rationale": "Technical voice supporting BESS sales conversations with system design concepts and proposal inputs, a customer-facing applications engineering role.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "greenhouse",
+  "title": "Solutions Engineer, Energy Storage",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/5998458004",
   "work_mode": "",
   "work_mode_by": ""
  },
@@ -253700,6 +257683,38 @@
   "url": "https://jobs.lever.co/mainspringenergy/17b26119-0e65-4a77-b6e2-d05b6a377f75",
   "work_mode": "onsite",
   "work_mode_by": "triage"
+ },
+ "ed2392d043c0e151": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-08-03",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$203K \u2013 $251K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Owns architectural design, code compliance and permitting for data center buildings as an owner's representative, a construction-architecture leadership role.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Architect, Data Center",
+  "url": "https://jobs.ashbyhq.com/fluidstack/b20734dd-fa58-4c64-b0fa-fe8996d3b604",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "ed25389431934d24": {
   "active": false,
@@ -256167,6 +260182,35 @@
   "work_mode": "hybrid",
   "work_mode_by": "fetch"
  },
+ "ef36ea9779abe6c7": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "weak",
+  "company": "Energy Vault",
+  "date_posted": "2026-09-24",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "United States",
+  "locations": [
+   "United States"
+  ],
+  "pay": "",
+  "priority": false,
+  "rationale": "Senior civil engineer handling earthworks, foundations and structural connections for energy storage and data center sites, deep civil design work rather than product or strategy.",
+  "score": 35,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "lever",
+  "title": "Senior Civil Engineer",
+  "url": "https://jobs.lever.co/EnergyVault/87a579e5-7736-429e-b5c8-1c86fb2ead47",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "ef3a5284f82f302d": {
   "band": "weak",
   "company": "CoreSite",
@@ -256705,9 +260749,11 @@
   "first_seen_at": "2026-10-08T20:00:19Z",
   "location": "Seattle, WA, USA",
   "locations": [
-   "Seattle, WA, USA"
+   "Seattle, WA, USA",
+   "USA - Remote",
+   "San Francisco, California, United States"
   ],
-  "pay": "",
+  "pay": "$242,500",
   "priority": true,
   "rationale": "Director-level site/land development execution for solar+storage \u2014 real-estate development leadership, not his direct experience.",
   "score": 55,
@@ -256718,10 +260764,10 @@
    "rubric": "64f09306d6"
   },
   "seniority_match": true,
-  "source": "indeed",
+  "source": "greenhouse",
   "title": "Director, Powered Land Development",
-  "url": "https://www.indeed.com/viewjob?jk=4670ac473b926a2c",
-  "work_mode": "",
+  "url": "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6218514004",
+  "work_mode": "remote",
   "work_mode_by": ""
  },
  "ef958bbf7f34624f": {
@@ -257314,7 +261360,7 @@
   },
   "seniority_match": true,
   "source": "workday",
-  "title": "Director, Major Projects | NEW GENERATION (Construction Utility Projects) - Tulsa, OK",
+  "title": "Director, Major Projects | NEW GENERATION (Construction Utility Projects)",
   "url": "https://aep.wd1.myworkdayjobs.com/en-US/AEPCareerSite/job/Louisa-KY/Director--Major-Projects---NEW-GENERATION--Construction-Utility-Projects-_R19044",
   "work_mode": "onsite"
  },
@@ -260754,8 +264800,11 @@
   "work_mode_by": "triage"
  },
  "f3d2a3b37f5c199b": {
+  "active": false,
   "apply_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/346189",
   "band": "possible",
+  "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Oracle",
   "date_posted": "2026-09-28",
   "first_seen": "2026-09-29",
@@ -263452,6 +267501,38 @@
   "url": "https://www.indeed.com/viewjob?jk=dc0896a47ed927b5",
   "work_mode": "onsite"
  },
+ "f63a103d2a8480cd": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-01",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "lowscore": true,
+  "pay": "$183K \u2013 $218K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Designs IT and network infrastructure for AI data center facilities, software-side architecture with no power or product-strategy component.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "ICT Infrastructure Architect",
+  "url": "https://jobs.ashbyhq.com/fluidstack/8b4a98d9-ac3d-4508-8e80-02916bb5df2b",
+  "work_mode": "remote",
+  "work_mode_by": "fetch"
+ },
  "f63a6e2b3ae363b4": {
   "active": false,
   "band": "misfit",
@@ -263513,7 +267594,7 @@
   "work_mode_by": ""
  },
  "f6421ee1639afd54": {
-  "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3427&rx_jobId=200696327-0836-en-US&rx_url=https%3A%2F%2Fjobs.apple.com%2Fen-us%2Fdetails%2F200696327-0836%3Fboard_id%3DJB001%26rx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D122365%26rx_id%3D72566982-ea1b-11f1-8892-6b01865ec97f%26rx_job%3D200696327-0836-en-US%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261129T100405Z%26rx_vp%3Dcpc",
+  "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3427&rx_jobId=200696327-0836-en-US&rx_url=https%3A%2F%2Fjobs.apple.com%2Fen-us%2Fdetails%2F200696327-0836%3Fboard_id%3DJB001%26rx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D122365%26rx_id%3D72566982-ea1b-11f1-8892-6b01865ec97f%26rx_job%3D200696327-0836-en-US%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261129T200408Z%26rx_vp%3Dcpc",
   "apply_url_own": true,
   "band": "possible",
   "company": "Apple",
@@ -264277,6 +268358,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Brookfield",
   "date_posted": "",
   "first_seen": "2026-10-22",
@@ -265143,8 +269225,8 @@
   "score": 58,
   "seniority_match": true,
   "source": "microsoft",
-  "title": "Regional Managing Director, Data Center Community, Columbus, OH",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557022509",
+  "title": "Regional Managing Director, Data Center Community, NW Indiana",
+  "url": "https://apply.careers.microsoft.com/careers/job/1970393557076007",
   "work_mode": "onsite"
  },
  "f7a1ba3c97f72453": {
@@ -265501,6 +269583,38 @@
   "url": "https://job-boards.greenhouse.io/nebius/jobs/4767712101",
   "work_mode": ""
  },
+ "f7d68f490810fe6e": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-21",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, CA",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "lowscore": true,
+  "pay": "$275K \u2013 $344K",
+  "priority": false,
+  "rationale": "OT security engineer securing substations, SCADA and BMS/EPMS systems, a cybersecurity engineering role outside his field despite the energy setting.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Security Engineer, OT",
+  "url": "https://jobs.ashbyhq.com/fluidstack/14099585-350c-4ed1-ab3d-35cfb3ea369d",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "f7d691551808e2d2": {
   "active": false,
   "band": "weak",
@@ -265524,6 +269638,35 @@
   "title": "Power Generation Project Engineer (Electrical)",
   "url": "https://careers.pge.com/job/Auberry-Power-Generation-Project-Engineer-%28Electrical%29-CA-93602/1379856200/",
   "work_mode": ""
+ },
+ "f7de4f24e1daab54": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-30",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "New York, NY",
+  "locations": [
+   "New York, NY"
+  ],
+  "pay": "$187K",
+  "priority": true,
+  "rationale": "Manages a portfolio of strategic land, power and financing transactions for data center sites, finance and deal execution focused.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Strategic Transactions, Portfolio Manager",
+  "url": "https://jobs.ashbyhq.com/fluidstack/0b241534-14b2-4b39-b86a-7c5f1cfa6cf2",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "f7e033e494d8d7ac": {
   "active": false,
@@ -266127,6 +270270,35 @@
   "url": "https://www.indeed.com/viewjob?jk=52460030d7a99275",
   "work_mode": ""
  },
+ "f87adb81e1a3cf06": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "possible",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-21",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "Austin, TX",
+  "locations": [
+   "Austin, TX"
+  ],
+  "pay": "$200K \u2013 $238K \u00b7 Offers Equity",
+  "priority": true,
+  "rationale": "Evaluates land for power, buildability and permitting and negotiates with landowners for new data center sites, a real estate development role.",
+  "score": 55,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Site Selection Manager",
+  "url": "https://jobs.ashbyhq.com/fluidstack/8d512dcf-e514-47ca-b191-7b0be4f981c4",
+  "work_mode": "",
+  "work_mode_by": ""
+ },
  "f881270048127e4d": {
   "active": false,
   "band": "misfit",
@@ -266552,6 +270724,35 @@
   "url": "https://www.indeed.com/viewjob?jk=c62215e20592eb41",
   "work_mode": "hybrid",
   "work_mode_by": "fetch"
+ },
+ "f917ce2986415fe4": {
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "strong",
+  "company": "Fluidstack",
+  "date_posted": "2026-07-17",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "San Francisco, CA",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "pay": "$251K \u2013 $314K \u00b7 Offers Equity",
+  "priority": false,
+  "rationale": "Directs forecasting of data center capacity needs, a senior data and planning leadership role within the data center industry.",
+  "score": 75,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Data Center Forecasting, Director",
+  "url": "https://jobs.ashbyhq.com/fluidstack/aabccf68-5bc9-4440-a311-ac6fe1ab810d",
+  "work_mode": "",
+  "work_mode_by": ""
  },
  "f92a15165fb2f167": {
   "apply_url": "",
@@ -267867,6 +272068,7 @@
   "apply_url": "https://eversource.wd1.myworkdayjobs.com/ExternalSite/job/Hartford-CT/Senior-Engineer--ISO-Policy-and-Economic-Analysis--Transmission--hybrid-schedule-_R-032005",
   "band": "possible",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Eversource Energy",
   "date_posted": "2026-09-25",
   "first_seen": "2026-09-25",
@@ -269835,6 +274037,7 @@
   "apply_url_own": false,
   "band": "weak",
   "closed": "2026-11-29",
+  "closed_notified": "2026-11-29",
   "company": "Ferrovial",
   "date_posted": "2026-09-29",
   "first_seen": "2026-10-06",
@@ -270394,6 +274597,38 @@
   "title": "Staff Turbomachinery Engineer",
   "url": "https://www.indeed.com/viewjob?jk=e3a49eebae643239",
   "work_mode": "onsite",
+  "work_mode_by": "fetch"
+ },
+ "fd2f6f424582bc3f": {
+  "active": false,
+  "apply_url": "",
+  "apply_url_own": false,
+  "band": "misfit",
+  "closed": "2026-11-29",
+  "company": "Fluidstack",
+  "date_posted": "2026-10-15",
+  "first_seen": "2026-11-29",
+  "first_seen_at": "2026-11-29T21:58:49Z",
+  "location": "U.S. Remote",
+  "locations": [
+   "U.S. Remote"
+  ],
+  "lowscore": true,
+  "pay": "$155K \u2013 $199K",
+  "priority": false,
+  "rationale": "Commodity manager sourcing and qualifying electrical suppliers against UL, IEC and IEEE standards, a procurement specialist function.",
+  "score": 15,
+  "scoring_fingerprint": {
+   "at": "2026-11-29T22:08Z",
+   "model": "claude-sonnet-5",
+   "policy": "4fea3023de",
+   "rubric": "beef507690"
+  },
+  "seniority_match": true,
+  "source": "ashby",
+  "title": "Commodity Manager, Electrical",
+  "url": "https://jobs.ashbyhq.com/fluidstack/dd6854fd-abf8-49d6-8c7e-26db9ead313c",
+  "work_mode": "remote",
   "work_mode_by": "fetch"
  },
  "fd3427db4c74ce3a": {
