@@ -1,14 +1,5 @@
 [
  {
-  "date": "2026-10-11",
-  "scored": 3,
-  "bands": {
-   "possible": 1,
-   "weak": 1,
-   "misfit": 1
-  }
- },
- {
   "date": "2026-10-12",
   "scored": 65,
   "bands": {
@@ -1162,6 +1153,17 @@
    "misfit": 2,
    "possible": 4,
    "weak": 4
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "scored": 108,
+  "bands": {
+   "misfit": 60,
+   "weak": 26,
+   "possible": 18,
+   "strong": 3,
+   "top": 1
   }
  }
 ]
