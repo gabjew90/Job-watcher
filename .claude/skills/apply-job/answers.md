@@ -19,6 +19,8 @@ titles, dates and education: the newest file in resume/ (canonical).
 - Requires visa sponsorship now or in the future: No
 - Authorized to work in the United States: Yes (follows from: no sponsorship needed)
 - Authorized to work in Canada: No (owner, 2026-10-04)
+- Nationality: American (owner, 2026-12-14)
+- Dual citizenship: Not Applicable / none (owner, 2026-12-14)
 
 ## Voluntary self-identification (owner, 2026-10-01)
 - Race / ethnicity: Asian; where Asian is split into subgroups, East Asian
