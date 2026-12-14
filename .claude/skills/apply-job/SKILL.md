@@ -182,6 +182,18 @@ email flagged). On his computer, start the browser with a visible window
   "Success!" label alone is not proof), then re-check every field: the
   resume parser clears LinkedIn and pronouns and reformats the phone.
   Submit opens an hCaptcha that he solves himself in that tab.
+- **Oracle Recruiting Cloud** (Vertiv, `*.oraclecloud.com/hcmUI/CandidateExperience`,
+  2026-12-14): no password; the email address alone opens a one-page form
+  and creates a profile. Use the "Resume" import at the top, then fix every
+  timeline entry: the import puts section headings in as employers, sets
+  January/December for year-only dates, glues the next employer onto the
+  previous job's achievements, and turns a license line into an empty
+  education entry (remove it). Click a tile to reveal its edit icon. A date
+  needs a month, so put a year-only graduation in "Year Acquired". Tile
+  labels can be stale after Save; reopen the entry to read the real value.
+  Asks nationality and dual citizenship (required) and an e-signature that
+  accepts the privacy notice. After Submit the page goes to My Applications
+  ("Status: New") and a confirmation email arrives within a minute.
 - **Workday** (most utilities, Fluence, AEP, Talen, Vantage): requires an
   account and email verification; ask first (rule 4). Flow: Apply ->
   "Autofill with Resume" -> Create Account/Sign In (he enters the
