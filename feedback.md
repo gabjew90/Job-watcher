@@ -171,3 +171,23 @@ hide: Solution Engineer - Structural Design @ Neara
   center infrastructure product roles keep the bands their own rules
   give. (from issue #204, re: Wood Mackenzie VP, Head of Transmission
   Products; was top)
+- calibration (confirmed top; owner 2026-12-14: "good fit, belongs
+  higher", flagged twice for each Tesla role): product management for
+  power-conversion and medium-voltage hardware bands top. That covers
+  medium-voltage transformers and switchgear, industrial power
+  electronics (inverters, PCS, rectifiers), solid-state transformers,
+  and the power blocks, skids and modular product lines built from
+  them, at equipment makers selling into BESS, AI data centers or
+  microgrids (Tesla, Delta, Flex and its Axiom spin-off, and peers).
+  It holds for senior, staff, technical-product-manager and
+  product-line-director titles, and when the posting asks for a
+  medium-voltage or power-electronics engineering background: I own
+  requirements, roadmap, supplier strategy and commercialization for
+  this hardware in BESS today. Among top fits these are the ones I most
+  want to see. Roles that design the hardware (electrical, firmware,
+  controls engineering) keep the bands the issue #24, #25 and #31 rules
+  give, and transmission or interconnection products stay possible
+  (issue #204). (from issues #256, #304 and #377, re: Tesla Staff
+  Product Manager, Industrial Power Electronics Hardware; Tesla Sr.
+  Product Manager, Medium Voltage Hardware; Delta Technical Product
+  Manager, Solid-State Transformer Systems Integration)
