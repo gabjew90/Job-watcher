@@ -86,7 +86,8 @@ from the watch when their boards answer again.
 **Axiom has its own Workday site (2026-12-14).** Flex's tenant serves two
 careers sites. `Careers` lists Flex's roles and only shop-floor postings for
 the Axiom spin-off; `AXIOM_Careers` lists all of Axiom's, including the
-manager and director roles (358 US postings on 2026-12-14, under the brands
+manager and director roles (442 US postings listed on 2026-12-14, 358 after
+same-title, same-location copies collapse; under the brands
 Axiom, Crown Technical Systems, Anord Mardix, Electrical Power Products and
 JetCool). Both are `workday_boards` entries with facet sets. A tenant's
 second site sets `"label"` (`flextronics-axiom`), which names its

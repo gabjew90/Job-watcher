@@ -185,8 +185,8 @@ def _load_cache(config: dict) -> tuple[dict, list[Job]] | None:
     """The published fetch and its postings, or None when there is none to
     use: not configured, unreachable, malformed, or older than
     CACHE_MAX_AGE_HOURS. An unusable cache is recorded as a failed source
-    so the digest shows it. Boards and postings of a tenant no longer in
-    `workday_boards` are left out."""
+    so the digest shows it. Boards no longer in `workday_boards`, and
+    postings of a host no longer in it, are left out."""
     url = config.get("workday_cache_url")
     if not url:
         return None
