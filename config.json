@@ -981,5 +981,5 @@
     "top",
     "strong"
   ],
-  "spotlight": "(?=.*\\b(product (manager|management|line|lead|owner|director)s?|head of product|(director|vp|vice president)\\b.*\\bproducts?)\\b)(?=.*(modular|prefab|pre-fab|containeri[sz]|\\bspark\\b|ai factor|e-house|\\bskid\\b|power module|data ?cent(er|re)\\b.*\\b(power|electrical|mechanical|infrastructure|engineering)))"
+  "spotlight": "(?=.*\\b(product (manager|management|line|lead|owner|director)s?|head of product|(director|vp|vice president)\\b.*\\bproducts?)\\b)(?=.*(modular|prefab|pre-fab|containeri[sz]|\\bspark\\b|ai factor|e-house|\\bskid\\b|power module|medium[- ]voltage|power electronics|solid[- ]state transformer|switchgear|power conversion|\\bpcs\\b|data ?cent(er|re)\\b.*\\b(power|electrical|mechanical|infrastructure|engineering)))"
 }
