@@ -189,3 +189,26 @@ def test_fetch_reports_a_mostly_refused_board_and_stops_when_blocked(monkeypatch
     monkeypatch.setattr(workday.requests, "post", lambda url, json, **kw: calls.append(1) or _R(429))
     workday.fetch(_boards(*[f"b{i}" for i in range(10)]))
     assert len(calls) <= 30 + workday.BLOCKED_AFTER, "a blocked address is not hammered with retries"
+
+
+def test_two_sites_of_one_tenant_report_health_separately(monkeypatch, quiet):
+    from src import health
+
+    def post(url, json, **kw):
+        if "/Second/" in url:
+            raise RuntimeError("503 Service Unavailable")
+        return _Resp({"total": 1, "jobPostings": [
+            {"title": "Product Manager", "externalPath": "/job/P_1", "locationsText": "USA, Remote"}]})
+
+    monkeypatch.setattr(workday.requests, "post", post)
+    monkeypatch.setattr(workday.time, "sleep", lambda s: None)
+    monkeypatch.setattr(health, "_current", {})
+    sets = [{"facets": {"Country": ["us"]}}]
+    boards = [{"host": "x.wd1.myworkdayjobs.com", "tenant": "x", "site": "Careers",
+               "company": "Flex", "facet_sets": sets},
+              {"host": "x.wd1.myworkdayjobs.com", "tenant": "x", "site": "Second", "label": "x-second",
+               "company": "Flex (Axiom)", "facet_sets": sets}]
+    jobs = workday.fetch_direct({"search_terms": ["t1"], "workday_boards": boards})
+    assert [j.url for j in jobs] == ["https://x.wd1.myworkdayjobs.com/en-US/Careers/job/P_1"]
+    assert health._current["workday:x"]["ok"] and not health._current["workday:x-second"]["ok"]
+    assert workday.board_label(boards[0]) == "workday:x"
