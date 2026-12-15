@@ -103,6 +103,14 @@ found"); the same posting opens under `Careers`. A Workday board's
 link under one to the board's `site`, at fetch and for links already in
 state. Add an alias only after opening a rewritten link in a browser.
 
+**`indeed_search_terms` (2026-12-14).** Extra phrases for the Indeed keyword
+searches only. `search_terms` is also sent to every Workday, SuccessFactors,
+career-site and hyperscaler board, so a phrase added there costs one request
+per board per run; a phrase added here costs one Indeed search, and reports
+its own health as `jobspy:indeed:<phrase>`. Job-watcher
+uses it for "modular data center" and "data center product manager", to find
+modular data center hardware product roles at employers not yet watched.
+
 **Coverage doctrine**: every company worth watching either has a direct
 board entry (`ats_boards` / `workday_boards` / `successfactors_boards` /
 `career_sites`) OR belongs in `indeed_company_watch`, which runs a targeted
