@@ -221,39 +221,46 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
             j.source != "workday" or not j.description
             or bool(filters.apply_filters([replace(j, description="")], config)))
 
+    # A posting already tracked passed the gate the day it was stored, by
+    # keyword or by a rescue, and the screen judges only untracked ones.
+    # Tracked postings always reach split_new, which refreshes their
+    # records, reopens closed ones, and never scores them again.
+    # Matched by id, or by the employer's own posting id for a record stored
+    # under another copy (other location wording, source or metro). Open
+    # records last, as in split_new, so both pick the same record.
+    by_sid = {(company_key(r.get("company", "")), sid): r
+              for r in sorted(seen.values(), key=lambda r: bool(r.get("active", True)))
+              if (sid := source_id(r.get("url", "")))}
+
+    def is_tracked(j: Job) -> bool:
+        rec = seen.get(j.job_id)
+        if rec is None:
+            sid = source_id(j.url)
+            rec = by_sid.get((company_key(j.company), sid)) if sid else None
+            # split_new takes a relisting of a role the owner closed as a
+            # new opening, so the screen judges it like one.
+            if rec is None or rec.get("owner_closed"):
+                return False
+        return not rec.get("hidden") and not filters.is_excluded(j, config["title_exclusions"])
+
+    unique_raw = list({j.job_id: j for j in raw}.values())
+    tracked_ids = {j.job_id for j in unique_raw if is_tracked(j)}
     # A remembered verdict is binding. Skipping these in `candidates` below
     # only stops them being re-judged; until this filter they stayed in the
     # keyword filter's `kept` list and walked into state as new on the next
     # run, so the screen's drop lasted exactly one run. 962 of 5,178 tracked
     # records had arrived that way (680 of them keyword passes the screen
-    # had dropped), costing a Sonnet scoring each.
-    held = [j for j in kept if j.job_id in screened and not at_target(j)]
-    kept = [j for j in kept if j.job_id not in screened or at_target(j)]
+    # had dropped), costing a Sonnet scoring each. It does not bind a
+    # tracked posting: a strong Nebius role, wrongly closed, came back under
+    # a new location, the screen dropped that copy, and the record could
+    # never reopen (Jess-job-board, 2026-12-16).
+    held = [j for j in kept if j.job_id in screened
+            and j.job_id not in tracked_ids and not at_target(j)]
+    held_ids = {j.job_id for j in held}
+    kept = [j for j in kept if j.job_id not in held_ids]
     kept_ids = {j.job_id for j in kept}
-    # A posting already tracked passed the gate the day it was stored, by
-    # keyword or by a rescue. Rescues fail the keyword filter again on every
-    # later run and the screen judges only untracked postings, so without
-    # this they never reached split_new again: their records kept the pay
-    # and links of the first day. Tracked postings are not re-scored.
-    # Matched by id, or by the employer's own posting id for a record stored
-    # under another copy (other location wording, source or metro).
-    by_sid = {(company_key(r.get("company", "")), sid): r for r in seen.values()
-              if (sid := source_id(r.get("url", "")))}
-
-    def tracked_rec(j):
-        if j.job_id in seen:
-            return seen[j.job_id]
-        sid = source_id(j.url)
-        return by_sid.get((company_key(j.company), sid)) if sid else None
-
-    unique_raw = list({j.job_id: j for j in raw}.values())
-    tracked = [j for j in unique_raw
-               if j.job_id not in kept_ids and j.job_id not in screened
-               and (rec := tracked_rec(j)) is not None and not rec.get("hidden")
-               and not filters.is_excluded(j, config["title_exclusions"])]
-    kept += tracked
-    kept_ids |= {j.job_id for j in tracked}
-    tracked_ids = {j.job_id for j in tracked}
+    kept += [j for j in unique_raw if j.job_id in tracked_ids and j.job_id not in kept_ids]
+    kept_ids |= tracked_ids
     candidates = [j for j in raw
                   if j.job_id not in seen and j.job_id not in screened
                   and j.job_id not in tracked_ids
