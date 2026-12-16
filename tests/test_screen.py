@@ -287,25 +287,6 @@ def test_a_tracked_posting_under_a_new_location_is_not_judged_again(memory, monk
     assert [k.job_id for k in kept] == [j.job_id] and screen.load() == {}
 
 
-def test_a_reopened_role_shows_where_it_is_open_now():
-    from src import state
-    j, seen = nebius("Singapore", active=False, closed="2026-12-15",
-                     locations=["Remote - Europe"], work_mode="remote", work_mode_by="fetch")
-    state.split_new([j], seen)
-    (rec,) = seen.values()
-    assert (rec["location"], rec["locations"], rec["work_mode"]) == ("Singapore", ["Singapore"], "")
-
-
-def test_a_role_reopened_by_another_citys_copy_keeps_its_own_city():
-    from dataclasses import replace
-    from src import state
-    j, seen = nebius("Austin", active=False, closed="2026-12-15", locations=["Remote - Europe", "Oslo"])
-    own = replace(j, location="Remote - Europe")
-    state.split_new([j, own], seen)
-    (rec,) = seen.values()
-    assert rec["locations"] == ["Austin", "Remote - Europe"], "listed cities only, all of them"
-
-
 def test_a_dropped_posting_never_takes_over_an_open_roles_link(memory, monkeypatch):
     from dataclasses import replace
     from src import state
@@ -315,35 +296,6 @@ def test_a_dropped_posting_never_takes_over_an_open_roles_link(memory, monkeypat
     monkeypatch.setattr(screen, "judge", no_judging)
     kept, _, stats = screen.apply([other], [other], seen, CONFIG)
     assert kept == [] and stats["held"] == 1
-
-
-def test_a_record_closed_today_keeps_its_link_until_it_reopens():
-    from dataclasses import replace
-    from src import state
-    j, seen = nebius("Singapore", active=False, closed=state._today())
-    moved = replace(j, url=j.url + "?gh_jid=4937231101")
-    (rec,) = seen.values()
-    before = rec["url"]
-    state.split_new([moved], seen)
-    assert not rec["active"] and rec["url"] == before
-
-
-def test_a_repost_under_a_new_id_reopens_only_if_it_passes_the_keyword_filter(memory, monkeypatch):
-    """Same title, another posting: what split_new would absorb is never
-    judged. One the keyword filter rejects may be a different job, and its
-    link must not land on the record."""
-    from dataclasses import replace
-    from src import state
-    j, seen = nebius("Singapore", active=False, closed="2026-12-15")
-    repost = replace(j, url="https://job-boards.greenhouse.io/nebius/jobs/5999999101")
-    screen.save({repost.job_id: "2099-01-01"})
-    monkeypatch.setattr(screen, "judge", no_judging)
-    kept, _, _ = screen.apply([repost], [], seen, CONFIG)
-    assert kept == []
-    kept, _, _ = screen.apply([repost], [repost], seen, CONFIG)
-    assert state.split_new(kept, seen) == []
-    (rec,) = seen.values()
-    assert rec["active"] and rec["url"] == repost.url
 
 
 def test_a_copy_of_a_hidden_role_is_neither_judged_nor_passed_on(memory, monkeypatch):

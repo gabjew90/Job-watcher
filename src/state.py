@@ -81,7 +81,7 @@ def suppressed(rec: dict) -> bool:
 FRONT_ENDS = ("eightfold", "paradox", "phenom")
 
 
-def market_closed(rec: dict) -> bool:
+def _market_closed(rec: dict) -> bool:
     """Closed because the posting went away, not by the owner or a filter."""
     return not rec.get("active", True) and not rec.get("lowscore") and not suppressed(rec)
 
@@ -118,7 +118,7 @@ def _reopen(rec: dict, job: Job) -> bool:
              and _workday_site(job.url) != _workday_site(rec.get("url", "")))
     trusted = job.source in ATS_PROVIDERS or (
         (job.source in FRONT_ENDS or moved) and not rec.get("reopened"))
-    if (not market_closed(rec) or str(rec.get("closed", ""))[:10] >= _today()
+    if (not _market_closed(rec) or str(rec.get("closed", ""))[:10] >= _today()
             or not trusted):
         return False
     rec["active"] = True
@@ -126,13 +126,6 @@ def _reopen(rec: dict, job: Job) -> bool:
     rec["reopened"] = _today()
     # The listing that proved it open is the one to link to and check next.
     rec.update(url=job.url, source=job.source)
-    # It is open where the board lists it now, not where the closed copy
-    # was; split_new adds the other cities listed this run.
-    if job.location:
-        if job.location != rec.get("location"):
-            rec.update(location=job.location, work_mode=job.work_mode,
-                       work_mode_by="fetch" if job.work_mode else "")
-        rec["locations"] = [job.location]
     rec["reopened_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     log.info("State: reopened %s @ %s", rec.get("title"), rec.get("company"))
     return True
@@ -162,12 +155,6 @@ def _better_pay(field: str, new: str, old: str) -> bool:
 # replaced otherwise, so copies of one posting (metros, sources) cannot
 # flip the stored value run to run.
 MERGE_FIELDS = ("date_posted", "pay", "work_mode", "apply_url")
-
-
-def _add_location(rec: dict, job: Job) -> None:
-    locs = rec.setdefault("locations", [rec.get("location", "")])
-    if job.location and job.location not in locs:
-        locs.append(job.location)
 
 
 def _merge_fields(rec: dict, job: Job) -> bool:
@@ -246,11 +233,7 @@ def split_new(jobs: list[Job], state: dict) -> list[Job]:
                 # own posting (an Indeed listing went dead while the role
                 # was still open on the company board), so when a direct
                 # source matches an aggregator record, adopt its link.
-                # A record that stayed closed keeps its link: on another
-                # day's listing, _reopen compares the two.
-                if not twin.get("active", True):
-                    pass
-                elif (twin.get("source") in AGGREGATOR_SOURCES
+                if (twin.get("source") in AGGREGATOR_SOURCES
                         and job.source not in AGGREGATOR_SOURCES):
                     twin["url"] = job.url
                     twin["source"] = job.source
@@ -260,13 +243,14 @@ def split_new(jobs: list[Job], state: dict) -> list[Job]:
                     twin["url"] = job.url
                 # Record the extra metro on the surviving row instead of
                 # alerting the same opening again.
-                _add_location(twin, job)
+                locs = twin.setdefault("locations", [twin.get("location", "")])
+                if job.location and job.location not in locs:
+                    locs.append(job.location)
                 updated += _merge_fields(twin, job)
                 continue
         if job.job_id in state:
             rec = state[job.job_id]
             updated += _reopen(rec, job)
-            _add_location(rec, job)   # a copy elsewhere may have reopened it
             # This posting's own apply link is current, and marked as its
             # own: expiry may close the record when that page is gone, but
             # never on a link borrowed from a twin (fill-only above).

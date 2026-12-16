@@ -33,7 +33,7 @@ from pathlib import Path
 
 from . import filters, triage
 from .models import Job
-from .state import Tracked, market_closed
+from .state import Tracked
 from .util import company_key
 
 log = logging.getLogger(__name__)
@@ -226,21 +226,16 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     # A posting already tracked passed the gate the day it was stored, by
     # keyword or by a rescue, and the screen judges only untracked ones.
     # Tracked postings always reach split_new, which refreshes their
-    # records, reopens closed ones, and never scores them again. One that
-    # only shares a tracked title may be a different job, and split_new
-    # would put its link on that record: it counts only when it passes the
-    # keyword filter and the record is closed, so that a repost reopens it.
+    # records, reopens closed ones, and never scores them again. Only the
+    # very same posting counts (by job id or the employer's own id): one that
+    # merely shares a tracked title may be a different job, and split_new
+    # would put its link on that record.
     tracked = Tracked(seen)
-    passed = {j.job_id for j in kept}
 
     def record_of(j: Job) -> dict | None:
         if filters.is_excluded(j, config["title_exclusions"]):
             return None
         rec = tracked.same_posting(j)
-        if rec is None and j.job_id in passed:
-            rec = tracked.find(j)
-            if rec is not None and not market_closed(rec):
-                return None
         # split_new takes a relisting of a role the owner closed as a new
         # opening, so the screen judges it like one.
         return rec if rec and (j.job_id in seen or not rec.get("owner_closed")) else None
