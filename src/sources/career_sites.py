@@ -252,7 +252,6 @@ def fetch_jibe(entry: dict, terms: list[str]) -> list[Job]:
         resp.raise_for_status()
         payload = resp.json()
         results = payload.get("jobs") or []
-        health.searched(label(entry), term, len(results), payload.get("totalCount"), limit=PAGE)
         for j in results:
             d = j.get("data") or {}
             desc = strip_html(d.get("description", ""))
@@ -274,6 +273,7 @@ def fetch_jibe(entry: dict, terms: list[str]) -> list[Job]:
                 work_mode=infer_work_mode(title, location, desc),
             )
             jobs[job.job_id] = job
+        health.searched(label(entry), term, len(results), payload.get("totalCount"), limit=PAGE)
         time.sleep(1)
 
     each_term(label(entry), terms, search, jobs)
@@ -340,7 +340,6 @@ def fetch_smartrecruiters(entry: dict, terms: list[str]) -> list[Job]:
         resp.raise_for_status()
         payload = resp.json()
         results = payload.get("content", [])
-        health.searched(label(entry), term, len(results), payload.get("totalFound"), limit=100)
         for p in results:
             pid = p.get("id")
             if not pid or pid in jobs:
@@ -363,6 +362,7 @@ def fetch_smartrecruiters(entry: dict, terms: list[str]) -> list[Job]:
                 date_posted=(p.get("releasedDate") or "")[:10], pay=extract_pay(desc),
                 work_mode=_mode((loc.get("remote") and "remote") or "", title, location, desc),
             )
+        health.searched(label(entry), term, len(results), payload.get("totalFound"), limit=100)
         time.sleep(1)
 
     each_term(label(entry), terms, search, jobs)

@@ -139,6 +139,36 @@ def unscored_active(state: dict, exclude_ids: set[str]) -> list[str]:
             and job_id not in exclude_ids]
 
 
+RESCORE_PER_RUN = 60
+
+
+def rescore_due(state: dict, exclude_ids: set[str], description_for) -> list[str]:
+    """Job_ids of records flagged `rescore` whose description this run can
+    read, best band first, at most RESCORE_PER_RUN. Archived low scores
+    count: a title alone can bury a good role. Never the owner's verdicts."""
+    due = [job_id for job_id, rec in state.items()
+           if rec.get("rescore") and job_id not in exclude_ids
+           and (rec.get("active", True) or rec.get("lowscore"))
+           and not suppressed(rec) and not rec.get("applied")
+           and not (rec.get("scoring_fingerprint") or {}).get("owner")
+           and description_for(job_id)]
+    due.sort(key=lambda job_id: -(state[job_id].get("score") or 0))
+    return due[:RESCORE_PER_RUN]
+
+
+def note_scored(rec: dict, read_description: bool, old_band: str | None, flagged: bool) -> None:
+    """After a scoring. One made from the title alone (the site refused the
+    description, or had none) is made again, once, when a run reads it. A
+    flagged record that becomes a good fit goes in the next digest: it was
+    first seen in an earlier one's window."""
+    if read_description:
+        rec.pop("rescore", None)
+    else:
+        rec["rescore"] = "scored without its description"
+    if flagged and rec.get("band") in ("top", "strong") and old_band not in ("top", "strong"):
+        rec["digest_unrated"] = True
+
+
 def has_range(pay: str) -> bool:
     """'$120,000–$150,000', '$120K-$150K', '$45/hr - $60/hr', '$1 to $2'."""
     return bool(re.search(r"\d\s?[kK]?\s?(?:/\s?\w+\s?)?(?:[-–—]|to)\s?\$?\s?\d", pay or ""))
@@ -271,7 +301,9 @@ def split_new(jobs: list[Job], state: dict) -> list[Job]:
                 if by is None and old:
                     by = "fetch" if legacy_text_mode(old, job.description) else "triage"
                     rec["work_mode_by"] = by
-                if old != job.work_mode and (by in (None, "", "fetch")
+                # A posting that came without its description says nothing
+                # about the mode when it has none.
+                if old != job.work_mode and (job.work_mode or job.description) and (by in (None, "", "fetch")
                                              or (by == "tag" and job.work_mode)):
                     rec.update(work_mode=job.work_mode,
                                work_mode_by="fetch" if job.work_mode else "")

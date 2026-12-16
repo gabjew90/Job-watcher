@@ -2,7 +2,8 @@
 import pytest
 import requests
 
-from src import health
+from src import health, state
+from src.models import Job
 from src.sources import career_sites, searches, successfactors
 
 
@@ -138,3 +139,42 @@ def test_each_term_raises_the_first_error_when_nothing_was_found():
     with pytest.raises(ValueError, match="a"):
         searches.each_term("x", ["a", "b"], search, {})
     assert health._current == {}
+
+
+def test_a_refusal_is_named_even_after_another_error(monkeypatch):
+    eightfold(monkeypatch, lambda t, s: {"a": ["a"], "b": 500, "c": ["c"], "d": 429}[t])
+    assert "429" in status("eightfold:NVIDIA")["error"]
+
+
+def role(**kw):
+    return Job(**{"title": "Grid Manager", "company": "NVIDIA", "location": "US", "source": "eightfold",
+                  "url": "https://jobs.nvidia.com/careers/job/893391", "description": "", **kw})
+
+
+def test_a_title_only_score_is_made_again_once_the_description_is_read():
+    rec = {"band": "misfit", "score": 15, "active": False, "lowscore": True}
+    state.note_scored(rec, read_description=False, old_band=None, flagged=False)
+    seen = {"x": rec}
+    assert state.rescore_due(seen, set(), lambda jid: "") == [], "nothing to read yet"
+    assert state.rescore_due(seen, set(), lambda jid: "power") == ["x"]
+    rec.update(band="strong", score=75)
+    state.note_scored(rec, read_description=True, old_band="misfit", flagged=True)
+    assert "rescore" not in rec and rec["digest_unrated"]
+    assert state.rescore_due(seen, set(), lambda jid: "power") == []
+
+
+@pytest.mark.parametrize("over", [{"active": False}, {"hidden": True}, {"applied": "2026-12-01"},
+                                  {"scoring_fingerprint": {"owner": True}}])
+def test_closed_hidden_applied_and_owner_rated_records_are_not_scored_again(over):
+    seen = {"x": {"band": "weak", "score": 35, "rescore": "why", **over}}
+    assert state.rescore_due(seen, set(), lambda jid: "power") == []
+
+
+def test_a_posting_without_its_description_does_not_blank_the_work_mode():
+    job = role()
+    seen = {job.job_id: {"title": job.title, "company": job.company, "location": "US", "url": job.url,
+                         "source": "eightfold", "work_mode": "remote", "work_mode_by": "fetch"}}
+    state.split_new([job], seen)
+    assert seen[job.job_id]["work_mode"] == "remote"
+    state.split_new([role(description="On site.")], seen)
+    assert seen[job.job_id]["work_mode"] == ""

@@ -171,8 +171,6 @@ def fetch_board(board: dict, terms: list[str]) -> list[Job]:
         resp.raise_for_status()
         rows = parse_rows(resp.text)
         total = TOTAL_RE.search(resp.text)
-        health.searched(label(board), term, len(rows),
-                        int(re.sub(r"\D", "", total.group(1)) or 0) if total else None, limit=PAGE)
         for href, title, location, posted in rows:
             url = board["base"] + href.split("?")[0]
             desc = _description(url)
@@ -188,6 +186,8 @@ def fetch_board(board: dict, terms: list[str]) -> list[Job]:
                 work_mode=infer_work_mode(title, location, desc),
             )
             jobs[job.job_id] = job
+        health.searched(label(board), term, len(rows),
+                        int(re.sub(r"\D", "", total.group(1)) or 0) if total else None, limit=PAGE)
         time.sleep(1)
 
     each_term(label(board), terms, search, jobs)

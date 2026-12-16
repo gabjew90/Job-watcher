@@ -107,6 +107,12 @@ def main() -> None:
         log.warning("Rescuing %d previously unscored records (failed chunks)",
                     len(rescue_jobs))
 
+    # Records flagged for another scoring (state.note_scored).
+    flagged_ids = state_mod.rescore_due(seen, new_ids | {j.job_id for j in rescue_jobs}, description_for)
+    flagged_jobs = [from_record(jid) for jid in flagged_ids]
+    if flagged_jobs:
+        log.info("Re-scoring %d records flagged for it", len(flagged_jobs))
+
     # One-time re-scoring after a rubric or fetcher change: records scored
     # before `rescore_scored_before` are scored again when they banded in
     # `rescore_bands` (default top and strong), or come from a source in
@@ -120,7 +126,7 @@ def main() -> None:
     rescore_jobs = []
     cutoff = config.get("rescore_scored_before")
     if cutoff:
-        taken = new_ids | {j.job_id for j in rescue_jobs}
+        taken = new_ids | {j.job_id for j in rescue_jobs} | set(flagged_ids)
         sources = set(config.get("rescore_sources", []))
         bands = set(config.get("rescore_bands", ["top", "strong"]))
         unknown = bands - set(triage.BAND_ORDER)
@@ -156,7 +162,7 @@ def main() -> None:
             log.info("Re-scoring %d of %d records scored before %s",
                      len(rescore_jobs), total, cutoff)
 
-    to_score = new_jobs + rescue_jobs + rescore_jobs
+    to_score = new_jobs + rescue_jobs + flagged_jobs + rescore_jobs
     scores = triage.score(to_score, fb["text"])
     # A re-score that drops a top, strong or possible record two or more
     # bands is checked once more (triage.confirm_drops).
@@ -172,10 +178,12 @@ def main() -> None:
         rec = seen.get(state_key.get(job.job_id, job.job_id))
         owner = rec is not None and (rec.get("scoring_fingerprint") or {}).get("owner")
         if rec is not None and not owner:  # an owner's verdict is never overwritten
+            old_band = rec.get("band")
             rec.update({k: s[k] for k in ("band", "score", "rationale",
                                           "seniority_match")})
             rec.pop("pay_capped", None)
             rec["scoring_fingerprint"] = fingerprint
+            state_mod.note_scored(rec, bool(job.description), old_band, job in flagged_jobs)
             if s["score"] < archive_floor:
                 rec["active"] = False
                 rec["closed"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
