@@ -18,6 +18,7 @@ import requests
 from .. import health
 from ..models import Job
 from ..util import HEADERS, extract_pay, infer_work_mode, strip_html
+from .searches import each_term
 
 log = logging.getLogger(__name__)
 
@@ -161,7 +162,8 @@ def label(board: dict) -> str:
 
 def fetch_board(board: dict, terms: list[str]) -> list[Job]:
     jobs: dict[str, Job] = {}
-    for term in terms:
+
+    def search(term: str) -> None:
         resp = requests.get(f"{board['base']}/search/",
                             params={"q": term, "sortColumn": "referencedate",
                                     "sortDirection": "desc"},
@@ -187,6 +189,8 @@ def fetch_board(board: dict, terms: list[str]) -> list[Job]:
             )
             jobs[job.job_id] = job
         time.sleep(1)
+
+    each_term(label(board), terms, search, jobs)
     return list(jobs.values())
 
 
@@ -208,7 +212,7 @@ def fetch(config: dict) -> list[Job]:
             got = fetch_board(board, config["search_terms"])
             out.extend(got)
             log.info("%s: %d postings", name, len(got))
-            health.record(name, ok=True, count=len(got))
+            health.finished(name, len(got))
         except Exception as e:  # noqa: BLE001 - per-source isolation by design
             log.warning("SOURCE FAILURE %s: %s", name, e)
             health.record(name, ok=False, error=e)
