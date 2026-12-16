@@ -190,6 +190,7 @@ def _microsoft_alive(url: str) -> bool | None:
                             params={"domain": "microsoft.com"},
                             headers=HEADERS, timeout=20)
         if resp.status_code in (403, 429):
+            hyperscalers.microsoft_refusing = True
             return None
         job = resp.json()
         display_id = str(job.get("display_job_id") or "")
@@ -201,6 +202,7 @@ def _microsoft_alive(url: str) -> bool | None:
                                      "query": display_id, "num": 5},
                              headers=HEADERS, timeout=20)
         if found.status_code != 200:
+            hyperscalers.microsoft_refusing = found.status_code in (403, 429)
             return None
         positions = found.json()["data"]["positions"]
         return any(str(p.get("displayJobId")) == display_id for p in positions)

@@ -58,6 +58,7 @@ def site(tmp_path, monkeypatch):
     monkeypatch.setattr(h.time, "sleep", s.waits.append)
     monkeypatch.setattr(h, "PILOT_FILE", tmp_path / "pilot.json")
     monkeypatch.setattr(health, "_current", {})
+    monkeypatch.setattr(h, "microsoft_refusing", False)
     monkeypatch.setattr(state, "load", lambda: s.seen)
     monkeypatch.setattr(screen, "load", lambda: s.dropped)
     return s
@@ -139,14 +140,15 @@ def test_refused_descriptions_cost_no_role(site):
 def test_a_run_cut_short_does_not_use_up_a_depth(site):
     site.refuse = lambda kind, term, page: Resp(429) if page == 2 or term == "c" else None
     site.run()
-    assert not site.pilot()["runs"][0]["deeper"]
+    assert not site.pilot()["runs"][0]["counts"]
     site.refuse = lambda kind, term, page: None
     site.run()
     assert [r["depth"] for r in site.pilot()["runs"]] == [2, 2]
 
 
-def test_an_empty_description_is_tried_three_times(site):
-    site.refuse = lambda kind, term, page: Resp(data={}) if kind == "describe" else None
+@pytest.mark.parametrize("answer", [Resp(data={}), Resp(404)])
+def test_an_unreadable_description_is_tried_three_times(site, answer):
+    site.refuse = lambda kind, term, page: answer if term == "a10" else None
     tries = 0
     for _ in range(5):
         site.run(["a"])
@@ -154,8 +156,28 @@ def test_an_empty_description_is_tried_three_times(site):
     assert tries == h.DESCRIPTION_TRIES and "a10" not in site.pilot()["described"]
 
 
+def test_a_fault_at_microsoft_is_not_held_against_the_roles(site):
+    site.refuse = lambda kind, term, page: Resp(data={}) if kind == "describe" else None
+    site.run(["a"])
+    assert site.pilot()["unread"] == {}
+
+
+def test_the_pilot_gives_up_when_deeper_pages_never_answer(site):
+    site.refuse = lambda kind, term, page: Resp(500) if page > 1 else None
+    for _ in range(h.PILOT_TRIES + 2):
+        site.run(["a"])
+    assert len(site.pilot()["runs"]) == h.PILOT_TRIES and {c[2] for c in site.calls if c[0] == "search"} == {1}
+
+
+def test_a_refusal_on_the_last_request_is_not_waited_out(site, monkeypatch):
+    monkeypatch.setattr(h, "MICROSOFT_BUDGET", 1)
+    site.refuse = lambda kind, term, page: Resp(429)
+    assert site.run() == {} and len(site.calls) == 1 and max(site.waits) <= h.MICROSOFT_PAUSE
+
+
 def test_a_refusal_never_reads_as_a_closed_role(monkeypatch):
     from src import expiry
+    monkeypatch.setattr(h, "microsoft_refusing", False)
     answers = [Resp(data={"display_job_id": "7"}), Resp(429, data={"message": "slow down"})]
     asked = []
     monkeypatch.setattr(expiry.time, "sleep", lambda s: None)

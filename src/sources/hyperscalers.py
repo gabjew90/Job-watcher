@@ -18,7 +18,7 @@ import json
 import logging
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -43,15 +43,18 @@ MICROSOFT_JOB_URL = "https://apply.careers.microsoft.com/api/apply/v2/jobs/{pid}
 # MICROSOFT_BUDGET covers this fetch, retries included, and is below what it
 # sent before: every result's description was fetched again each run, though
 # 13 of some 1,000 results in two weeks were new. (expiry.py's checks of
-# open roles come on top, as before.) After PILOT_RUNS runs that read a
-# deeper page only page one is read, until the results set a cutoff.
+# open roles come on top, as before.) After PILOT_RUNS runs that read their
+# deeper pages, or PILOT_TRIES runs in all, only page one is read, until the
+# results set a cutoff.
 MICROSOFT_BUDGET = 24
 MICROSOFT_PAUSE = 3
 MICROSOFT_PAGE = 10   # it serves ten whatever "num" asks for
 PILOT_FILE = Path("state/microsoft_pilot.json")
 PILOT_RUNS = 5
+PILOT_TRIES = 15
 PILOT_PAGES = (2, 3, 4, 5)
-DESCRIPTION_TRIES = 3
+DESCRIPTION_TRIES = 3   # then not again for DESCRIPTION_REST days
+DESCRIPTION_REST = 30
 # Set when Microsoft kept refusing this run, so expiry.py asks nothing more.
 microsoft_refusing = False
 
@@ -80,7 +83,7 @@ class _Microsoft:
             self.refused += 1
             asked = str(resp.headers.get("Retry-After") or "")
             wait = int(asked) if asked.isdigit() else 30
-            if retry or wait > 120:
+            if retry or wait > 120 or self.sent >= MICROSOFT_BUDGET:
                 break
             log.info("microsoft refused a request; waiting %ds", wait)
             time.sleep(wait)
@@ -111,7 +114,7 @@ def _microsoft_job(pos: dict) -> Job:
 def _load_pilot() -> dict:
     if PILOT_FILE.exists():
         return json.loads(PILOT_FILE.read_text(encoding="utf-8"))
-    return {"turn": 0, "runs": [], "names": {}, "described": [], "blank": {}}
+    return {"turn": 0, "runs": [], "names": {}, "described": [], "unread": {}}
 
 
 def _wants_description(jobs: dict[str, Job], config: dict, pilot: dict) -> list[str]:
@@ -122,13 +125,14 @@ def _wants_description(jobs: dict[str, Job], config: dict, pilot: dict) -> list[
     text can still pass the keyword filter. Scored, excluded and already
     read roles are left out."""
     described = set(pilot["described"])
-    blank = {pid for pid, n in pilot["blank"].items() if n >= DESCRIPTION_TRIES}
+    rested = (datetime.now(timezone.utc) - timedelta(days=DESCRIPTION_REST)).strftime("%Y-%m-%d")
+    resting = {pid for pid, (n, last) in pilot["unread"].items() if n >= DESCRIPTION_TRIES and last > rested}
     seen = state.load()
     tracked, dropped = state.Tracked(seen), screen.load()
     signals = [k.lower() for k in config.get("rescue_title_keywords", [])]
     ranked = []
     for pid, job in jobs.items():
-        if pid in blank or filters.is_excluded(job, config["title_exclusions"]):
+        if pid in resting or filters.is_excluded(job, config["title_exclusions"]):
             continue
         rec = tracked.same_posting(job)
         if rec is not None:
@@ -145,9 +149,10 @@ def fetch_microsoft(terms: list[str], config: dict) -> list[Job]:
     before any description, so a refusal costs the least valuable requests."""
     global microsoft_refusing
     pilot = _load_pilot()
-    # Runs that Microsoft cut short before a deeper page do not count.
-    n = sum(r["deeper"] for r in pilot["runs"])
-    depth = PILOT_PAGES[n % len(PILOT_PAGES)] if n < PILOT_RUNS else None
+    # A run Microsoft cut short repeats its depth.
+    n = sum(r["counts"] for r in pilot["runs"])
+    depth = (PILOT_PAGES[n % len(PILOT_PAGES)]
+             if n < PILOT_RUNS and len(pilot["runs"]) < PILOT_TRIES else None)
     # Another phrase first each run: refusals fall on the last ones.
     first = pilot["turn"] % max(1, len(terms))
     terms = terms[first:] + terms[:first]
@@ -190,14 +195,12 @@ def fetch_microsoft(terms: list[str], config: dict) -> list[Job]:
             if left := len(terms) - i - 1:
                 health.record("microsoft", ok=False, error="stopped after repeated refusals", tried=left)
             break
-    if depth:
-        for term in terms:
-            if (total.get(term) or 0) > (depth - 1) * MICROSOFT_PAGE:
-                page(term, depth)
+    deep = [t for t in terms if (total.get(t) or 0) > (depth - 1) * MICROSOFT_PAGE] if depth else []
+    deep_read = sum([page(term, depth) for term in deep])
     for term, count in read.items():
         health.searched("microsoft", term, count, total[term], limit=MICROSOFT_PAGE)
 
-    described = []
+    described, unread = [], []
     for pid in _wants_description(jobs, config, pilot):
         try:
             resp = site.get(MICROSOFT_JOB_URL.format(pid=pid), params={"domain": "microsoft.com"})
@@ -206,12 +209,21 @@ def fetch_microsoft(terms: list[str], config: dict) -> list[Job]:
             desc = strip_html(resp.json().get("job_description", ""))
         except Exception as e:  # noqa: BLE001 - the role is worth keeping without it
             log.debug("microsoft description fetch failed for %s: %s", pid, e)
-            continue
+            desc = ""
+            if getattr(getattr(e, "response", None), "status_code", 0) in (403, 429):
+                continue   # says nothing about the role
         if not desc:
-            pilot["blank"][pid] = pilot["blank"].get(pid, 0) + 1
+            unread.append(pid)
             continue
         jobs[pid].description, jobs[pid].pay = desc, extract_pay(desc)
         described.append(pid)
+
+    if unread and not described:
+        log.warning("microsoft: none of %d descriptions could be read", len(unread))
+    else:   # otherwise the fault is Microsoft's, not the role's
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        for pid in unread:
+            pilot["unread"][pid] = [pilot["unread"].get(pid, [0])[0] + 1, today]
 
     log.info("microsoft: %d roles from %d searches, %d descriptions, %d of %d requests, %d refused%s",
              len(jobs), len(log_rows), len(described), site.sent, MICROSOFT_BUDGET, site.refused,
@@ -221,7 +233,7 @@ def fetch_microsoft(terms: list[str], config: dict) -> list[Job]:
     if depth:
         pilot["runs"].append({
             "date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), "depth": depth,
-            "deeper": any(r["page"] > 1 and "error" not in r for r in log_rows),
+            "counts": bool(read) and 2 * deep_read >= len(deep),
             "requests": site.sent, "refused": site.refused, "stopped": site.stopped,
             "descriptions": len(described), "searches": log_rows})
         pilot["names"].update({pid: j.title for pid, j in jobs.items()})

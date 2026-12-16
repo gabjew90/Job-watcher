@@ -46,6 +46,9 @@ def fetch(records: dict[str, dict]) -> dict[str, str]:
 
 
 def _microsoft(url: str) -> str:
+    # Its job API answers for closed roles too.
+    if expiry._microsoft_alive(url) is not True:
+        return ""
     pid = url.split("?")[0].rstrip("/").split("/")[-1]
     try:
         resp = requests.get(hyperscalers.MICROSOFT_JOB_URL.format(pid=pid), timeout=20,
@@ -53,7 +56,7 @@ def _microsoft(url: str) -> str:
         if resp.status_code in (403, 429):
             hyperscalers.microsoft_refusing = True
         return strip_html(resp.json().get("job_description", "")) if resp.status_code == 200 else ""
-    except (requests.RequestException, ValueError) as e:
+    except Exception as e:  # noqa: BLE001
         log.debug("microsoft description fetch failed for %s: %s", url, e)
         return ""
 
