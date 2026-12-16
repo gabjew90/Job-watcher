@@ -114,7 +114,7 @@ def fetch_facets(board: dict, errors: list[Exception] | None = None) -> list[Job
     errors = [] if errors is None else errors
     for fs in board["facet_sets"]:
         company = fs.get("company") or board["company"]
-        offset, total = 0, None
+        offset, total, read = 0, None, 0
         try:
             while True:
                 resp = request("POST", url, headers={**HEADERS, "Accept": "application/json"},
@@ -124,6 +124,7 @@ def fetch_facets(board: dict, errors: list[Exception] | None = None) -> list[Job
                 resp.raise_for_status()
                 data = resp.json()
                 page = data.get("jobPostings", [])
+                read += len(page)
                 for p in page:
                     by_path.setdefault(p.get("externalPath", ""), _job(board, p, company))
                 if total is None:   # Workday reports the total on the first page only
@@ -136,7 +137,7 @@ def fetch_facets(board: dict, errors: list[Exception] | None = None) -> list[Job
                                 board_label(board), company, FACET_CAP, total)
                     break
                 time.sleep(0.5)
-            health.searched(board_label(board), company, min(offset, total), total)
+            health.searched(board_label(board), company, read, total, limit=RESULTS_PER_TERM)
         except Exception as e:  # noqa: BLE001 - one stale facet must not cost the others
             log.warning("%s facet set %s failed: %s", board_label(board), fs["facets"], e)
             errors.append(e)

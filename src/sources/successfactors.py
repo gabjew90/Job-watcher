@@ -125,7 +125,7 @@ DATE_RE = re.compile(r'class="jobDate[^"]*"[^>]*>\s*([^<]+)', re.S)
 
 
 # "Results <b>1 – 25</b> of <b>103</b>"
-TOTAL_RE = re.compile(r'class="paginationLabel"[^>]*>.*?<b>[^<]*</b>[^<]*<b>([\d.,\s]+)</b>', re.S)
+TOTAL_RE = re.compile(r'class="paginationLabel"[^>]*>(?:(?!</span>).)*?<b>[^<]*</b>[^<]*<b>([\d.,\s]+)</b>', re.S)
 PAGE = 25
 
 

@@ -19,9 +19,10 @@ MAX_RUNS = 120  # ~4 months of daily history
 _current: dict[str, dict] = {}
 
 
-# Of the searches a source answered: how many, how many left results unread,
-# and for those, the results read and the results the site has (0: not told).
-COVERAGE = ("searches", "cut", "read", "total")
+# Of the searches a source answered: how many; how many left results unread;
+# for those, the results read and the results the site has; and how many of
+# them the site gave no total for (those add to neither sum).
+COVERAGE = ("searches", "cut", "read", "total", "no_total")
 
 
 def _entry(source: str) -> dict:
@@ -42,18 +43,25 @@ def searched(source: str, term: str, read: int, total: int | None,
     known = isinstance(total, int) and total >= read   # fewer than it returned: not a total
     if read < total if known else limit is not None and read >= limit:
         entry["cut"] += 1
-        entry["read"] += read
-        entry["total"] += total if known else 0
+        if known:
+            entry["read"] += read
+            entry["total"] += total
+        else:
+            entry["no_total"] += 1
         log.info("UNREAD %s / %r: read %d of %s", source, term, read, total if known else "more")
 
 
 def _unread(entries: list[dict]) -> str:
     """'5 of 7 searches left results unread (read 100 of 2,310)', or ""."""
-    searches, cut, read, total = (sum(e.get(k, 0) for e in entries) for k in COVERAGE)
+    _, cut, read, total, no_total = (sum(e.get(k, 0) for e in entries) for k in COVERAGE)
     if not cut:
         return ""
-    return (f"{cut} of {searches} searches left results unread "
-            + (f"(read {read:,} of {total:,})" if total else f"(stopped at {read // cut} each)"))
+    # An entry saved without its counts had nothing cut: one search (a
+    # watched company), if it answered.
+    searches = sum(e.get("searches", 1 if e["ok"] else 0) for e in entries)
+    parts = ([f"read {read:,} of {total:,}"] if cut > no_total else []) + (
+        [f"{no_total} returned the most one search can"] if no_total else [])
+    return f"{cut} of {searches} searches left results unread ({'; '.join(parts)})"
 
 
 def record(source: str, ok: bool, count: int = 0, error: str | None = None,

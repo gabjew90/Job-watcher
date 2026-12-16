@@ -197,7 +197,7 @@ of 2026-08 are noted there — e.g. Microsoft moved from
   `truncated`, in the digest. The board's "Left unread" column compares
   results read with the site's own totals; searches overlap and most unread
   results are irrelevant, so it is not a count of missed roles. The run log
-  names each cut search (`UNREAD`). A day with no new or closed postings sends no digest unless a main
+  names each cut search (`UNREAD`); for Workday that is the laptop task's log. A day with no new or closed postings sends no digest unless a main
   feed is down (Indeed, the Workday cache, a hyperscaler, or most boards of
   one provider).
 - Posting liveness: a posting closes only when its source says it is gone on
