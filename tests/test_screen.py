@@ -287,10 +287,53 @@ def test_a_tracked_posting_under_a_new_location_is_not_judged_again(memory, monk
     assert [k.job_id for k in kept] == [j.job_id] and screen.load() == {}
 
 
-@pytest.mark.parametrize("flag", ["hidden", "owner_closed"])
-def test_a_remembered_drop_still_holds_a_copy_of_a_role_the_owner_turned_away(memory, monkeypatch, flag):
-    j, seen = nebius("Singapore", active=False, closed="2026-12-01", **{flag: True})
+def test_a_reopened_role_shows_where_it_is_open_now():
+    from src import state
+    j, seen = nebius("Singapore", active=False, closed="2026-12-15",
+                     locations=["Remote - Europe"], work_mode="remote", work_mode_by="fetch")
+    state.split_new([j], seen)
+    (rec,) = seen.values()
+    assert (rec["location"], rec["locations"], rec["work_mode"]) == ("Singapore", ["Singapore"], "")
+
+
+def test_a_repost_under_a_new_id_reopens_only_if_it_passes_the_keyword_filter(memory, monkeypatch):
+    """Same title, another posting: what split_new would absorb is never
+    judged. One the keyword filter rejects may be a different job, and its
+    link must not land on the record."""
+    from dataclasses import replace
+    from src import state
+    j, seen = nebius("Singapore", active=False, closed="2026-12-15")
+    repost = replace(j, url="https://job-boards.greenhouse.io/nebius/jobs/5999999101")
+    screen.save({repost.job_id: "2099-01-01"})
+    monkeypatch.setattr(screen, "judge", no_judging)
+    kept, _, _ = screen.apply([repost], [], seen, CONFIG)
+    assert kept == []
+    kept, _, _ = screen.apply([repost], [repost], seen, CONFIG)
+    assert state.split_new(kept, seen) == []
+    (rec,) = seen.values()
+    assert rec["active"] and rec["url"] == repost.url
+
+
+def test_a_copy_of_a_hidden_role_is_neither_judged_nor_passed_on(memory, monkeypatch):
+    j, seen = nebius("Singapore", active=False, closed="2026-12-01", hidden=True)
+    monkeypatch.setattr(screen, "judge", no_judging)
+    kept, _, _ = screen.apply([j], [j], seen, CONFIG)
+    assert kept == []
+
+
+def test_a_remembered_drop_holds_a_relisting_of_a_role_the_owner_closed(memory, monkeypatch):
+    j, seen = nebius("Singapore", active=False, closed="2026-12-01", owner_closed=True)
     screen.save({j.job_id: "2099-01-01"})
     monkeypatch.setattr(screen, "judge", no_judging)
     kept, _, stats = screen.apply([j], [j], seen, CONFIG)
     assert kept == [] and stats["held"] == 1
+
+
+def test_the_owners_verdicts_are_applied_before_the_title_screen():
+    """The screen reads `owner_closed` and `hidden`, so a verdict filed since
+    the last run must already be on the record. (Read as text: importing
+    src.main needs packages the test job does not install.)"""
+    from pathlib import Path
+    main = Path("src/main.py").read_text(encoding="utf-8")
+    assert (main.index("feedback.sweep_state(") < main.index("feedback.apply_verdicts(")
+            < main.index("screen.apply(") < main.index("expiry.sweep(") < main.index("split_new("))
