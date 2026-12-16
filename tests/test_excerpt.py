@@ -34,7 +34,8 @@ def test_a_marker_in_the_closing_text_does_not_hide_the_job():
 
 
 def test_the_excerpt_fills_its_room_even_without_shared_text():
-    text = role_excerpt(JOBS[0].description, 1500)
+    d = ABOUT + DUTIES["Gas Lead"] * 20 + "You will receive a confirmation email."
+    text = role_excerpt(d, 1500)
     assert len(text) == 1500 and DUTIES["Gas Lead"].strip() in text
 
 
@@ -53,6 +54,17 @@ def test_duties_common_to_a_few_of_many_roles_are_not_boilerplate():
                 + " SpaceX was founded to make life multiplanetary.") for i in range(60)]
     shared = shared_text(many)["spacex"]
     assert any("multiplanetary" in s for s in shared) and not any("installandtest" in s for s in shared)
+
+
+def test_one_role_posted_for_many_cities_keeps_its_duties():
+    """Neara lists one role nine times, by city."""
+    ads = [Job(title=f"{t} - {c}", company="Neara", location=c, url=f"https://x/{t}{c}", source="ashby",
+               description=f"{ABOUT}You will drive adoption of the platform with key customers.")
+           for t in ("Value Architect", "Sr. Value Architect II") for c in ("Austin", "Dallas", "Houston", "Denver")]
+    ads += [Job(title=t, company="Neara", location="US", url=f"https://x/{t}", source="ashby", description=ABOUT)
+            for t in ("Counsel", "Designer", "Recruiter", "Accountant")]
+    shared = shared_text(ads)["neara"]
+    assert shared and not any("driveadoption" in s for s in shared)
 
 
 def test_short_and_empty_descriptions_pass_through():

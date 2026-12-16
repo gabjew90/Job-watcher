@@ -133,9 +133,10 @@ def _parse_json(text: str) -> list[dict]:
 # main.py, so the eval grades what production serves — while the cap was
 # in main.py the eval graded an intermediate band no record ever carried.
 # Bump POLICY_VERSION when this policy changes, so scoring_fingerprint
-# distinguishes records scored under it.
+# distinguishes records scored under it. 2: the excerpt follows the job, not
+# the first marker (2026-12-16).
 SENIORITY_CAP = "weak"
-POLICY_VERSION = 1
+POLICY_VERSION = 2
 
 
 def pay_cap(rec: dict, floor: float) -> bool:

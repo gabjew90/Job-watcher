@@ -287,17 +287,27 @@ def _piece_key(text: str) -> str:
     return re.sub(r"\W", "", text.lower())[:160]
 
 
+_LEVEL = re.compile(r"\b(?:senior|sr|junior|jr|staff|principal|lead|associate|i{1,3}|iv|v|\d+)\b\.?")
+
+
+def _role_family(title: str) -> str:
+    """'Sr. Solar Tech II - Austin, TX' and 'Solar Tech (Night)' are one."""
+    base = re.split(r"\s[-–—|]\s|[,(/]", title.lower())[0]
+    return re.sub(r"\W", "", _LEVEL.sub("", base)) or _piece_key(title)
+
+
 def shared_text(jobs) -> dict[str, set[str]]:
-    """Per company, the sentences that say nothing about one job: those in at
-    least four of its postings and 15% of them (company introductions,
-    benefits, legal notices). The share matters: SpaceX's hundreds of
-    technician postings have duties in common, and those are about the job."""
+    """Per company, the sentences that say nothing about one job: those found
+    under at least four of its role titles and 15% of them (company
+    introductions, benefits, legal notices). One role posted for several
+    cities or levels counts once, since its duties repeat too. The share
+    matters for SpaceX, whose many technician roles have duties in common."""
     titles: dict[str, set] = {}
     where: dict[str, dict[str, set]] = {}
     for j in jobs:
         if not j.description:
             continue
-        company, title = company_key(j.company), _piece_key(j.title)
+        company, title = company_key(j.company), _role_family(j.title)
         titles.setdefault(company, set()).add(title)
         found = where.setdefault(company, {})
         for a, b in _pieces(j.description):
@@ -331,7 +341,7 @@ def role_excerpt(description: str, limit: int, shared: set[str] | frozenset = fr
     start = min(max(0, min(hits) - 100), last) if hits else 0
     if shared:
         own = [(a, b) for a, b in _pieces(description)
-               if _piece_key(description[a:b]) not in shared]
+               if len(key := _piece_key(description[a:b])) > 20 and key not in shared]
 
         def about_the_job(s: int) -> int:
             return sum(max(0, min(b, s + limit) - max(a, s)) for a, b in own)
