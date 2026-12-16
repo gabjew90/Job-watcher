@@ -6,7 +6,8 @@ on:
     # cron drifts by hours and skips firings outright (2026-09-17: the single
     # slot never fired). The fallback is free when the primary ran: the title
     # screen judges only unseen titles and triage scores only new postings,
-    # so a run with nothing new makes no model calls and posts no digest.
+    # so a run with nothing new makes no model calls and posts no digest
+    # (except, once a day, when a main feed is down).
     # Claude usage is set by the day's new postings, not the run count; the
     # 2026-09-15 weekly-limit outage came from interactive sessions on the
     # same subscription. Off-the-hour minutes queue better.
