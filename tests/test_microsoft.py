@@ -81,25 +81,33 @@ def test_each_run_reads_another_depth_and_the_pilot_ends(site):
         depths.append(sorted({c[2] for c in site.calls if c[0] == "search"}))
     assert depths == [[1, 2], [1, 3], [1, 4], [1, 5], [1, 2], [1]]
     run = site.pilot()["runs"][0]
+    starts = [r["searches"][0]["term"] for r in site.pilot()["runs"]]
+    assert starts == ["a", "b", "c", "a", "b"] and site.pilot()["turn"] == h.PILOT_RUNS + 1
     assert len(site.pilot()["runs"]) == h.PILOT_RUNS and run["requests"] == h.MICROSOFT_BUDGET
     assert run["searches"][0]["term"] == "a" and len(run["searches"][0]["ids"]) == 10
 
 
-def test_only_roles_that_can_still_change_are_described(site):
-    """Scored, dropped and already read roles cost no request."""
+def test_only_roles_that_can_still_change_are_described(site, monkeypatch):
+    """Scored, excluded and already read roles cost no request; one dropped
+    unread comes last."""
     everything = site.run(["a"])
     described = {c[1] for c in site.calls if c[0] == "describe"}
     assert described and not described & {c[1] for c in (site.run(["a"]), site.calls)[1] if c[0] == "describe"}
-    tracked, flagged, dropped = list(everything.values())[:3]
+    tracked, flagged, dropped, unscored, applied, excluded = list(everything.values())[:6]
     h.PILOT_FILE.unlink()
     rec = {"company": "Microsoft", "location": "US", "source": "microsoft"}
-    site.seen[tracked.job_id] = {**rec, "title": tracked.title, "url": tracked.url}
-    site.seen[flagged.job_id] = {**rec, "title": flagged.title, "url": flagged.url, "rescore": "why"}
+    site.seen[tracked.job_id] = {**rec, "title": tracked.title, "url": tracked.url, "score": 35}
+    site.seen[flagged.job_id] = {**rec, "title": flagged.title, "url": flagged.url, "rescore": "why", "score": 35}
+    site.seen[unscored.job_id] = {**rec, "title": unscored.title, "url": unscored.url}
+    site.seen[applied.job_id] = {**rec, "title": applied.title, "url": applied.url, "rescore": "why",
+                                 "score": 35, "applied": "2026-12-01"}
     site.dropped[dropped.job_id] = "2099-01-01"
+    monkeypatch.setitem(CONFIG, "title_exclusions", [excluded.title.lower()])
     site.run(["a"])
     asked = [c[1] for c in site.calls if c[0] == "describe"]
-    assert asked[0] == flagged.url.split("/")[-1]
-    assert not {tracked.url.split("/")[-1], dropped.url.split("/")[-1]} & set(asked)
+    pid = lambda j: j.url.split("/")[-1]  # noqa: E731
+    assert set(asked[:2]) == {pid(flagged), pid(unscored)} and asked[-1] == pid(dropped)
+    assert not {pid(tracked), pid(applied), pid(excluded)} & set(asked)
 
 
 def test_a_refusal_waits_as_asked_and_is_retried_once(site):
@@ -126,3 +134,32 @@ def test_a_long_wait_is_not_sat_out(site):
 def test_refused_descriptions_cost_no_role(site):
     site.refuse = lambda kind, term, page: Resp(429) if kind == "describe" else None
     assert len(site.run()) == 60 and kinds(site).count("describe") == 4
+
+
+def test_a_run_cut_short_does_not_use_up_a_depth(site):
+    site.refuse = lambda kind, term, page: Resp(429) if page == 2 or term == "c" else None
+    site.run()
+    assert not site.pilot()["runs"][0]["deeper"]
+    site.refuse = lambda kind, term, page: None
+    site.run()
+    assert [r["depth"] for r in site.pilot()["runs"]] == [2, 2]
+
+
+def test_an_empty_description_is_tried_three_times(site):
+    site.refuse = lambda kind, term, page: Resp(data={}) if kind == "describe" else None
+    tries = 0
+    for _ in range(5):
+        site.run(["a"])
+        tries += ("describe", "a10", 0) in site.calls
+    assert tries == h.DESCRIPTION_TRIES and "a10" not in site.pilot()["described"]
+
+
+def test_a_refusal_never_reads_as_a_closed_role(monkeypatch):
+    from src import expiry
+    answers = [Resp(data={"display_job_id": "7"}), Resp(429, data={"message": "slow down"})]
+    asked = []
+    monkeypatch.setattr(expiry.time, "sleep", lambda s: None)
+    monkeypatch.setattr(expiry.requests, "get", lambda url, **kw: asked.append(url) or answers[len(asked) - 1])
+    assert expiry._microsoft_alive("https://apply.careers.microsoft.com/careers/job/1") is None and len(asked) == 2
+    monkeypatch.setattr(h, "microsoft_refusing", True)
+    assert expiry._microsoft_alive("https://apply.careers.microsoft.com/careers/job/1") is None and len(asked) == 2

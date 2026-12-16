@@ -40,16 +40,20 @@ MICROSOFT_JOB_URL = "https://apply.careers.microsoft.com/api/apply/v2/jobs/{pid}
 # Pilot (issue 399, approved 2026-12-16): do the pages after the first hold
 # good roles? Each run reads page one of every phrase and one deeper page,
 # 2 to 5 in turn, and spends what is left on descriptions of new roles.
-# MICROSOFT_BUDGET covers everything, retries included, and is below what a
-# run sent before: every result's description was fetched again each run,
-# though 13 of some 1,000 results in two weeks were new. After PILOT_RUNS
-# runs only page one is read, until the results set a cutoff.
+# MICROSOFT_BUDGET covers this fetch, retries included, and is below what it
+# sent before: every result's description was fetched again each run, though
+# 13 of some 1,000 results in two weeks were new. (expiry.py's checks of
+# open roles come on top, as before.) After PILOT_RUNS runs that read a
+# deeper page only page one is read, until the results set a cutoff.
 MICROSOFT_BUDGET = 24
 MICROSOFT_PAUSE = 3
 MICROSOFT_PAGE = 10   # it serves ten whatever "num" asks for
 PILOT_FILE = Path("state/microsoft_pilot.json")
 PILOT_RUNS = 5
 PILOT_PAGES = (2, 3, 4, 5)
+DESCRIPTION_TRIES = 3
+# Set when Microsoft kept refusing this run, so expiry.py asks nothing more.
+microsoft_refusing = False
 
 
 class _Microsoft:
@@ -107,37 +111,46 @@ def _microsoft_job(pos: dict) -> Job:
 def _load_pilot() -> dict:
     if PILOT_FILE.exists():
         return json.loads(PILOT_FILE.read_text(encoding="utf-8"))
-    return {"runs": [], "names": {}, "described": []}
+    return {"turn": 0, "runs": [], "names": {}, "described": [], "blank": {}}
 
 
-def _wants_description(jobs: dict[str, Job], config: dict, described: set) -> list[str]:
+def _wants_description(jobs: dict[str, Job], config: dict, pilot: dict) -> list[str]:
     """Ids of the roles whose description can still change something, best
-    chance first: those flagged for another scoring, then new ones whose
-    title passes the keyword filter or could be rescued, then other new
-    ones. Roles already scored, dropped or read are left out."""
+    chance first: tracked ones without a score or flagged for another, then
+    new ones whose title passes the keyword filter or could be rescued,
+    then the rest. A role the title screen dropped unread stays in line: its
+    text can still pass the keyword filter. Scored, excluded and already
+    read roles are left out."""
+    described = set(pilot["described"])
+    blank = {pid for pid, n in pilot["blank"].items() if n >= DESCRIPTION_TRIES}
     seen = state.load()
     tracked, dropped = state.Tracked(seen), screen.load()
     signals = [k.lower() for k in config.get("rescue_title_keywords", [])]
     ranked = []
     for pid, job in jobs.items():
+        if pid in blank or filters.is_excluded(job, config["title_exclusions"]):
+            continue
         rec = tracked.same_posting(job)
         if rec is not None:
-            if rec.get("rescore") and not state.suppressed(rec):
+            if (rec.get("rescore") or "score" not in rec) and state.may_rescore(rec):
                 ranked.append((0, pid))
-        elif job.job_id not in dropped and pid not in described:
+        elif pid not in described:
             likely = filters.apply_filters([job], config) or any(s in job.title.lower() for s in signals)
-            ranked.append((1 if likely else 2, pid))
+            ranked.append((3 if job.job_id in dropped else 1 if likely else 2, pid))
     return [pid for _, pid in sorted(ranked, key=lambda r: r[0])]
 
 
 def fetch_microsoft(terms: list[str], config: dict) -> list[Job]:
     """Every phrase's first page before any deeper page, and every search
     before any description, so a refusal costs the least valuable requests."""
+    global microsoft_refusing
     pilot = _load_pilot()
-    n = len(pilot["runs"])
+    # Runs that Microsoft cut short before a deeper page do not count.
+    n = sum(r["deeper"] for r in pilot["runs"])
     depth = PILOT_PAGES[n % len(PILOT_PAGES)] if n < PILOT_RUNS else None
     # Another phrase first each run: refusals fall on the last ones.
-    terms = terms[n % len(terms):] + terms[:n % len(terms)] if terms else []
+    first = pilot["turn"] % max(1, len(terms))
+    terms = terms[first:] + terms[:first]
     site, log_rows = _Microsoft(), []
     jobs: dict[str, Job] = {}
     read: dict[str, int] = {}
@@ -185,7 +198,7 @@ def fetch_microsoft(terms: list[str], config: dict) -> list[Job]:
         health.searched("microsoft", term, count, total[term], limit=MICROSOFT_PAGE)
 
     described = []
-    for pid in _wants_description(jobs, config, set(pilot["described"])):
+    for pid in _wants_description(jobs, config, pilot):
         try:
             resp = site.get(MICROSOFT_JOB_URL.format(pid=pid), params={"domain": "microsoft.com"})
             if resp is None:
@@ -194,15 +207,21 @@ def fetch_microsoft(terms: list[str], config: dict) -> list[Job]:
         except Exception as e:  # noqa: BLE001 - the role is worth keeping without it
             log.debug("microsoft description fetch failed for %s: %s", pid, e)
             continue
+        if not desc:
+            pilot["blank"][pid] = pilot["blank"].get(pid, 0) + 1
+            continue
         jobs[pid].description, jobs[pid].pay = desc, extract_pay(desc)
         described.append(pid)
 
     log.info("microsoft: %d roles from %d searches, %d descriptions, %d of %d requests, %d refused%s",
              len(jobs), len(log_rows), len(described), site.sent, MICROSOFT_BUDGET, site.refused,
              "; stopped" if site.stopped else "")
+    microsoft_refusing = site.stopped
+    pilot["turn"] += 1
     if depth:
         pilot["runs"].append({
             "date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), "depth": depth,
+            "deeper": any(r["page"] > 1 and "error" not in r for r in log_rows),
             "requests": site.sent, "refused": site.refused, "stopped": site.stopped,
             "descriptions": len(described), "searches": log_rows})
         pilot["names"].update({pid: j.title for pid, j in jobs.items()})
