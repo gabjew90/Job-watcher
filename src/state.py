@@ -156,17 +156,24 @@ def rescore_due(state: dict, exclude_ids: set[str], description_for) -> list[str
     return due[:RESCORE_PER_RUN]
 
 
-def note_scored(rec: dict, read_description: bool, old_band: str | None, flagged: bool) -> None:
+def note_scored(rec: dict, read_description: bool) -> None:
     """After a scoring. One made from the title alone (the site refused the
-    description, or had none) is made again, once, when a run reads it. A
-    flagged record that becomes a good fit goes in the next digest: it was
-    first seen in an earlier one's window."""
+    description, or had none) is made again, once, when a run reads it."""
     if read_description:
         rec.pop("rescore", None)
     else:
         rec["rescore"] = "scored without its description"
-    if flagged and rec.get("band") in ("top", "strong") and old_band not in ("top", "strong"):
-        rec["digest_unrated"] = True
+
+
+def announce_raised(state: dict, old_bands: dict[str, str]) -> None:
+    """Put re-scored records that became good fits in the next digest: they
+    were first seen in an earlier one's window. Call after the pay cap,
+    which can take the new band away again."""
+    good = ("top", "strong")
+    for job_id, old in old_bands.items():
+        rec = state.get(job_id)
+        if rec and rec.get("active", True) and rec.get("band") in good and old not in good:
+            rec["digest_unrated"] = True
 
 
 def has_range(pay: str) -> bool:
@@ -301,9 +308,10 @@ def split_new(jobs: list[Job], state: dict) -> list[Job]:
                 if by is None and old:
                     by = "fetch" if legacy_text_mode(old, job.description) else "triage"
                     rec["work_mode_by"] = by
-                # A posting that came without its description says nothing
-                # about the mode when it has none.
-                if old != job.work_mode and (job.work_mode or job.description) and (by in (None, "", "fetch")
+                # Eightfold refuses descriptions on some days; that says
+                # nothing about a mode read from one.
+                refused = job.source == "eightfold" and not (job.work_mode or job.description)
+                if old != job.work_mode and not refused and (by in (None, "", "fetch")
                                              or (by == "tag" and job.work_mode)):
                     rec.update(work_mode=job.work_mode,
                                work_mode_by="fetch" if job.work_mode else "")

@@ -153,12 +153,13 @@ def role(**kw):
 
 def test_a_title_only_score_is_made_again_once_the_description_is_read():
     rec = {"band": "misfit", "score": 15, "active": False, "lowscore": True}
-    state.note_scored(rec, read_description=False, old_band=None, flagged=False)
+    state.note_scored(rec, read_description=False)
     seen = {"x": rec}
     assert state.rescore_due(seen, set(), lambda jid: "") == [], "nothing to read yet"
     assert state.rescore_due(seen, set(), lambda jid: "power") == ["x"]
-    rec.update(band="strong", score=75)
-    state.note_scored(rec, read_description=True, old_band="misfit", flagged=True)
+    rec.update(band="strong", score=75, active=True, lowscore=False)
+    state.note_scored(rec, read_description=True)
+    state.announce_raised(seen, {"x": "misfit"})
     assert "rescore" not in rec and rec["digest_unrated"]
     assert state.rescore_due(seen, set(), lambda jid: "power") == []
 
@@ -170,6 +171,12 @@ def test_closed_hidden_applied_and_owner_rated_records_are_not_scored_again(over
     assert state.rescore_due(seen, set(), lambda jid: "power") == []
 
 
+def test_only_a_role_that_became_a_good_fit_is_announced():
+    seen = {"capped": {"band": "possible"}, "kept": {"band": "strong"}, "gone": {"band": "top", "active": False}}
+    state.announce_raised(seen, {"capped": "weak", "kept": "top", "gone": "weak"})
+    assert not any(r.get("digest_unrated") for r in seen.values())
+
+
 def test_a_posting_without_its_description_does_not_blank_the_work_mode():
     job = role()
     seen = {job.job_id: {"title": job.title, "company": job.company, "location": "US", "url": job.url,
@@ -177,4 +184,9 @@ def test_a_posting_without_its_description_does_not_blank_the_work_mode():
     state.split_new([job], seen)
     assert seen[job.job_id]["work_mode"] == "remote"
     state.split_new([role(description="On site.")], seen)
+    assert seen[job.job_id]["work_mode"] == ""
+    # Paradox never sends a description: its empty mode is an answer.
+    gone = role(source="paradox")
+    seen[job.job_id].update(source="paradox", work_mode="remote", work_mode_by="fetch")
+    state.split_new([gone], seen)
     assert seen[job.job_id]["work_mode"] == ""

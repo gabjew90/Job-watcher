@@ -110,6 +110,7 @@ def main() -> None:
     # Records flagged for another scoring (state.note_scored).
     flagged_ids = state_mod.rescore_due(seen, new_ids | {j.job_id for j in rescue_jobs}, description_for)
     flagged_jobs = [from_record(jid) for jid in flagged_ids]
+    flagged_bands = {jid: seen[jid].get("band") for jid in flagged_ids}
     if flagged_jobs:
         log.info("Re-scoring %d records flagged for it", len(flagged_jobs))
 
@@ -166,8 +167,9 @@ def main() -> None:
     scores = triage.score(to_score, fb["text"])
     # A re-score that drops a top, strong or possible record two or more
     # bands is checked once more (triage.confirm_drops).
-    triage.confirm_drops(rescore_jobs, scores,
-                         {j.job_id: seen[state_key[j.job_id]] for j in rescore_jobs}, fb["text"])
+    again = flagged_jobs + rescore_jobs
+    triage.confirm_drops(again, scores,
+                         {j.job_id: seen[state_key[j.job_id]] for j in again}, fb["text"])
     fingerprint = triage.scoring_fingerprint(fb["text"])
     # Clear misfits (score < 25) are auto-archived: they stay in state for
     # dedupe but never occupy the dashboard or future attention.
@@ -178,12 +180,11 @@ def main() -> None:
         rec = seen.get(state_key.get(job.job_id, job.job_id))
         owner = rec is not None and (rec.get("scoring_fingerprint") or {}).get("owner")
         if rec is not None and not owner:  # an owner's verdict is never overwritten
-            old_band = rec.get("band")
             rec.update({k: s[k] for k in ("band", "score", "rationale",
                                           "seniority_match")})
             rec.pop("pay_capped", None)
             rec["scoring_fingerprint"] = fingerprint
-            state_mod.note_scored(rec, bool(job.description), old_band, job in flagged_jobs)
+            state_mod.note_scored(rec, bool(job.description))
             if s["score"] < archive_floor:
                 rec["active"] = False
                 rec["closed"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -216,6 +217,7 @@ def main() -> None:
                  if r.get("active", True) or r.get("pay_capped"))
     if capped:
         log.info("Pay floor $%s: %d records capped at possible", f"{floor:,.0f}", capped)
+    state_mod.announce_raised(seen, flagged_bands)
     # Best matches (owner, 2026-11-26): top roles whose title matches config
     # "spotlight" sort first on the board and lead the digest.
     try:
