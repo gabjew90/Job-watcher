@@ -57,6 +57,8 @@ def births(wanted: set[str]) -> dict[str, dict]:
             continue
         for j in jobs:
             if j.get("job_id") in wanted:
+                if j.get("source") == "microsoft" and j.get("url", "").startswith("/"):
+                    j["url"] = "https://apply.careers.microsoft.com" + j["url"]   # as stored in 2026-08
                 out.setdefault(j["job_id"], j)
     return out
 
@@ -143,18 +145,19 @@ def repair(seen: dict, born: dict[str, dict], raw: list[Job], alive) -> list[tup
                     done.append(("posted again", jid, before))
             continue
         own, now = pair
-        if owner.get(own) != jid:
-            done.append(("left: another record has its opening", jid, dict(rec)))
-            continue
+        double = owner.get(own) != jid   # another record stands for its opening
         before = dict(rec)
         active = rec.get("active", True)
         job, other = by_id.get(own), by_id.get(now)
-        is_open = True if job else alive(
+        is_open = False if double and active else True if job else alive(
             {**rec, "source": birth["source"]}, birth["url"], birth["title"]) if active else None
         if (active and is_open is False and now not in owner and not any(rec.get(k) for k in OWNED)
                 and (other or alive(rec, rec["url"], rec.get("title", "")))):
             hand_over(jid, rec, now, other)
             what = "handed over"
+        elif double and active:
+            done.append(("left: another record has its opening", jid, before))
+            continue
         else:
             title = job.title if job else birth["title"]
             rec.update(title=title, url=job.url if job else birth["url"],
@@ -174,7 +177,7 @@ def repair(seen: dict, born: dict[str, dict], raw: list[Job], alive) -> list[tup
             renamed = " ".join(before.get("title", "").lower().split()) != " ".join(title.lower().split())
             if renamed and rated > _next_day(rec.get("first_seen", "")):
                 rec["rescore"] = "may have been scored as another opening"
-            if state_mod._market_closed(rec):
+            if state_mod._market_closed(rec) and not double:
                 rec["relinked"] = state_mod._today()
             what = "open, own link back" if active else "closed, own link back"
             if active and other and now not in owner and before.get("band") in ("top", "strong", "possible"):

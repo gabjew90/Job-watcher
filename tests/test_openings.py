@@ -312,3 +312,14 @@ def test_repair_moves_a_dead_link_to_the_posting_that_replaced_it():
     assert [w for w, *_ in done] == ["posted again"] and rec["url"] == new.url
     assert "band" not in rec and "digest_unrated" not in rec and rec["first_seen"] == "2026-11-01"
     assert run([new], seen) == []
+
+
+def test_repair_frees_an_opening_held_by_a_closed_double():
+    """One Microsoft role closed in August had taken in 14 later ones."""
+    own, later = (job("Data Center PM", MS + i, source="microsoft") for i in ("1970393556749027", "1970393557075669"))
+    rec = {"title": own.title, "company": "Acme", "location": own.location, "source": "microsoft", "band": "weak",
+           "active": False, "closed": "2026-08-26", "first_seen": "2026-08-13"}
+    seen = {"first": {**rec, "url": own.url}, "double": {**rec, "url": later.url}}
+    separate_openings.repair(seen, {"first": vars(own), "double": vars(own)}, [], lambda *x: None)
+    assert seen["double"]["url"] == own.url and "relinked" not in seen["double"]
+    assert run([later], seen) == [later]
