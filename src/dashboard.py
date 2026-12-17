@@ -497,7 +497,7 @@ def _merge_similar(records: list[dict]) -> list[dict]:
                     seen.add(key)
                     places.append(p)
         out.append({**best, "_similar": len(g), "_places": places,
-                    "_ids": [r["_id"] for r in copies], "_copies": copies,
+                    "_ids": [r.get("_id") for r in copies], "_copies": copies,
                     "_newest": max(r.get("first_seen", "") for r in g),
                     "spotlight": bool(best.get("spotlight"))})
     return out

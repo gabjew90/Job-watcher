@@ -139,7 +139,15 @@ def posting_key(url: str) -> tuple[str, str] | None:
     if p := re.match(r"([A-Za-z]{1,3})-?\d{3,}", code):
         if not re.fullmatch(r"[0-9a-f-]{12,}", code):   # a hex id, not a code
             return "code-" + p.group(1).upper(), code.upper()
+    if host.endswith("adp.com") and len(code) > 9:
+        host += "/item"   # ADP's board names postings by item, Indeed's links by job number
     return host, code
+
+
+def listing_key(job) -> tuple:
+    """What a fetcher collects postings under: one that several searches
+    return is one, two openings advertised in the same words are two."""
+    return job.title_id, posting_key(job.url)
 
 
 class Opening:
@@ -147,13 +155,15 @@ class Opening:
 
     def __init__(self, company: str, title: str, url: str, apply_url: str = "", requisition: str = ""):
         self.company = company_key(company)
-        self.ids = {k for u in (url, apply_url) if (k := posting_key(u))}
+        ids = [k for u in (url, apply_url) if (k := posting_key(u))]
+        self.ids = set(ids)
         self.reqs = {tuple(requisition.split(":", 1))} if ":" in (requisition or "") else set()
         self.own_ids = {k for k in self.ids if not _aggregator(k[0])}
-        # What proves two postings the same. A Greenhouse requisition does
-        # only with the title: SpaceX files several jobs under one.
-        self.keys = {(self.company, k) for k in self.ids} | {
-            (self.company, r, title_key(title)) for r in self.reqs}
+        # What proves two postings the same, surest first. A Greenhouse
+        # requisition does only with the title: SpaceX files several jobs
+        # under one.
+        self.keys = [(self.company, k) for k in ids] + [
+            (self.company, r, title_key(title)) for r in self.reqs]
 
     @classmethod
     def of(cls, p) -> "Opening":

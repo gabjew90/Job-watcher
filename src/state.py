@@ -240,6 +240,14 @@ def _adopt_link(rec: dict, job: Job, listed: dict[str, tuple | None]) -> None:
             rec["url"] = job.url
 
 
+def _add_place(rec: dict, job: Job) -> None:
+    """Record an extra metro on the surviving row instead of alerting the
+    same opening again."""
+    places = rec.setdefault("locations", [rec.get("location", "")])
+    if job.location and job.location not in places:
+        places.append(job.location)
+
+
 class Tracked:
     """The record each posting belongs to, if one is tracked. The title
     screen and split_new both ask here: when they disagreed, the screen held
@@ -248,6 +256,9 @@ class Tracked:
     def __init__(self, state: dict):
         self.state = state
         self.twins, self.groups, self.by_key, self.openings = {}, {}, {}, {}
+        # Title and city of this run's postings that carry an employer's id:
+        # a record without one there is left for them (split_new).
+        self.reserved: set[tuple] = set()
         # Active records last, so a key shared with an old closed copy maps to
         # the open one: matching the closed one would reopen a duplicate.
         for r in sorted(state.values(), key=lambda r: bool(r.get("active", True))):
@@ -277,33 +288,39 @@ class Tracked:
             if key in self.by_key:
                 return self.by_key[key]
         rec = self.state.get(job.job_id)
-        return rec if rec is not None and not self.differs(rec, opening) else None
+        if rec is None or self.differs(rec, opening) or self.buried(rec, job, opening):
+            return None
+        return rec
+
+    def buried(self, rec: dict, job: Job, opening: Opening) -> bool:
+        """A closed record this posting cannot reopen, though only its words
+        tie them: a live posting at the employer would stay hidden behind it."""
+        return bool(opening.own_ids and job.source not in AGGREGATOR_SOURCES and _market_closed(rec)
+                    and str(rec.get("closed", ""))[:10] < _today() and not _may_reopen(rec, job))
 
     def differs(self, rec: dict, opening: Opening) -> bool:
         """Whether the employer's ids say the record is another opening."""
         known = self.openings.get(id(rec)) or Opening.of(rec)
         return known.differs(opening)
 
-    def alike(self, job: Job, opening: Opening) -> tuple[dict | None, bool]:
-        """(record of the same title at the same company, in the same city):
-        one the employer's ids do not say is another opening. Not a closed
-        one this posting cannot reopen, when only the title ties them: a
-        live posting at the employer would stay hidden behind it."""
-        direct = bool(opening.own_ids) and job.source not in AGGREGATOR_SOURCES
+    def alike(self, job: Job, opening: Opening) -> dict | None:
+        """A record of the same title at the same company, city first:
+        one the employer's ids do not say is another opening."""
         for index, key in ((self.twins, twin_key(job.company, job.title, job.location)),
                            (self.groups, group_key(job.company, job.title))):
             for rec in reversed(index.get(key, [])):
-                if self.differs(rec, opening):
+                if self.differs(rec, opening) or self.buried(rec, job, opening):
                     continue
-                if not (direct and _market_closed(rec) and str(rec.get("closed", ""))[:10] < _today()
-                        and not _may_reopen(rec, job)):
-                    return rec, index is self.twins
-        return None, False
+                if index is self.groups and opening.own_ids and not self.openings[id(rec)].own_ids and twin_key(
+                        rec.get("company", ""), rec.get("title", ""), rec.get("location", "")) in self.reserved:
+                    continue
+                return rec
+        return None
 
     def find(self, job: Job) -> dict | None:
         """The same posting, else the same title at the same company."""
         opening = Opening.of(job)
-        return self.same_posting(job, opening) or self.alike(job, opening)[0]
+        return self.same_posting(job, opening) or self.alike(job, opening)
 
 
 def assign_keys(jobs: list[Job], state: dict) -> None:
@@ -323,14 +340,19 @@ def assign_keys(jobs: list[Job], state: dict) -> None:
             if rec is not None and not rec.get("requisition"):
                 rec["requisition"] = job.requisition
                 tracked.learn(rec)
-    first: dict[str, Opening] = {}
+    holders: dict[str, list[Opening]] = {}
     for job, opening in openings:
         rec, same = state.get(job.title_id), tracked.same_posting(job, opening)
-        if rec is not None and same is not None and same is not rec:
-            job.key = key_of[id(same)]
-        elif (tracked.differs(rec, opening) if rec is not None
-              else first.setdefault(job.title_id, opening).differs(opening)):
+        if rec is None:
+            held = holders.setdefault(job.title_id, [])
+            if any(o.differs(opening) for o in held):
+                job.key = _own_key(job, opening)
+            else:
+                held.append(opening)
+        elif same is None:
             job.key = _own_key(job, opening)
+        elif same is not rec:
+            job.key = key_of[id(same)]
 
 
 def _own_key(job: Job, opening: Opening) -> str:
@@ -350,42 +372,32 @@ def split_new(jobs: list[Job], state: dict) -> list[Job]:
     new = []
     updated = 0
 
-    # The surest match first: of two openings with one title, the one in a
-    # record's own city claims a record that names no employer id.
-    def strength(job: Job) -> int:
-        opening = Opening.of(job)
-        if tracked.same_posting(job, opening):
-            return 0
-        rec, same_city = tracked.alike(job, opening)
-        return 1 if same_city else 2 if rec else 3
-
+    # Of two openings with one title, the one in a record's own city claims
+    # a record that names no employer id.
+    tracked.reserved = {twin_key(j.company, j.title, j.location) for j in jobs
+                        if j.source not in AGGREGATOR_SOURCES and Opening.of(j).own_ids}
     listed = {j.url: posting_key(j.url) for j in jobs}
-    for job in sorted(jobs, key=strength):
+    for job in jobs:
         opening = Opening.of(job)
         same = tracked.same_posting(job, opening)
         if same is None and job.job_id in state:
             job.key = _own_key(job, opening)   # another opening has the plain one
+        if (same is not None and same.get("title") != job.title
+                and (same.get("source") in (job.source, *AGGREGATOR_SOURCES)
+                     if job.source not in AGGREGATOR_SOURCES
+                     else posting_key(job.url) == posting_key(same.get("url", "")))):
+            # Same ATS id, new title: the employer renamed the role. Not on
+            # the word of another site, whose wording may differ.
+            same["title"] = job.title
         if same is None or same is not state.get(job.job_id):
-            twin = same
-            if (twin is not None and twin.get("title") != job.title
-                    and (twin.get("source") in (job.source, *AGGREGATOR_SOURCES)
-                         if job.source not in AGGREGATOR_SOURCES
-                         else posting_key(job.url) == posting_key(twin.get("url", "")))):
-                # Same ATS id, new title: the employer renamed the role. Not
-                # on the word of another site, whose wording may differ.
-                twin["title"] = job.title
-            twin = twin or tracked.alike(job, opening)[0]
+            twin = same or tracked.alike(job, opening)
             if twin is not None and twin.get("owner_closed"):
                 # The owner closed that one; a relisting is a new opening.
                 twin = None
             if twin is not None:
                 updated += _reopen(twin, job)
                 _adopt_link(twin, job, listed)
-                # Record the extra metro on the surviving row instead of
-                # alerting the same opening again.
-                locs = twin.setdefault("locations", [twin.get("location", "")])
-                if job.location and job.location not in locs:
-                    locs.append(job.location)
+                _add_place(twin, job)
                 updated += _merge_fields(twin, job)
                 tracked.learn(twin)
                 continue
@@ -421,6 +433,7 @@ def split_new(jobs: list[Job], state: dict) -> list[Job]:
                                work_mode_by="fetch" if job.work_mode else "")
                     updated += 1
             _adopt_link(rec, job, listed)   # after the mode, which compares sources
+            _add_place(rec, job)
             # Backfill fields added after this record was first stored.
             updated += _merge_fields(rec, job)
             tracked.learn(rec)

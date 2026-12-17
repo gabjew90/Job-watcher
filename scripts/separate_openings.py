@@ -105,7 +105,7 @@ def repair(seen: dict, born: dict[str, dict], raw: list[Job], alive) -> list[tup
         for k in RATING:
             rec.pop(k, None)
         if other:
-            rec.update(title=other.title, location=other.location, url=other.url, pay=other.pay,
+            rec.update(title=other.title, location=other.location, url=other.url, source=other.source, pay=other.pay,
                        date_posted=other.date_posted, work_mode=other.work_mode,
                        work_mode_by="fetch" if other.work_mode else "")
         else:
@@ -149,7 +149,8 @@ def repair(seen: dict, born: dict[str, dict], raw: list[Job], alive) -> list[tup
         before = dict(rec)
         active = rec.get("active", True)
         job, other = by_id.get(own), by_id.get(now)
-        is_open = True if job else alive(rec, birth["url"], birth["title"]) if active else None
+        is_open = True if job else alive(
+            {**rec, "source": birth["source"]}, birth["url"], birth["title"]) if active else None
         if (active and is_open is False and now not in owner and not any(rec.get(k) for k in OWNED)
                 and (other or alive(rec, rec["url"], rec.get("title", "")))):
             hand_over(jid, rec, now, other)
@@ -157,6 +158,7 @@ def repair(seen: dict, born: dict[str, dict], raw: list[Job], alive) -> list[tup
         else:
             title = job.title if job else birth["title"]
             rec.update(title=title, url=job.url if job else birth["url"],
+                       source=job.source if job else birth["source"],
                        location=job.location if job else birth["location"])
             rec["locations"] = [rec["location"]]
             theirs = {j.pay for j in raw if j.company == rec.get("company") and posting_key(j.url) == now}

@@ -49,6 +49,9 @@ def scored(seen, key, band="possible", **kw):
     ("https://jobs.ashbyhq.com/acme/ae065199-655b-492d-8038-ad256e6df6f2",
      ("jobs.ashbyhq.com", "ae065199-655b-492d-8038-ad256e6df6f2")),
     ("https://acme.breezy.hr/p/ae5736e5a901-director", ("acme.breezy.hr", "ae5736e5a901")),
+    ("https://workforcenow.adp.com/x/recruitment.html?cid=a&jobId=9201878551101_5",
+     ("workforcenow.adp.com/item", "9201878551101")),
+    ("https://workforcenow.adp.com/x/recruitment.html?cid=a&jobId=568025", ("workforcenow.adp.com", "568025")),
     ("https://grnh.se/po9bl01o1us", None), ("", None),
 ])
 def test_posting_key(url, key):
@@ -131,6 +134,52 @@ def test_indeed_copies_without_an_employer_id_still_collapse():
     assert seen[copies[0].job_id]["url"] == there.url
 
 
+def test_an_indeed_copy_found_the_same_day_takes_its_own_citys_opening():
+    copy = job("Energy Manager", "https://www.indeed.com/viewjob?jk=1a2b3c4d5e6f", "Reno, NV", source="indeed")
+    waco, reno = job("Energy Manager", QTS + "x/E_R3000", "Waco, TX"), job("Energy Manager", QTS + "x/E_R4000", "Reno, NV, USA")
+    seen = {}
+    assert run([copy, waco, reno], seen) == [copy, waco]
+    assert seen[copy.job_id]["url"] == reno.url and seen[waco.job_id]["url"] == waco.url
+
+
+def test_three_postings_in_the_same_words_get_the_screens_attention_each():
+    words = ("Energy Manager", "Reno, NV")
+    copy = job(words[0], "https://www.indeed.com/viewjob?jk=1a2b3c4d5e6f", words[1], source="indeed")
+    a, b = (job(words[0], f"{QTS}x/E_R{n}000", words[1]) for n in (3, 4))
+    state.assign_keys([copy, a, b], {})
+    assert copy.job_id == a.job_id != b.job_id
+
+
+def test_a_renamed_posting_is_renamed_even_into_anothers_words():
+    a, b = job("Energy Manager", QTS + "x/E_R3000"), job("Program Manager", QTS + "x/E_R4000")
+    seen = {}
+    run([a, b], seen)
+    renamed = job("Energy Manager", b.url)
+    assert run([a, renamed], seen) == [] and seen[b.job_id]["title"] == "Energy Manager"
+
+
+def test_a_search_page_keeps_both_of_two_like_openings(monkeypatch):
+    from src.sources import workday
+    rows = [{"title": "Energy Manager", "externalPath": f"/job/x/E_R{n}000", "locationsText": "2 Locations"}
+            for n in (3, 4)]
+    reply = types.SimpleNamespace(status_code=200, raise_for_status=lambda: None,
+                                  json=lambda: {"jobPostings": rows, "total": 2})
+    monkeypatch.setattr(workday.requests, "post", lambda *a, **k: reply)
+    monkeypatch.setattr(workday.time, "sleep", lambda s: None)
+    board = {"tenant": "t", "host": "t.wd1.myworkdayjobs.com", "site": "S", "company": "T"}
+    got = workday.fetch_direct({"workday_boards": [board], "search_terms": ["a", "b"]})
+    assert sorted(j.url[-5:] for j in got) == ["R3000", "R4000"]
+
+
+def test_a_digest_row_links_every_posting_of_a_role():
+    from src import notify
+    recs = [{"title": f"Buyer ({c})", "company": "Acme", "location": c, "url": f"https://x/{c}", "band": b, "score": 75,
+             "first_seen": "2026-12-16"} for c, b in (("Reno", "strong"), ("Waco", "strong"), ("Ames", "possible"))]
+    text = notify.build_digest(recs)
+    assert "**2** strong" in text and text.count("| Acme |") == 1
+    assert "2 postings: " in text and all(f"(https://x/{c})" in text for c in ("Reno", "Waco", "Ames"))
+
+
 def test_a_listed_namesake_does_not_keep_a_filled_role_open(monkeypatch):
     monkeypatch.setattr(expiry, "_board_counts", lambda rec, boards: 5)
     url = "https://job-boards.greenhouse.io/acme/jobs/{}"
@@ -152,6 +201,9 @@ def test_a_live_posting_is_not_hidden_by_a_closed_copy_of_its_title():
     rec.update(url=copy.url, source="indeed", closed="2026-11-28")
     assert run([live], seen) == [live] and not rec["active"]
     assert run([live], seen) == []
+    rec.update(url=copy.url, source="indeed", closed="2026-11-28")
+    same_place = job("Project Engineer", QTS + "x/PE_R5000")
+    assert run([same_place], seen) == [same_place] and same_place.job_id != copy.job_id
 
 
 def test_an_application_does_not_mark_another_opening(tmp_path):
@@ -215,7 +267,7 @@ def test_each_role_is_scored_on_its_own_text(monkeypatch, tmp_path):
 
 def test_repair_gives_each_record_its_own_posting_back():
     a, b, c, d = (job("Energy Manager", f"{QTS}x/E_R{n}000", f"City {n}") for n in (3, 4, 5, 6))
-    rec = lambda j, link, **kw: {"title": j.title, "company": j.company, "location": j.location, "source": "workday",  # noqa: E731
+    rec = lambda j, link, **kw: {"title": j.title, "company": j.company, "location": j.location, "source": "phenom",  # noqa: E731
                                  "url": link.url, "locations": [j.location, link.location], "band": "top", "score": 90,
                                  "first_seen": "2026-11-01", **kw}
     seen = {"own is live": rec(a, b), "own is gone": rec(c, d),
@@ -229,6 +281,7 @@ def test_repair_gives_each_record_its_own_posting_back():
                                             ("closed, own link back", "closed"), ("separated", b.job_id)]
     kept, handed, closed = (seen[k] for k in ("own is live", "own is gone", "closed"))
     assert (kept["url"], kept["locations"], kept["band"]) == (a.url, ["City 3"], "top")
+    assert kept["source"] == handed["source"] == closed["source"] == "workday", "the site its link is on"
     assert (handed["url"], handed["location"]) == (d.url, "City 6") and "band" not in handed and "digest_unrated" not in handed
     assert "band" not in seen[b.job_id] and seen[b.job_id]["first_seen"] == "2026-11-01", "scored, not announced"
     assert run([a, b, d], seen) == []

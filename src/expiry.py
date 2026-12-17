@@ -578,7 +578,7 @@ def _missing_from_boards(seen: dict, raw_jobs: list[Job], config: dict) -> dict[
     for j in listed:
         opening = Opening.of(j)
         present_groups.setdefault(group_key(j.company, j.title), []).append(opening)
-        present_ids |= opening.keys
+        present_ids.update(opening.keys)
     boards = _ats_boards(config)
     tracked: dict[tuple[str, str], int] = {}
     missing: dict[tuple[str, str], list[str]] = {}
@@ -594,7 +594,7 @@ def _missing_from_boards(seen: dict, raw_jobs: list[Job], config: dict) -> dict[
         counts[board] = count
         tracked[board] = tracked.get(board, 0) + 1
         opening = Opening.of(rec)
-        if (job_id in present or opening.keys & present_ids
+        if (job_id in present or not present_ids.isdisjoint(opening.keys)
                 or any(not opening.differs(o) for o in present_groups.get(
                     group_key(rec.get("company", ""), rec.get("title", "")), ()))):
             _seen_again(rec)
