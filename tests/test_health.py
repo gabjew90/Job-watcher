@@ -176,3 +176,25 @@ def test_relevant_postings_are_counted_by_source_label(monkeypatch):
             job("indeed", "NVIDIA"), job("workday", "Someone else"), job("phenom", "Mission Co")]
     assert main.relevant_by_source(kept, config) == {
         "workday:nvidia": 2, "eightfold:NVIDIA": 1, "successfactors:PG&E": 1}
+
+
+def test_dry_run_report_lists_scored_postings_with_bands(monkeypatch, tmp_path):
+    import importlib
+    import json as _json
+    import types
+    for name in ("jobspy", "pandas"):   # not installed in CI
+        if name not in sys.modules:
+            monkeypatch.setitem(sys.modules, name, types.SimpleNamespace(scrape_jobs=None))
+    main = importlib.import_module("src.main")
+    from src.models import Job
+    monkeypatch.setattr(main, "DRY_REPORT", tmp_path / "dry_run.json")
+    new = Job(title="Director, Product Line Management", company="Flex", location="US",
+              url="https://x/1", source="workday", description="")
+    old = Job(title="VP Global Product", company="Eaton", location="US",
+              url="https://x/2", source="indeed", description="")
+    seen = {new.job_id: {"band": "strong", "score": 75, "rationale": "fit", "url": "https://x/1"},
+            old.job_id: {"band": "strong", "score": 75, "rationale": "Stretch: fit", "url": "https://x/2"}}
+    main.dry_report([new, old], {old.job_id: "weak"}, seen, {new.job_id}, {"screened": 3})
+    d = _json.loads((tmp_path / "dry_run.json").read_text())
+    assert d["bands"]["strong"] == 2 and d["screen"] == {"screened": 3}
+    assert {(r["kind"], r["band_before"]) for r in d["scored"]} == {("new", None), ("re-score", "weak")}

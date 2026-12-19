@@ -1,4 +1,6 @@
 name: Daily job watch
+# A dry run is named apart, so the backup's gate below never counts it.
+run-name: ${{ inputs.dry_run && 'Dry run' || 'Daily job watch' }}
 
 on:
   schedule:
@@ -12,6 +14,15 @@ on:
     # Off-the-hour minutes queue better.
     - cron: "37 5 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        # Test a change (any branch) without waiting for the evening run:
+        # fetch, screen and score, then stop. No digest, nothing committed;
+        # the scored postings are in the run summary and the dry-run
+        # artifact. Its scoring calls are spent again by the next real run.
+        description: "Dry run: no digest, nothing committed"
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -19,7 +30,9 @@ permissions:
   issues: write
 
 concurrency:
-  group: daily-job-watch
+  # A dry run commits nothing, so it has its own group: it never cancels
+  # or holds up a real run.
+  group: daily-job-watch${{ inputs.dry_run && '-dry' || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -40,7 +53,7 @@ jobs:
           run=true
           if [ "${{ github.event_name }}" = "schedule" ]; then
             since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-            ids=$(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?branch=main&status=success&created=%3E%3D$since&per_page=20" --jq '.workflow_runs[].id' || true)
+            ids=$(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?branch=main&status=success&created=%3E%3D$since&per_page=20" --jq '.workflow_runs[] | select(.display_title != "Dry run") | .id' || true)
             for id in $ids; do
               ok=$(gh api "repos/${{ github.repository }}/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "watch" and .conclusion == "success")] | length' || echo 0)
               if [ "${ok:-0}" -gt 0 ]; then run=false; echo "Run $id ran the pipeline since $since; backup skipped."; break; fi
@@ -76,9 +89,37 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          JOBWATCH_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: python -m src.main
 
+      - name: Dry-run report
+        if: ${{ inputs.dry_run }}
+        run: |
+          python - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json
+          d = json.load(open("data/dry_run.json"))
+          print("## Dry run (no digest, nothing committed)\n")
+          print("Title screen:", d["screen"], "\n")
+          print("Bands:", ", ".join(f"{b} {n}" for b, n in d["bands"].items() if n), "\n")
+          print("| Band | Before | Kind | Title | Company | Rationale |")
+          print("|---|---|---|---|---|---|")
+          for r in d["scored"]:
+              cells = [r["band"] or "", r["band_before"] or "", r["kind"],
+                       f"[{r['title']}]({r['url']})", r["company"], (r["rationale"] or "")[:160]]
+              print("| " + " | ".join(str(c).replace("|", "/") for c in cells) + " |")
+          PY
+
+      - name: Upload dry-run report
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run
+          path: |
+            data/dry_run.json
+            state/source_health.json
+
       - name: Commit state and dashboard
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "job-watcher-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

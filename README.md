@@ -48,7 +48,13 @@ static careers pages with no ATS (regex over the HTML — Flux Power)
   main in the last 20 hours. After a backup-run digest the next evening's
   run may post nothing (digests are 12 hours apart), so a night with the
   laptop off can cost one evening digest; nothing found is lost. GitHub's cron runs hours late, so it cannot set the digest time.
-  Manual runs: the Actions tab.
+  Manual runs: the Actions tab. **Dry run** (owner, 2026-12-19): run
+  "Daily job watch" by hand with `dry_run` ticked, on main or a working
+  branch, to test a change before the evening run. It fetches, screens and
+  scores, then stops: no digest, nothing committed, and it never holds up a
+  real run. The scored postings (band before and after) are in the run's
+  summary and its `dry-run` artifact. Its scoring calls are spent again by
+  the next real run, so use it for changes, not daily.
 - **Notifications**: each run with new postings opens a GitHub Issue labeled
   `job-digest`. Watch the repo (or install the GitHub mobile app) to get
   push/email notifications. No extra secrets needed.
