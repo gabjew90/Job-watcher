@@ -1137,42 +1137,6 @@
       ]
     },
     {
-      "provider": "icims",
-      "company": "Delta Electronics Americas",
-      "base": "https://careers-delta-americas.icims.com", "country": "US",
-      "terms": [
-        "product manager",
-        "product management",
-        "product line",
-        "data center",
-        "power",
-        "energy storage",
-        "switchgear",
-        "microgrid",
-        "transformer",
-        "UPS"
-      ]
-    },
-    {
-      "provider": "jibe",
-      "company": "Schneider Electric",
-      "base": "https://careers.se.com",
-      "job_path": "/jobs",
-      "country": "US",
-      "terms": [
-        "product manager",
-        "product management",
-        "product line",
-        "data center",
-        "power",
-        "energy storage",
-        "switchgear",
-        "microgrid",
-        "transformer",
-        "UPS"
-      ]
-    },
-    {
       "provider": "avature",
       "company": "Omterra",
       "base": "https://jobs.omterra.com",
@@ -1204,12 +1168,18 @@
     {
       "company": "Tesla",
       "id": 15564,
-      "terms": ["product manager", "energy", "data center"]
+      "terms": [
+        "product manager",
+        "energy",
+        "data center"
+      ]
     },
     {
       "company": "Delta Electronics Americas",
       "id": 414254,
-      "terms": [""]
+      "terms": [
+        ""
+      ]
     }
   ],
   "watch_hours_old": 168,
@@ -1431,6 +1401,6 @@
     "strong"
   ],
   "spotlight": "(?=.*\\b(product (manager|management|line|lead|owner|director)s?|head of product|(director|vp|vice president)\\b.*\\bproducts?)\\b)(?=.*(modular|prefab|pre-fab|containeri[sz]|\\bspark\\b|ai factor|e-house|\\bskid\\b|power module|medium[- ]voltage|power electronics|solid[- ]state transformer|switchgear|power conversion|\\bpcs\\b|data ?cent(er|re)\\b.*\\b(power|electrical|mechanical|infrastructure|engineering)))",
-  "leadership_title_pattern": "\\bproduct[ -]?lines?\\b|\\bproduct portfolios?\\b|\\bportfolio (leader|director|head|lead)\\b|\\bglobal (solutions? )?product (manager|management|leader|lead|director)|\\bhardware product (manager|management|leader|lead|director|owner)|\\bhead of (global |commercial |hardware )?products?\\b(?! (marketing|design|operations|security|counsel|support|finance|engineering|quality|safety|compliance|legal))|\\bproduct (director|leader)\\b|\\b(chief|vp|svp|evp|vice president|director|head|leader|general manager)\\b[^|]{0,40}\\bproduct (management|strategy|development(?! engineer)|portfolio|line)s?\\b|\\bmanager\\b[^|]{0,40}\\bproduct (management|portfolio|line)s?\\b|\\bproduct (management|strategy|portfolio)\\b[^|]{0,40}\\b(director|leader|lead|head|vp|vice president|chief)\\b|\\b(vp|vice president|svp|evp|director|head|chief) (of )?(global )?products?\\b(?! (marketing|design|operations|security|counsel|support|finance|engineering|quality|safety|compliance|legal))|\\bcommerciali[sz](ation|ing|e)\\b|\\bbusiness (unit|line)s? (leader|lead|director|head|manager|president|gm|general manager)\\b|\\b(leader|director|head|president|vp|vice president|svp|general manager|gm)\\b[^|]{0,30}\\bbusiness( (unit|line)s?)?\\b(?=\\s*($|[,(|/\u2013-]))|\\bgeneral manager\\b",
+  "leadership_title_pattern": "\\bproduct[ -]?lines?\\b|\\bproduct portfolios?\\b|\\bportfolio (leader|director|head|lead)\\b|\\bglobal (solutions? )?product (manager|management|leader|lead|director)|\\bhardware product (manager|management|leader|lead|director|owner)|\\bhead of (global |commercial |hardware )?products?\\b(?! (marketing|design|operations|security|counsel|support|finance|engineering|quality|safety|compliance|legal))|\\bproduct (director|leader)\\b|\\b(chief|vp|svp|evp|vice president|director|head|leader|general manager)\\b[^|]{0,40}\\bproduct (management|strategy|development(?! engineer)|portfolio|line)s?\\b|\\bmanager\\b[^|]{0,40}\\bproduct (management|portfolio|line)s?\\b|\\bproduct (management|strategy|portfolio)\\b[^|]{0,40}\\b(director|leader|lead|head|vp|vice president|chief)\\b|\\b(vp|vice president|svp|evp|director|head|chief) (of )?(global )?products?\\b(?! (marketing|design|operations|security|counsel|support|finance|engineering|quality|safety|compliance|legal))|\\bcommerciali[sz](ation|ing|e)\\b|\\bbusiness (unit|line)s? (leader|lead|director|head|manager|president|gm|general manager)\\b|\\b(leader|director|head|president|vp|vice president|svp|general manager|gm)\\b[^|]{0,30}\\bbusiness( (unit|line)s?)?\\b(?=\\s*($|[,(|/–-]))|\\bgeneral manager\\b",
   "stretch_roles": true
 }

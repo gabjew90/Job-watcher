@@ -291,3 +291,9 @@ of 2026-08 are noted there — e.g. Microsoft moved from
   refused page stops the watch for that run and is reported, never worked
   around (no proxies, no sign-in). Postings are scored from their titles
   unless `linkedin_descriptions` is on.
+- Sites that refuse cloud networks (checked from GitHub Actions and a cloud
+  session, 2026-12-19), so they are not configured: Schneider Electric
+  (careers.se.com, Akamai 403 / timeout), every iCIMS host including Delta
+  Electronics Americas (CloudFront 504; Delta is watched on LinkedIn
+  instead), Tesla (tesla.com, 403; watched on Indeed and LinkedIn). The
+  `icims` and `jibe` providers stay for sites that answer.
