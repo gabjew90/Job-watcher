@@ -83,6 +83,30 @@ def test_avature_place_and_text_from_live_layout():
     assert career_sites._avature_place("<p>no fields</p>") == ""
     nested = field.format("field--rich-text", "<div><p>Intro</p></div><div><p>Pay $150,000 - $190,000</p></div>")
     assert "$190,000" in career_sites._avature_text(nested + "</article>"), "a value with its own divs is read whole"
+    tail = '<div class="apply">Apply now</div><div class="similar">Similar job: Pay $300,000 Berlin</div>'
+    assert career_sites._avature_text(nested + tail).endswith("$190,000"), "text after the field is not the field's"
+    more = ('<div class="article__content__view__field additional-posting-locations">'
+            '<div class="article__content__view__field__value"><ul class="MultipleDataSetFields">'
+            '<li><span class="MultipleDataSetFieldValue">United States</span></li>'
+            '<li><span class="MultipleDataSetFieldValue">Texas</span></li>'
+            '<li><span class="MultipleDataSetFieldValue">Houston</span></li></ul></div></div>')
+    assert career_sites._avature_place(page + tail + more) == "Orlando, Florida, United States (+1 more)"
+
+
+def test_avature_stops_when_the_site_repeats_a_page(monkeypatch):
+    pages = []
+
+    def get(url, params=None, **kw):
+        if url.endswith("/Jobs"):
+            pages.append(params["folderOffset"])
+            return Resp("".join(f'<a href="/en_US/jobs/FolderDetail/R/{i}">x</a>' for i in range(5)))
+        return Resp("<div>Location: Houston, TX</div>")
+    monkeypatch.setattr(career_sites.requests, "get", get)
+    monkeypatch.setattr(career_sites.time, "sleep", lambda s: None)
+    monkeypatch.setattr(career_sites, "AVATURE_PER_TERM", 50)
+    career_sites.fetch_avature({"provider": "avature", "company": "X", "base": "https://j.com",
+                                "country": "US"}, ["a"])
+    assert pages == [0, 20], "a short page does not end the term; a repeated one does"
 
 
 def test_omterra_is_siemens_energy():

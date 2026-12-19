@@ -952,24 +952,45 @@ _US_PLACE = re.compile(rf"\b(United States|USA)\b|U\.S\.(?!\w)|,\s*US\b"
                        rf"|^[^,]+,\s*({_US_CODES_ALONE})\s*$")
 
 
-# A field's value runs to the next field or the end of the article, so a
-# value that holds its own <div>s is read whole.
-_AVATURE_FIELD = (r'<div class="article__content__view__field[^"]*\b{}\b[^"]*">\s*'
-                  r'<div class="article__content__view__field__value">'
-                  r'(.*?)(?=<div class="article__content__view__field[\s"]|</article>|\Z)')
+_AVATURE_FIELD_OPEN = re.compile(r'<div class="article__content__view__field\b([^"]*)">\s*'
+                                 r'<div class="article__content__view__field__value">', re.I)
+_DIV_TAG = re.compile(r"<(/?)div\b[^>]*>", re.I)
+
+
+def _avature_values(html: str, cls: str) -> list[str]:
+    """The inner HTML of each job-page field whose class list has `cls`,
+    nested <div>s and all."""
+    out = []
+    for m in _AVATURE_FIELD_OPEN.finditer(html):
+        if cls not in m.group(1).split():
+            continue
+        depth, start = 1, m.end()
+        for t in _DIV_TAG.finditer(html, start):
+            depth += -1 if t.group(1) else 1
+            if depth == 0:
+                out.append(html[start:t.start()])
+                break
+    return out
 
 
 def _avature_place(html: str) -> str:
     """"Orlando, Florida, United States" from a job page's
-    "posting-location" fields (country, then region, then city)."""
-    parts = [strip_html(v).strip() for v in re.findall(_AVATURE_FIELD.format("posting-location"), html, re.S)]
-    return ", ".join(reversed([p for p in parts if p]))
+    "posting-location" fields (country, then region, then city), with any
+    "additional-posting-locations" as "(+N more)"."""
+    main = ", ".join(reversed([v for v in (strip_html(x).strip() for x in
+                                           _avature_values(html, "posting-location")) if v]))
+    more = []
+    for block in _avature_values(html, "additional-posting-locations"):
+        for group in re.findall(r'<ul class="MultipleDataSetFields">(.*?)</ul>', block, re.S):
+            vals = [strip_html(v).strip() for v in
+                    re.findall(r'class="MultipleDataSetFieldValue">(.*?)</span>', group, re.S)]
+            more.append(", ".join(reversed([v for v in vals if v])))
+    return _first_plus([main] + more)
 
 
 def _avature_text(html: str) -> str:
     """A job page's description: its rich-text fields."""
-    return "\n".join(strip_html(v).strip()
-                     for v in re.findall(_AVATURE_FIELD.format("field--rich-text"), html, re.S)).strip()
+    return "\n".join(strip_html(v).strip() for v in _avature_values(html, "field--rich-text")).strip()
 
 
 def fetch_avature(entry: dict, terms: list[str]) -> list[Job]:
@@ -989,6 +1010,7 @@ def fetch_avature(entry: dict, terms: list[str]) -> list[Job]:
     base = entry["base"].rstrip("/")
     portal = entry.get("portal", "en_US/jobs").strip("/")
     country = entry.get("country")
+    size = int(entry.get("page_size", AVATURE_PAGE_SIZE))   # postings a search page lists
     seen: set[str] = set()
     jobs: dict[tuple, Job] = {}
     reads = _PageReads(label(entry))
@@ -1021,15 +1043,18 @@ def fetch_avature(entry: dict, terms: list[str]) -> list[Job]:
 
     def search(term: str) -> None:
         listed, kept, opened = 0, 0, 0
+        term_ids: set[str] = set()
         for page in range(AVATURE_PAGES):
             resp = requests.get(f"{base}/{portal}/Jobs", headers=HEADERS, timeout=30,
                                 params={**entry.get("params", {}), "search": term,
-                                        "folderOffset": page * AVATURE_PAGE_SIZE})
+                                        "folderOffset": page * size})
             resp.raise_for_status()
             ids = {}
             for m in _AVATURE_LINK.finditer(resp.text):
                 ids.setdefault(m.group(3), (requests.compat.urljoin(base + "/", m.group(1)), m.group(2)))
-            listed += len(ids)
+            fresh = ids.keys() - term_ids   # a site that ignores the offset repeats page 1
+            term_ids.update(ids)
+            listed += len(fresh)
             time.sleep(1)
             for pid, (url, slug) in ids.items():
                 if pid in seen or kept >= AVATURE_PER_TERM or opened >= AVATURE_READS_PER_TERM:
@@ -1040,9 +1065,9 @@ def fetch_avature(entry: dict, terms: list[str]) -> list[Job]:
                 if job:
                     jobs[listing_key(job)] = job
                     kept += 1
-            if len(ids) < AVATURE_PAGE_SIZE or kept >= AVATURE_PER_TERM or opened >= AVATURE_READS_PER_TERM:
+            if not fresh or kept >= AVATURE_PER_TERM or opened >= AVATURE_READS_PER_TERM:
                 break
-        health.searched(label(entry), term, listed, None, limit=AVATURE_PAGE_SIZE * AVATURE_PAGES)
+        health.searched(label(entry), term, listed, None, limit=size * AVATURE_PAGES)
 
     each_term(label(entry), terms, search, seen)
     reads.check()
