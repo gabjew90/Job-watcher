@@ -2,20 +2,19 @@ name: Daily job watch
 
 on:
   schedule:
-    # Primary firing 06:37 Pacific, with a fallback at 09:37. GitHub's shared
-    # cron drifts by hours and skips firings outright (2026-09-17: the single
-    # slot never fired). The fallback is free when the primary ran: the title
-    # screen judges only unseen titles and triage scores only new postings,
-    # so a run with nothing new makes no model calls and posts no digest
-    # (except, once a day, when a main feed is down).
-    # Claude usage is set by the day's new postings, not the run count; the
-    # 2026-09-15 weekly-limit outage came from interactive sessions on the
-    # same subscription. Off-the-hour minutes queue better.
-    - cron: "37 13 * * *"
-    - cron: "37 16 * * *"
+    # The run is started at about 8 PM Pacific by the laptop's "Workday cache"
+    # task right after it publishes (owner, 2026-12-18: evening digest with
+    # same-day Workday data); see README, "Schedule". This cron is only the
+    # backup for a night the laptop is off: it fires after that time, and the
+    # gate job below skips it when the pipeline already succeeded on main in
+    # the last 20 hours. GitHub's shared cron drifts by hours (5-17 h late through Dec
+    # 2026) and skips firings outright, so it cannot set the digest time.
+    # Off-the-hour minutes queue better.
+    - cron: "37 5 * * *"
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
   issues: write
 
@@ -24,7 +23,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.recent.outputs.run }}
+    steps:
+      - id: recent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Scheduled backup only: skip when the pipeline itself (the watch
+          # job, not a gate-skipped run) succeeded on main in the last 20
+          # hours. 20, not 12: the backup fires 5-17 h after 05:37 UTC, and
+          # the laptop's run starts about 03:00-04:00 UTC. A failed lookup
+          # runs the pipeline rather than skipping it.
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            ids=$(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?branch=main&status=success&created=%3E%3D$since&per_page=20" --jq '.workflow_runs[].id' || true)
+            for id in $ids; do
+              ok=$(gh api "repos/${{ github.repository }}/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "watch" and .conclusion == "success")] | length' || echo 0)
+              if [ "${ok:-0}" -gt 0 ]; then run=false; echo "Run $id ran the pipeline since $since; backup skipped."; break; fi
+            done
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   watch:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     # A stuck source must not hold the run (and the next one) for hours.
     timeout-minutes: 150
