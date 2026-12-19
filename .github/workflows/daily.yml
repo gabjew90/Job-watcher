@@ -26,7 +26,9 @@ on:
       force_digest:
         # Owner, 2026-12-19: send the digest now even if the last one went
         # out under DIGEST_GAP_HOURS ago (a schedule change left a 10-hour gap).
-        description: "Send the digest even if the last one was under 12 hours ago"
+        # It becomes the last digest: an evening run under 12 hours later
+        # holds its own, so force only late in the day.
+        description: "Send the digest even if the last one was under 12 hours ago (holds back a run less than 12 hours later)"
         type: boolean
         default: false
 
