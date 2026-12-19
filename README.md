@@ -22,7 +22,15 @@ static careers pages with no ATS (regex over the HTML — Flux Power)
   → title screen: Haiku judges new postings' title+company, dropping obvious
     misfits and rescuing keyword-rejected titles that carry a leadership or
     role-type signal (rescue_title_keywords); ≤600 titles/run (screen.py).
-    Titles whose verdict could change nothing are not judged
+    Titles whose verdict could change nothing are not judged.
+    Optional, per board (only Job-watcher sets them, 2026-12-19):
+    `title_terms` / `description_terms` add whole-word domain terms
+    ("UPS", "MV", "switchgear"; capitals match only in capitals);
+    `leadership_title_pattern` marks product-line, portfolio, product
+    leadership, commercialization and business-unit titles, which at a
+    watched employer go to the scorer unjudged (≤25/run);
+    `stretch_roles` scores above-level roles as stretches instead of
+    capping them at weak (triage.SENIORITY_STRETCH)
   → dedupe vs state/seen_jobs.json  (committed each run)
     One record per opening: two postings with different employer ids are two
     openings, even under one title; one requisition on two sites, in several
