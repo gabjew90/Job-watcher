@@ -23,6 +23,12 @@ on:
         description: "Dry run: no digest, nothing committed"
         type: boolean
         default: false
+      force_digest:
+        # Owner, 2026-12-19: send the digest now even if the last one went
+        # out under DIGEST_GAP_HOURS ago (a schedule change left a 10-hour gap).
+        description: "Send the digest even if the last one was under 12 hours ago"
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -90,6 +96,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           JOBWATCH_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          JOBWATCH_FORCE_DIGEST: ${{ inputs.force_digest && '1' || '' }}
         run: python -m src.main
 
       - name: Dry-run report
