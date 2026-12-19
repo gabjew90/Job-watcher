@@ -45,6 +45,11 @@ LEADERSHIP = [
     "Product Director",
     "VP of Product",
     "General Manager, Energy Portfolio Management (EPM) Business Line",
+    # Energy-strategy roles at AI factories, dropped by the title screen
+    # as engineering ICs (NVIDIA JR2028854 and JR2031272, Dec 2026).
+    "DSX Energy Engineer",
+    "DSX Delivery Energy Engineer",
+    "Data Center Energy Lead, EMEA",
 ]
 NOT_LEADERSHIP = [
     "Head of Product Marketing",
@@ -56,6 +61,8 @@ NOT_LEADERSHIP = [
     "Engineering Manager, Product Development Engineering",
     "Product Marketing Analyst",
     "Chief Engineer, MV Switchgear",   # a domain-term pass instead (below)
+    "Energy Engineer MA (Hybrid Schedule)",   # utility efficiency IC role
+    "Building Energy Engineer",
 ]
 
 
