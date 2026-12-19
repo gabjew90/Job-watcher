@@ -989,6 +989,47 @@
     "power purchase agreement",
     "megawatt"
   ],
+  "title_terms": [
+    "switchgear",
+    "medium voltage",
+    "medium-voltage",
+    "transformer",
+    "inverter",
+    "e-house",
+    "eHouse",
+    "UPS",
+    "SST",
+    "PCS",
+    "MV",
+    "HVDC",
+    "grid-to-chip",
+    "rack power",
+    "power module",
+    "power pod"
+  ],
+  "description_terms": [
+    "medium voltage",
+    "medium-voltage",
+    "switchgear",
+    "solid-state transformer",
+    "solid state transformer",
+    "power electronics",
+    "power conversion",
+    "uninterruptible power",
+    "800 VDC",
+    "800V DC",
+    "HVDC",
+    "e-house",
+    "modular data center",
+    "critical power",
+    "microgrid",
+    "grid-forming",
+    "liquid cooling",
+    "grid-to-chip",
+    "rack power",
+    "power pod",
+    "power distribution"
+  ],
   "rescue_title_keywords": [
     "director",
     "principal",
@@ -1009,7 +1050,10 @@
     "site selection",
     "senior advisor",
     "senior specialist",
-    "data science"
+    "data science",
+    "chief engineer",
+    "product line",
+    "general manager"
   ],
   "rescue_description_keywords": [
     "power procurement",
@@ -1024,7 +1068,12 @@
     "power delivery",
     "onsite power",
     "on-site power",
-    "load integration"
+    "load integration",
+    "power systems",
+    "electrical infrastructure",
+    "integrated power",
+    "industrial power",
+    "power modules"
   ],
   "title_exclusions": [
     "intern",
@@ -1112,11 +1161,14 @@
     "LiquidStack",
     "Prologis",
     "Energy Vault",
-    "Mavria"
+    "Mavria",
+    "Anord Mardix"
   ],
   "rescore_bands": [
     "top",
     "strong"
   ],
-  "spotlight": "(?=.*\\b(product (manager|management|line|lead|owner|director)s?|head of product|(director|vp|vice president)\\b.*\\bproducts?)\\b)(?=.*(modular|prefab|pre-fab|containeri[sz]|\\bspark\\b|ai factor|e-house|\\bskid\\b|power module|medium[- ]voltage|power electronics|solid[- ]state transformer|switchgear|power conversion|\\bpcs\\b|data ?cent(er|re)\\b.*\\b(power|electrical|mechanical|infrastructure|engineering)))"
+  "spotlight": "(?=.*\\b(product (manager|management|line|lead|owner|director)s?|head of product|(director|vp|vice president)\\b.*\\bproducts?)\\b)(?=.*(modular|prefab|pre-fab|containeri[sz]|\\bspark\\b|ai factor|e-house|\\bskid\\b|power module|medium[- ]voltage|power electronics|solid[- ]state transformer|switchgear|power conversion|\\bpcs\\b|data ?cent(er|re)\\b.*\\b(power|electrical|mechanical|infrastructure|engineering)))",
+  "leadership_title_pattern": "\\bproduct[ -]?lines?\\b|\\bproduct portfolios?\\b|\\bportfolio (leader|director|head|lead)\\b|\\bglobal (solutions? )?product (manager|management|leader|lead|director)|\\bhardware product (manager|management|leader|lead|director|owner)|\\bhead of (global |commercial |hardware )?products?\\b(?! (marketing|design|operations|security|counsel|support|finance|engineering|quality|safety|compliance|legal))|\\bproduct (director|leader)\\b|\\b(chief|vp|svp|evp|vice president|director|head|leader|general manager)\\b[^|]{0,40}\\bproduct (management|strategy|development(?! engineer)|portfolio|line)s?\\b|\\bmanager\\b[^|]{0,40}\\bproduct (management|portfolio|line)s?\\b|\\bproduct (management|strategy|portfolio)\\b[^|]{0,40}\\b(director|leader|lead|head|vp|vice president|chief)\\b|\\b(vp|vice president|svp|evp|director|head|chief) (of )?(global )?products?\\b(?! (marketing|design|operations|security|counsel|support|finance|engineering|quality|safety|compliance|legal))|\\bcommerciali[sz](ation|ing|e)\\b|\\bbusiness (unit|line)s? (leader|lead|director|head|manager|president|gm|general manager)\\b|\\b(leader|director|head|president|vp|vice president|svp|general manager|gm)\\b[^|]{0,30}\\bbusiness( (unit|line)s?)?\\b(?=\\s*($|[,(|/\u2013-]))|\\bgeneral manager\\b",
+  "stretch_roles": true
 }
