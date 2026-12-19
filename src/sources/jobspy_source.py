@@ -41,6 +41,15 @@ def _mode(row) -> str:
                            _s(row.get("description")))
 
 
+# Indeed's page size in jobspy: a frame of whole pages short of the depth
+# asked may be a later page refused mid-burst, not the end of the results.
+INDEED_PAGE = 100
+
+
+def _maybe_cut(n: int, wanted: int) -> bool:
+    return n >= wanted or (n > 0 and n % INDEED_PAGE == 0)
+
+
 # The watch query's topics, asked one at a time when the joint search is full.
 WATCH_TOPICS = ("energy", "power", '"data center"')
 
@@ -98,13 +107,15 @@ def fetch(config: dict) -> list[Job]:
                         apply_url=workday_public_url(_s(row.get("job_url_direct")), boards),
                     ))
                 log.info("jobspy company-watch %r: %d results", query, len(df))
-                if query is joint and split and len(df) >= watch_depth:
+                cut = _maybe_cut(len(df), watch_depth)
+                if query is joint and split and cut:
                     queries += [f'company:"{company}" {t}' for t in WATCH_TOPICS]
                     topic_read = 0
                     continue
                 if topic_read is not None:
                     topic_read += len(df)
-                health.searched(label, query, len(df), None, limit=watch_depth)   # Indeed gives no total
+                # Indeed gives no total; a possibly cut search counts as cut.
+                health.searched(label, query, len(df), None, limit=len(df) if cut else watch_depth)
             if topic_read == 0:
                 # Topics of a full search all came back empty: Indeed blocked
                 # them, so the joint search stays the one answer, and was cut.
