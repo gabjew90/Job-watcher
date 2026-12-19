@@ -107,7 +107,9 @@
     "Solar Turbines",
     "Invenergy",
     "SLB",
-    "Supermicro"
+    "Supermicro",
+    "xAI",
+    "SpaceXAI"
   ],
   "hyperscalers": {
     "microsoft": true,
@@ -418,6 +420,16 @@
       "provider": "greenhouse",
       "board": "verse",
       "company": "Verse"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "xai",
+      "company": "xAI"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "silananotechnologies",
+      "company": "Sila Nanotechnologies"
     }
   ],
   "workday_cache_url": "https://raw.githubusercontent.com/gabjew90/Job-watcher/workday-cache/workday_cache/Job-watcher.json",
@@ -904,6 +916,7 @@
   "location": "United States",
   "results_per_term": 50,
   "watch_hours_old": 168,
+  "indeed_watch_split": true,
   "hours_old": 72,
   "title_keywords": [
     "energy",
@@ -1042,6 +1055,7 @@
     "Anthropic",
     "OpenAI",
     "xAI",
+    "SpaceXAI",
     "Crusoe",
     "Fluidstack",
     "CoreWeave",
