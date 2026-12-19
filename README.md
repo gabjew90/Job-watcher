@@ -32,8 +32,15 @@ static careers pages with no ATS (regex over the HTML — Flux Power)
   → GitHub Issue digest (sorted by score) + docs/index.html dashboard
 ```
 
-- **Schedule**: daily at 14:13 UTC (`.github/workflows/daily.yml`), plus
-  manual runs via the Actions tab (`workflow_dispatch`).
+- **Schedule** (owner, 2026-12-18: digest about 8 PM Pacific): the laptop's
+  "Workday cache" task starts the daily run (`workflow_dispatch`) right after
+  it publishes at about 7 PM Pacific, so every digest uses same-day Workday
+  data. `.github/workflows/daily.yml` keeps a backup cron at 05:37 UTC for a
+  night the laptop is off; it skips itself when the pipeline succeeded on
+  main in the last 20 hours. After a backup-run digest the next evening's
+  run may post nothing (digests are 12 hours apart), so a night with the
+  laptop off can cost one evening digest; nothing found is lost. GitHub's cron runs hours late, so it cannot set the digest time.
+  Manual runs: the Actions tab.
 - **Notifications**: each run with new postings opens a GitHub Issue labeled
   `job-digest`. Watch the repo (or install the GitHub mobile app) to get
   push/email notifications. No extra secrets needed.
@@ -75,6 +82,13 @@ Job-watcher clone, once a day:
 
     git pull -q --ff-only origin main
     python -m src.workday_cache --repo gabjew90/Job-watcher --repo gabjew90/Jess-job-board --publish
+    timeout /t 360 /nobreak
+    gh workflow run daily.yml -R gabjew90/Job-watcher || echo DISPATCH FAILED
+
+The wait lets raw.githubusercontent.com's 5-minute cache serve the file just
+published; started at once, the run can read yesterday's copy, which is
+under the 48-hour limit and passes silently. `gh` must be signed in for the
+user the scheduled task runs as, with a token allowed to start workflows.
 
 It runs the Workday searches and closure checks for both boards, reads the
 description of each new posting the daily run may score (up to 250 a night
