@@ -198,3 +198,22 @@ def test_dry_run_report_lists_scored_postings_with_bands(monkeypatch, tmp_path):
     d = _json.loads((tmp_path / "dry_run.json").read_text())
     assert d["bands"]["strong"] == 2 and d["screen"] == {"screened": 3}
     assert {(r["kind"], r["band_before"]) for r in d["scored"]} == {("new", None), ("re-score", "weak")}
+
+
+def test_silent_watch_classes_each_zero_by_what_it_means():
+    def run(**watch):
+        sources = {f"{health.WATCH_PREFIX}{k}": v for k, v in watch.items()}
+        sources["workday:own"] = {"ok": True, "count": 5}
+        sources["workday:quiet"] = {"ok": True, "count": 0}
+        return {"date": "2026-12-01 00:00", "sources": sources}
+    zero, some = {"ok": True, "count": 0}, {"ok": True, "count": 3}
+    runs = [run(Lone=zero, Owned=zero, Quiet=zero, Renamed=zero, Busy=some)
+            for _ in range(health.SILENT_RUNS)]
+    config = {"workday_boards": [
+        {"host": "h", "tenant": "own", "site": "s", "company": "Owned"},
+        {"host": "h", "tenant": "quiet", "site": "s", "company": "Quiet"}]}
+    seen = {"1": {"company": "Renamed Holdings", "source": "greenhouse"}}
+    got = {s["company"]: s["class"] for s in health.silent_watch(config, seen, runs)}
+    assert got == {"Lone": "unverified", "Renamed": "name mismatch",
+                   "Owned": "covered directly", "Quiet": "own site empty"}
+    assert health.silent_watch(config, seen, runs[:-1]) == [], "too little history to judge"

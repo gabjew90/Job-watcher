@@ -271,13 +271,16 @@ def fetch_jibe(entry: dict, terms: list[str]) -> list[Job]:
                 title=title,
                 company=entry["company"],
                 location=location,
-                url=f"{base}/careers-home/jobs/{d.get('req_id') or d.get('slug')}?lang=en-us",
+                url=f"{base}{entry.get('job_path', '/careers-home/jobs')}/"
+                    f"{d.get('req_id') or d.get('slug')}?lang=en-us",
                 source="jibe",
                 description=desc,
                 date_posted=(d.get("posted_date") or "")[:10],
                 pay=_jibe_pay(d) or extract_pay(desc),
                 work_mode=infer_work_mode(title, location, desc),
             )
+            if entry.get("country") == "US" and not _US_PLACE.search(location):
+                continue   # a global site: only US places (Schneider Electric)
             jobs[listing_key(job)] = job
         health.searched(label(entry), term, len(results), payload.get("totalCount"), limit=PAGE)
         time.sleep(1)
@@ -739,11 +742,158 @@ def fetch_oracle(entry: dict, terms: list[str]) -> list[Job]:
     return list(jobs.values())
 
 
+ICIMS_PAGES = 3          # iCIMS lists 20 a page; the first pages rank best
+ICIMS_DESCRIBE_MAX = 60  # job pages read per run for descriptions
+_ICIMS_LINK = re.compile(r'href="((?:https?://[^"/]+)?/jobs/(\d+)/[^"/?]+/job)[^"]*"', re.I)
+
+
+def _icims_posting(html: str) -> dict:
+    """The schema.org JobPosting an iCIMS job page embeds, or {}."""
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+        try:
+            data = json.loads(m.group(1))
+        except ValueError:
+            continue
+        for d in data if isinstance(data, list) else [data]:
+            if isinstance(d, dict) and d.get("@type") == "JobPosting":
+                return d
+    return {}
+
+
+def _icims_place(posting: dict) -> str:
+    places = posting.get("jobLocation") or []
+    places = places if isinstance(places, list) else [places]
+    out = []
+    for p in places:
+        a = (p or {}).get("address") or {}
+        out.append(", ".join(x for x in (a.get("addressLocality"), a.get("addressRegion"),
+                                          a.get("addressCountry")) if isinstance(x, str) and x))
+    return _first_plus([p for p in out if p])
+
+
+def fetch_icims(entry: dict, terms: list[str]) -> list[Job]:
+    """iCIMS careers sites (Delta Electronics Americas, audit 2026-12-19:
+    its solid-state transformer and microgrid roles reached the board only
+    when an aggregator copied them). The search page's iframe view
+    (in_iframe=1) lists 20 postings a page as links to /jobs/<id>/<slug>/job;
+    each job page embeds a schema.org JobPosting with the title, place and
+    full description. Config: {"provider": "icims", "company": ...,
+    "base": "https://careers-delta-americas.icims.com"}."""
+    base = entry["base"].rstrip("/")
+    found: dict[str, str] = {}   # posting id: job page URL
+
+    def search(term: str) -> None:
+        read = 0
+        for page in range(ICIMS_PAGES):
+            resp = requests.get(f"{base}/jobs/search", headers=HEADERS, timeout=30,
+                                params={"ss": 1, "searchKeyword": term, "in_iframe": 1, "pr": page})
+            resp.raise_for_status()
+            ids = {}
+            for m in _ICIMS_LINK.finditer(resp.text):
+                ids.setdefault(m.group(2), requests.compat.urljoin(base + "/", m.group(1)))
+            read += len(ids)
+            for pid, url in ids.items():
+                found.setdefault(pid, url)
+            time.sleep(1)
+            if len(ids) < 20:
+                break
+        health.searched(label(entry), term, read, None, limit=20 * ICIMS_PAGES)
+
+    each_term(label(entry), terms, search, found)
+    jobs: dict[tuple, Job] = {}
+    for n, (pid, url) in enumerate(found.items()):
+        posting, title = {}, ""
+        if n < ICIMS_DESCRIBE_MAX:
+            try:
+                resp = requests.get(url, headers=HEADERS, params={"in_iframe": 1}, timeout=30)
+                resp.raise_for_status()
+                posting = _icims_posting(resp.text)
+                time.sleep(0.5)
+            except requests.RequestException as e:
+                log.warning("icims:%s: job page %s unread: %s", entry["company"], pid, e)
+        title = strip_html(posting.get("title") or "") or \
+            url.rsplit("/", 2)[-2].replace("-", " ").title()
+        desc = strip_html(posting.get("description") or "")
+        location = _icims_place(posting)
+        job = Job(title=title, company=entry["company"], location=location, url=url,
+                  source="icims", description=desc, pay=extract_pay(desc),
+                  date_posted=(posting.get("datePosted") or "")[:10],
+                  work_mode=infer_work_mode(title, location, desc))
+        jobs[listing_key(job)] = job
+    return list(jobs.values())
+
+
+AVATURE_PAGES = 3
+AVATURE_DESCRIBE_MAX = 60
+_AVATURE_LINK = re.compile(r'href="((?:https?://[^"/]+)?/[a-z]{2}_[A-Z]{2}/[^"/]+/FolderDetail/([^"/]+)/(\d+))"', re.I)
+_US_PLACE = re.compile(r"\b(United States|USA|U\.S\.)\b")
+
+
+def fetch_avature(entry: dict, terms: list[str]) -> list[Job]:
+    """Avature careers sites (Siemens Energy, audit 2026-12-19: it posts
+    nothing on Indeed). The search page lists postings as links to
+    /<locale>/<portal>/FolderDetail/<slug>/<id>; each job page is read for
+    its description and place. `country` ("US") keeps only postings whose
+    page names that country. Config: {"provider": "avature", "company":
+    ..., "base": "https://jobs.siemens-energy.com", "portal": "en_US/jobs",
+    "country": "US"}."""
+    base = entry["base"].rstrip("/")
+    portal = entry.get("portal", "en_US/jobs").strip("/")
+    found: dict[str, tuple[str, str]] = {}   # id: (url, slug)
+
+    def search(term: str) -> None:
+        read = 0
+        for page in range(AVATURE_PAGES):
+            resp = requests.get(f"{base}/{portal}/SearchJobs/", headers=HEADERS, timeout=30,
+                                params={"search": term, "jobOffset": page * 10})
+            resp.raise_for_status()
+            ids = {}
+            for m in _AVATURE_LINK.finditer(resp.text):
+                ids.setdefault(m.group(3), (requests.compat.urljoin(base + "/", m.group(1)), m.group(2)))
+            new = {k: v for k, v in ids.items() if k not in found}
+            read += len(ids)
+            found.update(new)
+            time.sleep(1)
+            if not new:
+                break
+        health.searched(label(entry), term, read, None, limit=10 * AVATURE_PAGES)
+
+    each_term(label(entry), terms, search, found)
+    jobs: dict[tuple, Job] = {}
+    country = entry.get("country")
+    for n, (pid, (url, slug)) in enumerate(found.items()):
+        if n >= AVATURE_DESCRIBE_MAX:
+            break
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=30)
+            resp.raise_for_status()
+            time.sleep(0.5)
+        except requests.RequestException as e:
+            log.warning("avature:%s: job page %s unread: %s", entry["company"], pid, e)
+            continue
+        posting = _icims_posting(resp.text)   # schema.org JobPosting, when the site embeds one
+        page = strip_html(re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", resp.text, flags=re.S | re.I))
+        location = _icims_place(posting)
+        if country == "US" and not (_US_PLACE.search(location) or location.endswith(", US")
+                                    or _US_PLACE.search(page[:6000])):
+            continue
+        title = strip_html(posting.get("title") or "") or slug.replace("-", " ")
+        desc = strip_html(posting.get("description") or "") or page[:8000]
+        job = Job(title=title, company=entry["company"], location=location or country or "",
+                  url=url, source="avature", description=desc, pay=extract_pay(desc),
+                  date_posted=(posting.get("datePosted") or "")[:10],
+                  work_mode=infer_work_mode(title, location, desc))
+        jobs[listing_key(job)] = job
+    return list(jobs.values())
+
+
 PROVIDERS = {
     "eightfold": fetch_eightfold,
     "paradox": fetch_paradox,
     "phenom": fetch_phenom,
     "oracle": fetch_oracle,
+    "icims": fetch_icims,
+    "avature": fetch_avature,
     "paylocity": fetch_paylocity,
     "radancy": fetch_radancy,
     "hibob": fetch_hibob,

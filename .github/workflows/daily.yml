@@ -107,6 +107,10 @@ jobs:
               cells = [r["band"] or "", r["band_before"] or "", r["kind"],
                        f"[{r['title']}]({r['url']})", r["company"], (r["rationale"] or "")[:160]]
               print("| " + " | ".join(str(c).replace("|", "/") for c in cells) + " |")
+          if d.get("silent_watch"):
+              print("\n### Watched employers with no Indeed results\n")
+              for s in d["silent_watch"]:
+                  print(f"- {s['class']}: {s['company']} {s['note']}")
           PY
 
       - name: Upload dry-run report

@@ -436,7 +436,7 @@ def _smartrecruiters_alive(url: str) -> bool | None:
 
 def _jibe_alive(url: str) -> bool | None:
     """Jibe's search is fuzzy, so a hit counts only when its req_id matches."""
-    m = re.match(r"(https://[^/]+)/careers-home/jobs/([^/?]+)", url)
+    m = re.match(r"(https://[^/]+)(?:/careers-home)?/jobs/([^/?]+)", url)
     if not m:
         return None
     base, req_id = m.groups()
