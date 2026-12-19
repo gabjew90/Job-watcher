@@ -53,6 +53,7 @@
     "Schneider Electric",
     "Eaton",
     "Siemens Energy",
+    "Omterra",
     "Powell Industries",
     "VoltaGrid",
     "Enchanted Rock",
@@ -1173,9 +1174,12 @@
     },
     {
       "provider": "avature",
-      "company": "Siemens Energy",
-      "base": "https://jobs.siemens-energy.com",
+      "company": "Omterra",
+      "base": "https://jobs.omterra.com",
       "portal": "en_US/jobs",
+      "params": {
+        "29454": "1899100"
+      },
       "country": "US",
       "terms": [
         "product manager",
