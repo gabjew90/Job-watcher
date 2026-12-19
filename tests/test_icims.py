@@ -81,6 +81,16 @@ def test_avature_place_and_text_from_live_layout():
     assert career_sites._avature_place(page) == "Orlando, Florida, United States"
     assert career_sites._avature_text(page) == "Lead the 8000H fleet."
     assert career_sites._avature_place("<p>no fields</p>") == ""
+    nested = field.format("field--rich-text", "<div><p>Intro</p></div><div><p>Pay $150,000 - $190,000</p></div>")
+    assert "$190,000" in career_sites._avature_text(nested + "</article>"), "a value with its own divs is read whole"
+
+
+def test_omterra_is_siemens_energy():
+    from src.util import company_key, posting_key
+    assert company_key("Siemens Energy") == company_key("Omterra") == company_key("Siemens Gamesa")
+    assert company_key("Siemens") != company_key("Omterra")
+    assert posting_key("https://jobs.siemens-energy.com/en_US/CareersMarketplace/FolderDetail/X/304678") == \
+        posting_key("https://jobs.omterra.com/en_US/jobs/FolderDetail/X/304678")
 
 
 def test_us_place_pattern():

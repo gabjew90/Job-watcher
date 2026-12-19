@@ -952,7 +952,11 @@ _US_PLACE = re.compile(rf"\b(United States|USA)\b|U\.S\.(?!\w)|,\s*US\b"
                        rf"|^[^,]+,\s*({_US_CODES_ALONE})\s*$")
 
 
-_AVATURE_FIELD = r'<div class="article__content__view__field[^"]*\b{}\b[^"]*">\s*<div class="article__content__view__field__value">(.*?)</div>'
+# A field's value runs to the next field or the end of the article, so a
+# value that holds its own <div>s is read whole.
+_AVATURE_FIELD = (r'<div class="article__content__view__field[^"]*\b{}\b[^"]*">\s*'
+                  r'<div class="article__content__view__field__value">'
+                  r'(.*?)(?=<div class="article__content__view__field[\s"]|</article>|\Z)')
 
 
 def _avature_place(html: str) -> str:
