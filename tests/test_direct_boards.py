@@ -568,24 +568,27 @@ def test_linkedin_watch_filters_by_company_id_and_reports_failures(monkeypatch):
 
     def scrape(**kw):
         calls.append(kw)
-        if kw["site_name"] == ["linkedin"] and kw["search_term"] == "energy":
-            raise RuntimeError("429")
         if kw["site_name"] != ["linkedin"]:
             return pd.DataFrame([])
-        return pd.DataFrame([{"title": "Staff PM, Powercore", "company": "Tesla", "location": "Palo Alto, CA",
-                              "job_url": f"https://www.linkedin.com/jobs/view/{n}", "description": "SST"}
-                             for n in (1, 2)])
+        df = pd.DataFrame([{"title": "Staff PM, Powercore", "company": "Tesla", "location": "Palo Alto, CA",
+                            "job_url": f"https://www.linkedin.com/jobs/view/{n}", "description": "SST"}
+                           for n in (1, 2)])
+        if kw["search_term"] == "energy":   # jobspy's way: rows so far, the reason in attrs
+            df.attrs = {"errors": {"linkedin": "response status code 429"}}
+        return df
     jobspy_source = _jobspy_source(monkeypatch, scrape)
     monkeypatch.setattr(health, "_current", {})
     jobs = jobspy_source.fetch({"indeed_company_watch": [], "sites": [], "search_terms": [],
                                 "linkedin_company_watch": [{"company": "Tesla", "id": 15564,
-                                                            "terms": ["product manager", "energy"]}]})
+                                                            "terms": ["product manager", "energy", "grid"]}]})
     li = [c for c in calls if c["site_name"] == ["linkedin"]]
     assert all(c["linkedin_company_ids"] == [15564] and c["hours_old"] == 48
                and c["linkedin_fetch_description"] is False for c in li)
     assert len(jobs) == 2 and all(j.source == "linkedin" for j in jobs), "each posting once"
     entry = health._current["linkedin-watch:Tesla"]
-    assert entry["ok"] and entry["count"] == 2 and entry["failed"] == 1
+    assert entry["ok"] and entry["count"] == 2 and entry["failed"] == 2, "a refusal ends the run's watch"
+    assert [c["search_term"] for c in li] == ["product manager", "energy"]
+    assert entry["cut"] >= 1, "a refused search counts as cut"
 
 
 def test_linkedin_probe(monkeypatch):
@@ -600,3 +603,21 @@ def test_linkedin_probe(monkeypatch):
     probe = expiry.PROBES["linkedin"]
     assert [probe({"url": f"https://www.linkedin.com/jobs/view/{n}"}) for n in "1234"] == [True, False, False, None]
     assert probe({"url": "https://www.linkedin.com/jobs/view/staff-pm-at-tesla-3"}) is False
+
+
+def test_linkedin_probes_are_few_rotated_and_stop_at_a_refusal(monkeypatch):
+    from src import expiry
+    monkeypatch.setattr(expiry.time, "sleep", lambda s: None)
+    asked = []
+
+    def probe(rec):
+        asked.append(rec["n"])
+        return None if rec["n"] == 3 else False
+    monkeypatch.setitem(expiry.PROBES, "linkedin", probe)
+    recs = {f"j{n}": {"n": n, "source": "linkedin", "url": "u", "probed_at": f"2026-12-{10 + n:02d}"}
+            for n in range(12)}
+    recs["j5"]["probed_at"] = "2026-11-01"
+    dead = expiry.probe_dead(recs)
+    assert asked == [5, 0, 1, 2, 3], "oldest checked first; none after a refusal"
+    assert dead["linkedin"] == {"j5", "j0", "j1", "j2"}
+    assert recs["j3"]["probed_at"] == "2026-12-13", "an unanswered probe is tried first next run"

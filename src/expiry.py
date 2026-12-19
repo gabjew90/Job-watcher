@@ -432,6 +432,10 @@ def _avature_alive(url: str) -> bool | None:
     return _page_alive(url, m.group(1)) if m else None
 
 
+LINKEDIN_PROBES_PER_RUN = 8
+LINKEDIN_PROBE_PAUSE = 3
+
+
 def _linkedin_alive(url: str) -> bool | None:
     """LinkedIn's signed-out posting view answers 404 for a posting it no
     longer has, and shows "No longer accepting applications" for a closed
@@ -605,9 +609,20 @@ def probe_dead(records: dict[str, dict],
                      source, len(recs))
             continue
         found = set()
-        for jid, rec in recs.items():
-            time.sleep(0.3)
+        items = list(recs.items())
+        if source == "linkedin":
+            # LinkedIn refuses a burst (429): a few a run, longest unchecked
+            # first, and none after its first refusal, so every record is
+            # reached in turn.
+            items.sort(key=lambda kv: kv[1].get("probed_at", ""))
+            items = items[:LINKEDIN_PROBES_PER_RUN]
+        for jid, rec in items:
+            time.sleep(LINKEDIN_PROBE_PAUSE if source == "linkedin" else 0.3)
             verdict = probe(rec)
+            if source == "linkedin":
+                if verdict is None:
+                    break
+                rec["probed_at"] = _today()
             if verdict is False:
                 found.add(jid)
             elif verdict:
@@ -740,7 +755,7 @@ def sweep(seen: dict, raw_jobs: list[Job], config: dict) -> list[dict]:
     employer = _employer_listed(raw_jobs)
     holders = Counter(k for rec in seen.values() if rec.get("active", True)
                       for k in set(Opening.of(rec).keys))
-    for job_id in list(dead.get("indeed", ())):
+    for source, job_id in [(s, j) for s in dead if s in AGGREGATOR_SOURCES for j in list(dead[s])]:
         rec = seen[job_id]
         keys = set(Opening.of(rec).keys)
         if not all(holders[k] == 1 for k in keys):
@@ -750,9 +765,9 @@ def sweep(seen: dict, raw_jobs: list[Job], config: dict) -> list[dict]:
         target = _apply_target(rec)
         page = PROBES[target[0]]({"url": target[1]}) if target else None
         if (page is True and target[0] == "workday") or (keys & employer and page is not False):
-            dead["indeed"].discard(job_id)
-            alive.add(("indeed", job_id))
-            if page is True:
+            dead[source].discard(job_id)
+            alive.add((source, job_id))
+            if page is True and source == "indeed":
                 alive.add((f"indeed via {target[0]}", job_id))
     for source, ids in dead.items():
         # The laptop's cache answers for Workday, and two runs can read the

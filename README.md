@@ -285,4 +285,9 @@ of 2026-08 are noted there — e.g. Microsoft moved from
   `answers.md`, sends a screenshot for review, and submits only after the
   owner says "submit". Each application is logged in `applications/log.md`.
   Nothing applies on a schedule.
-- No LinkedIn scraping.
+- LinkedIn: only the signed-out job search, filtered to a few employers by
+  LinkedIn company id (`linkedin_company_watch`: Tesla, Delta Electronics
+  Americas), on the owner's word (2026-12-19). A few requests a run; a 429 or
+  refused page stops the watch for that run and is reported, never worked
+  around (no proxies, no sign-in). Postings are scored from their titles
+  unless `linkedin_descriptions` is on.
