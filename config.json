@@ -107,7 +107,9 @@
     "Solar Turbines",
     "Invenergy",
     "SLB",
-    "Supermicro"
+    "Supermicro",
+    "xAI",
+    "SpaceXAI"
   ],
   "hyperscalers": {
     "microsoft": true,
@@ -418,6 +420,21 @@
       "provider": "greenhouse",
       "board": "verse",
       "company": "Verse"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "xai",
+      "company": "xAI"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "silananotechnologies",
+      "company": "Sila Nanotechnologies"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "liquidstack",
+      "company": "LiquidStack"
     }
   ],
   "workday_cache_url": "https://raw.githubusercontent.com/gabjew90/Job-watcher/workday-cache/workday_cache/Job-watcher.json",
@@ -837,6 +854,36 @@
       "link_pattern": "href=\"(https://brookfield\\.wd5\\.myworkdayjobs\\.com/[^\"]+)\""
     },
     {
+      "provider": "oracle",
+      "company": "Vertiv",
+      "host": "https://egup.fa.us2.oraclecloud.com",
+      "site": "CX_1",
+      "country": "US",
+      "terms": [
+        "product manager",
+        "product management",
+        "data center infrastructure",
+        "energy storage",
+        "product strategy",
+        "product strategist",
+        "battery"
+      ]
+    },
+    {
+      "provider": "oracle",
+      "company": "Oracle",
+      "host": "https://eeho.fa.us2.oraclecloud.com",
+      "site": "CX_45001",
+      "country": "US",
+      "terms": [
+        "data center power",
+        "power infrastructure",
+        "energy",
+        "battery",
+        "product manager data center"
+      ]
+    },
+    {
       "provider": "eightfold",
       "company": "NVIDIA",
       "base": "https://jobs.nvidia.com",
@@ -904,6 +951,7 @@
   "location": "United States",
   "results_per_term": 50,
   "watch_hours_old": 168,
+  "indeed_watch_split": true,
   "hours_old": 72,
   "title_keywords": [
     "energy",
@@ -1042,6 +1090,7 @@
     "Anthropic",
     "OpenAI",
     "xAI",
+    "SpaceXAI",
     "Crusoe",
     "Fluidstack",
     "CoreWeave",
