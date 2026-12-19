@@ -1,5 +1,5 @@
 {
- "turn": 6,
+ "turn": 7,
  "runs": [
   {
    "date": "2026-12-16 21:58",
@@ -603,6 +603,240 @@
      "error": "429 Client Error: Too Many Requests for url: https://apply.careers.microsoft.com"
     }
    ]
+  },
+  {
+   "date": "2026-12-19 03:52",
+   "depth": 4,
+   "counts": true,
+   "requests": 24,
+   "refused": 6,
+   "stopped": false,
+   "descriptions": 4,
+   "searches": [
+    {
+     "term": "AI energy",
+     "page": 1,
+     "ids": [
+      "1970393557027315",
+      "1970393557115357",
+      "1970393557115350",
+      "1970393557115449",
+      "1970393557053899",
+      "1970393557114605",
+      "1970393557114607",
+      "1970393557040363",
+      "1970393556984002",
+      "1970393557022455"
+     ],
+     "total": 59
+    },
+    {
+     "term": "data center cooling",
+     "page": 1,
+     "ids": [
+      "1970393557109460",
+      "1970393557078499",
+      "1970393557112930",
+      "1970393557115447",
+      "1970393557132018",
+      "1970393557076007",
+      "1970393557133938",
+      "1970393557076006",
+      "1970393557131553",
+      "1970393557138417"
+     ],
+     "total": 266
+    },
+    {
+     "term": "data center energy",
+     "page": 1,
+     "ids": [
+      "1970393557027315",
+      "1970393557133938",
+      "1970393557109460",
+      "1970393557078499",
+      "1970393557112930",
+      "1970393557115447",
+      "1970393557132018",
+      "1970393557076007",
+      "1970393557076006",
+      "1970393557131553"
+     ],
+     "total": 281
+    },
+    {
+     "term": "data center power",
+     "page": 1,
+     "ids": [
+      "1970393557109460",
+      "1970393557050299",
+      "1970393557114270",
+      "1970393557115436",
+      "1970393557078499",
+      "1970393557112930",
+      "1970393557115447",
+      "1970393557132018",
+      "1970393557076007",
+      "1970393557133938"
+     ],
+     "total": 476
+    },
+    {
+     "term": "energy infrastructure",
+     "page": 1,
+     "ids": [
+      "1970393557027315",
+      "1970393557115357",
+      "1970393557115449",
+      "1970393557115350",
+      "1970393557139422",
+      "1970393557027325",
+      "1970393557027323",
+      "1970393557070000",
+      "1970393557109156",
+      "1970393556991360"
+     ],
+     "total": 47
+    },
+    {
+     "term": "data center flexibility",
+     "page": 1,
+     "ids": [
+      "1970393557109460",
+      "1970393557078499",
+      "1970393557112930",
+      "1970393557115447",
+      "1970393557132018",
+      "1970393557076007",
+      "1970393557133938",
+      "1970393557076006",
+      "1970393557131553",
+      "1970393557138417"
+     ],
+     "total": 279
+    },
+    {
+     "term": "battery energy storage",
+     "page": 1,
+     "ids": [
+      "1970393557070000",
+      "1970393557055958",
+      "1970393557041128",
+      "1970393557109156",
+      "1970393557131587",
+      "1970393557130932"
+     ],
+     "total": 6
+    },
+    {
+     "term": "grid interconnection",
+     "page": 1,
+     "ids": [],
+     "total": 0
+    },
+    {
+     "term": "AI energy",
+     "page": 4,
+     "ids": [
+      "1970393557000172",
+      "1970393557041555",
+      "1970393557076519",
+      "1970393557053723",
+      "1970393557130769",
+      "1970393557073458",
+      "1970393557075111",
+      "1970393557027327",
+      "1970393557115406",
+      "1970393557132068"
+     ],
+     "total": 59
+    },
+    {
+     "term": "data center cooling",
+     "page": 4,
+     "ids": [
+      "1970393557079471",
+      "1970393557055966",
+      "1970393557114567",
+      "1970393557130949",
+      "1970393557109469",
+      "1970393557136483",
+      "1970393557139923",
+      "1970393557109156",
+      "1970393557055964",
+      "1970393556938957"
+     ],
+     "total": 267
+    },
+    {
+     "term": "data center energy",
+     "page": 4,
+     "ids": [
+      "1970393557001503",
+      "1970393556859715",
+      "1970393557139422",
+      "1970393557070000",
+      "1970393557109156",
+      "1970393557115406",
+      "1970393557114610",
+      "1970393556995580",
+      "1970393557076191",
+      "1970393557079471"
+     ],
+     "total": 282
+    },
+    {
+     "term": "data center power",
+     "page": 4,
+     "ids": [
+      "1970393557006864",
+      "1970393557076181",
+      "1970393557001503",
+      "1970393557114664",
+      "1970393557073442",
+      "1970393557000183",
+      "1970393557078554",
+      "1970393557075489",
+      "1970393557047354",
+      "1970393557047461"
+     ],
+     "total": 477
+    },
+    {
+     "term": "energy infrastructure",
+     "page": 4,
+     "ids": [
+      "1970393557130932",
+      "1970393557040363",
+      "1970393557130949",
+      "1970393557051417",
+      "1970393557075111",
+      "1970393557079471",
+      "1970393557130877",
+      "1970393557139018",
+      "1970393557022455",
+      "1970393557115406"
+     ],
+     "total": 47
+    },
+    {
+     "term": "data center flexibility",
+     "page": 4,
+     "ids": [
+      "1970393557113803",
+      "1970393557113799",
+      "1970393557113801",
+      "1970393557079420",
+      "1970393557070148",
+      "1970393557131529",
+      "1970393556869726",
+      "1970393557053345",
+      "1970393557070000",
+      "1970393556956379"
+     ],
+     "total": 280
+    }
+   ]
   }
  ],
  "names": {
@@ -672,13 +906,56 @@
   "1970393557001503": "Cloud Solution Architect - Data Security",
   "1970393557139933": "Senior Product Marketing Manager - Data Security Narrative",
   "1970393556859715": "Principal Product Manager, Teams Phone- Dynamics 365 Contact Center Team",
-  "1970393557079471": "Critical Environment Mechanical Engineer"
+  "1970393557079471": "Critical Environment Mechanical Engineer",
+  "1970393557132018": "Data Center Technician",
+  "1970393557000172": "Senior Account Executive",
+  "1970393557041555": "Partner Development Manager - Global System Integrators",
+  "1970393557076519": "Solution Area Specialists -Dynamics ERP",
+  "1970393557053723": "Client Delivery Partner (CDP) - Oil & Gas Industry",
+  "1970393557130769": "Senior Strategic Account Manager",
+  "1970393557073458": "Construction Safety Manager",
+  "1970393557075111": "Silicon Physical Design Engineer II",
+  "1970393557027327": "Commissioning Technical Director - Americas",
+  "1970393557115406": "IT Operations Manager",
+  "1970393557132068": "AGC Lease Cost Manager",
+  "1970393557114567": "Principal Mechanical Engineer - AI Systems",
+  "1970393557130949": "Lease Datacenter Quality Surveillance Manager",
+  "1970393557109469": "Critical Environment Ops",
+  "1970393557136483": "Critical Environment Ops",
+  "1970393557139923": "Critical Environment Technician",
+  "1970393556938957": "Critical Environment Technician - CTJ - Poly",
+  "1970393557114610": "Finance Director",
+  "1970393557076191": "Lease Commissioning Manager - Vineland, NJ",
+  "1970393557006864": "Senior/Principal Power and Signal Integrity Engineer",
+  "1970393557076181": "Senior Hardware Signal & Power Integrity Engineer",
+  "1970393557073442": "Senior Finance Manager, Marketing Finance Data, Analytics & AI",
+  "1970393557000183": "Solution Engineer - Data Security",
+  "1970393557078554": "Senior Data Engineer",
+  "1970393557075489": "Principal Data Science Manager - CoreAI",
+  "1970393557047354": "Principal Software Engineer (CoreAI Speech, Translation, and Data Platforms)",
+  "1970393557047461": "Sr Digital Solution Engineer - Cloud & AI Data",
+  "1970393557051417": "Principal Technical Program Manager",
+  "1970393557130877": "Principal Cybersecurity Engineer",
+  "1970393557139018": "Silicon Engineer II",
+  "1970393557113803": "Metro Construction EHS Manager",
+  "1970393557113799": "Metro Construction EHS Manager",
+  "1970393557113801": "Metro Construction EHS Manager",
+  "1970393557079420": "Sr. Strategic Finance and Capital Markets Manager",
+  "1970393557070148": "Product Manager II & Senior Product Manager, Microsoft Foundry Models (CoreAI)",
+  "1970393557131529": "Metro Construction EHS Manager",
+  "1970393556869726": "Member of Technical Staff, Microsoft Robotics (Software Systems)",
+  "1970393557053345": "Senior Product Marketing Manager - Copilot Demos",
+  "1970393556956379": "Construction Quality Manager"
  },
  "described": [
+  "1970393557041555",
   "1970393557076006",
   "1970393557076007",
+  "1970393557078499",
+  "1970393557109460",
   "1970393557114270",
-  "1970393557115436"
+  "1970393557115436",
+  "1970393557130769"
  ],
  "unread": {}
 }
