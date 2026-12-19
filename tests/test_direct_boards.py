@@ -575,6 +575,8 @@ def test_linkedin_watch_filters_by_company_id_and_reports_failures(monkeypatch):
                            for n in (1, 2)])
         if kw["search_term"] == "energy":   # jobspy's way: rows so far, the reason in attrs
             df.attrs = {"errors": {"linkedin": "response status code 429"}}
+        if kw["search_term"] == "product manager":   # a throttled empty page: only a warning
+            df.attrs = {"warnings": {"linkedin": ["empty page at start=10 (the end of the results, or throttled)"]}}
         return df
     jobspy_source = _jobspy_source(monkeypatch, scrape)
     monkeypatch.setattr(health, "_current", {})
@@ -588,10 +590,11 @@ def test_linkedin_watch_filters_by_company_id_and_reports_failures(monkeypatch):
     entry = health._current["linkedin-watch:Tesla"]
     assert entry["ok"] and entry["count"] == 2 and entry["failed"] == 2, "a refusal ends the run's watch"
     assert [c["search_term"] for c in li] == ["product manager", "energy"]
-    assert entry["cut"] >= 1, "a refused search counts as cut"
+    assert entry["cut"] == 2, "a refused or stalled search counts as cut"
 
 
 def test_linkedin_probe(monkeypatch):
+    import pytest
     from src import expiry
 
     class R:
@@ -601,7 +604,9 @@ def test_linkedin_probe(monkeypatch):
                "3": R(404), "4": R(429)}
     monkeypatch.setattr(expiry.requests, "get", lambda url, **kw: answers[url.rsplit("/", 1)[-1]])
     probe = expiry.PROBES["linkedin"]
-    assert [probe({"url": f"https://www.linkedin.com/jobs/view/{n}"}) for n in "1234"] == [True, False, False, None]
+    assert [probe({"url": f"https://www.linkedin.com/jobs/view/{n}"}) for n in "123"] == [True, False, False]
+    with pytest.raises(expiry.Throttled):
+        probe({"url": "https://www.linkedin.com/jobs/view/4"})
     assert probe({"url": "https://www.linkedin.com/jobs/view/staff-pm-at-tesla-3"}) is False
 
 
@@ -612,12 +617,16 @@ def test_linkedin_probes_are_few_rotated_and_stop_at_a_refusal(monkeypatch):
 
     def probe(rec):
         asked.append(rec["n"])
-        return None if rec["n"] == 3 else False
+        if rec["n"] == 4:
+            raise expiry.Throttled("HTTP 429")
+        return None if rec["n"] == 2 else rec["n"] != 0
     monkeypatch.setitem(expiry.PROBES, "linkedin", probe)
     recs = {f"j{n}": {"n": n, "source": "linkedin", "url": "u", "probed_at": f"2026-12-{10 + n:02d}"}
             for n in range(12)}
     recs["j5"]["probed_at"] = "2026-11-01"
+    recs["j9"]["missing_since"] = "2026-12-18T04:00:00Z"
     dead = expiry.probe_dead(recs)
-    assert asked == [5, 0, 1, 2, 3], "oldest checked first; none after a refusal"
-    assert dead["linkedin"] == {"j5", "j0", "j1", "j2"}
-    assert recs["j3"]["probed_at"] == "2026-12-13", "an unanswered probe is tried first next run"
+    assert asked == [9, 5, 0, 1, 2, 3, 4], "a second look first, then oldest checked; none after a refusal"
+    assert dead["linkedin"] == {"j0"}
+    assert recs["j2"]["probed_at"] != "2026-12-12", "an unclear answer still moves the rotation on"
+    assert recs["j4"]["probed_at"] == "2026-12-14", "a refused probe is tried first next run"

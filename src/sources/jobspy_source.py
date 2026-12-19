@@ -5,6 +5,7 @@ site never kills the run. Failures are logged loudly for the Actions log.
 """
 import logging
 import time
+from datetime import date
 
 import pandas as pd
 from jobspy import scrape_jobs
@@ -206,7 +207,11 @@ def _linkedin_watch(config: dict, boards: list) -> list[Job]:
     [{"company": "Tesla", "id": 15564, "terms": ["product manager", ...]}]."""
     out: list[Job] = []
     throttled = None   # LinkedIn's refusal: the rest of the watch waits for the next run
-    for entry in config.get("linkedin_company_watch", []):
+    watch = list(config.get("linkedin_company_watch", []))
+    if watch:   # a refusal cuts off whoever comes last: take turns being first
+        turn = date.today().toordinal() % len(watch)
+        watch = watch[turn:] + watch[:turn]
+    for entry in watch:
         label = f"linkedin-watch:{entry['company']}"
         depth = int(entry.get("results", LINKEDIN_RESULTS))
         seen_urls: set[str] = set()
@@ -226,9 +231,13 @@ def _linkedin_watch(config: dict, boards: list) -> list[Job]:
                                  hours_old=config.get("linkedin_hours_old", 48), verbose=0)
                 # jobspy does not raise on a 429 or a refused page: it stops
                 # and names the reason in the frame's attrs.
-                refused = (getattr(df, "attrs", {}) or {}).get("errors", {}).get("linkedin")
+                attrs = getattr(df, "attrs", {}) or {}
+                refused = attrs.get("errors", {}).get("linkedin")
+                # A throttled page can also come back as LinkedIn's empty
+                # page: jobspy stops with only a warning. The search is cut.
+                stalled = any("throttled" in w for w in attrs.get("warnings", {}).get("linkedin", []))
             except Exception as e:  # noqa: BLE001 - one term must not cost the employer
-                df, refused = None, str(e)
+                df, refused, stalled = None, str(e), False
             if refused:
                 log.warning("SOURCE FAILURE %s / %r: %s", label, term, refused)
                 failed, error, throttled = failed + 1, refused, refused
@@ -253,7 +262,7 @@ def _linkedin_watch(config: dict, boards: list) -> list[Job]:
                 ))
             log.info("linkedin company-watch %s / %r: %d results", entry["company"], term, len(df))
             # A search stopped by a refusal counts as cut, whatever it read.
-            health.searched(label, term, len(df), None, limit=len(df) if refused else depth)
+            health.searched(label, term, len(df), None, limit=len(df) if refused or stalled else depth)
             time.sleep(5)   # LinkedIn answers a burst with 429s
         if failed == tried and not seen_urls:
             health.record(label, ok=False, error=error)

@@ -432,6 +432,10 @@ def _avature_alive(url: str) -> bool | None:
     return _page_alive(url, m.group(1)) if m else None
 
 
+class Throttled(Exception):
+    """A site refused the probe for its rate (429): no answer, and no more asking this run."""
+
+
 LINKEDIN_PROBES_PER_RUN = 8
 LINKEDIN_PROBE_PAUSE = 3
 
@@ -449,6 +453,8 @@ def _linkedin_alive(url: str) -> bool | None:
     except Exception as e:  # noqa: BLE001
         log.debug("liveness check failed for %s: %s", url, e)
         return None
+    if resp.status_code in (429, 999):
+        raise Throttled(f"HTTP {resp.status_code}")
     if resp.status_code in (404, 410):
         return False
     if resp.status_code != 200:
@@ -592,6 +598,7 @@ def probe_dead(records: dict[str, dict],
 
     alive = set() if alive is None else alive
     dead: dict[str, set[str]] = {}
+    probed_counts: dict[str, int] = {}
     if "indeed" in by_source:
         keyed = {jid: INDEED_KEY.search(rec.get("url", "")) for jid, rec in by_source["indeed"].items()}
         keyed = {jid: m.group(1) for jid, m in keyed.items() if m}
@@ -611,27 +618,35 @@ def probe_dead(records: dict[str, dict],
         found = set()
         items = list(recs.items())
         if source == "linkedin":
-            # LinkedIn refuses a burst (429): a few a run, longest unchecked
-            # first, and none after its first refusal, so every record is
-            # reached in turn.
-            items.sort(key=lambda kv: kv[1].get("probed_at", ""))
+            # LinkedIn refuses a burst (429): a few a run, those waiting for
+            # a second look first, then the longest unchecked, and none
+            # after a refusal, so every record is reached in turn.
+            items.sort(key=lambda kv: (not kv[1].get("missing_since"),
+                                       kv[1].get("probed_at") or kv[1].get("first_seen", "")))
             items = items[:LINKEDIN_PROBES_PER_RUN]
+        probed = 0
         for jid, rec in items:
             time.sleep(LINKEDIN_PROBE_PAUSE if source == "linkedin" else 0.3)
-            verdict = probe(rec)
+            try:
+                verdict = probe(rec)
+            except Throttled as e:
+                log.warning("%s probes refused (%s): the rest wait for the next run", source, e)
+                break
+            probed += 1
             if source == "linkedin":
-                if verdict is None:
-                    break
                 rec["probed_at"] = _today()
             if verdict is False:
                 found.add(jid)
             elif verdict:
                 alive.add((source, jid))
         dead[source] = found
+        probed_counts[source] = probed
 
     # Indeed copies whose employer page is gone (see APPLY_LINKS), grouped
     # by employer type so each group has its own guard below.
     totals = {source: (len(recs), SUSPECT_MIN) for source, recs in by_source.items()}
+    # A source probed a few a run is judged on the ones it answered.
+    totals["linkedin"] = (probed_counts.get("linkedin", 0), BOARD_SUSPECT_MIN)
     already = dead.get("indeed", set())
     groups: dict[str, dict[str, str]] = {}
     for jid, rec in by_source.get("indeed", {}).items():
