@@ -558,3 +558,45 @@ def test_a_watch_search_of_whole_pages_short_of_its_depth_counts_as_cut(monkeypa
     jobspy_source.fetch({**config, "indeed_watch_split": True})
     assert len(asked) == 4, "and it is split by topic"
     assert jobspy_source._maybe_cut(99, 200) is False and jobspy_source._maybe_cut(0, 200) is False
+
+
+def test_linkedin_watch_filters_by_company_id_and_reports_failures(monkeypatch):
+    import pytest
+    pd = pytest.importorskip("pandas")
+    from src import health
+    calls = []
+
+    def scrape(**kw):
+        calls.append(kw)
+        if kw["site_name"] == ["linkedin"] and kw["search_term"] == "energy":
+            raise RuntimeError("429")
+        if kw["site_name"] != ["linkedin"]:
+            return pd.DataFrame([])
+        return pd.DataFrame([{"title": "Staff PM, Powercore", "company": "Tesla", "location": "Palo Alto, CA",
+                              "job_url": f"https://www.linkedin.com/jobs/view/{n}", "description": "SST"}
+                             for n in (1, 2)])
+    jobspy_source = _jobspy_source(monkeypatch, scrape)
+    monkeypatch.setattr(health, "_current", {})
+    jobs = jobspy_source.fetch({"indeed_company_watch": [], "sites": [], "search_terms": [],
+                                "linkedin_company_watch": [{"company": "Tesla", "id": 15564,
+                                                            "terms": ["product manager", "energy"]}]})
+    li = [c for c in calls if c["site_name"] == ["linkedin"]]
+    assert all(c["linkedin_company_ids"] == [15564] and c["hours_old"] == 48
+               and c["linkedin_fetch_description"] is False for c in li)
+    assert len(jobs) == 2 and all(j.source == "linkedin" for j in jobs), "each posting once"
+    entry = health._current["linkedin-watch:Tesla"]
+    assert entry["ok"] and entry["count"] == 2 and entry["failed"] == 1
+
+
+def test_linkedin_probe(monkeypatch):
+    from src import expiry
+
+    class R:
+        def __init__(self, code, text=""):
+            self.status_code, self.text = code, text
+    answers = {"1": R(200, "<p>Apply</p>"), "2": R(200, "No longer accepting applications"),
+               "3": R(404), "4": R(429)}
+    monkeypatch.setattr(expiry.requests, "get", lambda url, **kw: answers[url.rsplit("/", 1)[-1]])
+    probe = expiry.PROBES["linkedin"]
+    assert [probe({"url": f"https://www.linkedin.com/jobs/view/{n}"}) for n in "1234"] == [True, False, False, None]
+    assert probe({"url": "https://www.linkedin.com/jobs/view/staff-pm-at-tesla-3"}) is False

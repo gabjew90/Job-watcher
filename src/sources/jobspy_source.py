@@ -129,6 +129,8 @@ def fetch(config: dict) -> list[Job]:
                 health.record(label, ok=False, error=e)
         time.sleep(1)
 
+    jobs += _linkedin_watch(config, boards)
+
     # "indeed_search_terms" are extra phrases for the Indeed search only.
     # "search_terms" is also sent to every Workday, SuccessFactors,
     # career-site and hyperscaler board, so a phrase added there costs one
@@ -185,3 +187,66 @@ def fetch(config: dict) -> list[Job]:
                 health.record(label, ok=False, error=e)
             time.sleep(1)
     return jobs
+
+
+LINKEDIN_RESULTS = 100
+
+
+def _linkedin_watch(config: dict, boards: list) -> list[Job]:
+    """LinkedIn's public (signed-out) job search, filtered to one employer
+    by its LinkedIn company id, for employers whose own site refuses cloud
+    networks and whose Indeed searches run past their depth: Tesla (15564)
+    and Delta Electronics Americas (414254, whose Americas careers link is
+    LinkedIn), checked 2026-12-19. LinkedIn answers a burst with 429s (it
+    did after about ten requests from one address), so the window is short
+    ("linkedin_hours_old", default 48) and each posting's page is read for
+    its description only with "linkedin_descriptions" on; without it a
+    posting is scored from its title until a run reads a description. A
+    refused page is reported, never worked around (no proxies). Config: "linkedin_company_watch":
+    [{"company": "Tesla", "id": 15564, "terms": ["product manager", ...]}]."""
+    out: list[Job] = []
+    for entry in config.get("linkedin_company_watch", []):
+        label = f"linkedin-watch:{entry['company']}"
+        depth = int(entry.get("results", LINKEDIN_RESULTS))
+        seen_urls: set[str] = set()
+        tried = failed = 0
+        error = None
+        for term in entry.get("terms") or [""]:
+            tried += 1
+            try:
+                df = scrape_jobs(site_name=["linkedin"], search_term=term,
+                                 location=config.get("location", "United States"),
+                                 linkedin_company_ids=[int(entry["id"])],
+                                 linkedin_fetch_description=bool(config.get("linkedin_descriptions")),
+                                 results_wanted=depth,
+                                 hours_old=config.get("linkedin_hours_old", 48), verbose=0)
+            except Exception as e:  # noqa: BLE001 - one term must not cost the employer
+                log.warning("SOURCE FAILURE %s / %r: %s", label, term, e)
+                failed, error = failed + 1, e
+                continue
+            for _, row in df.iterrows():
+                url = _s(row.get("job_url"))
+                if not url or url in seen_urls:
+                    continue
+                seen_urls.add(url)
+                out.append(Job(
+                    title=_s(row.get("title")),
+                    company=_s(row.get("company")) or entry["company"],
+                    location=_s(row.get("location")),
+                    url=url,
+                    source="linkedin",
+                    description=_s(row.get("description")),
+                    date_posted=_s(row.get("date_posted")),
+                    pay=_pay(row),
+                    work_mode=_mode(row),
+                    apply_url=workday_public_url(_s(row.get("job_url_direct")), boards),
+                ))
+            log.info("linkedin company-watch %s / %r: %d results", entry["company"], term, len(df))
+            health.searched(label, term, len(df), None, limit=depth)
+            time.sleep(5)   # LinkedIn answers a burst with 429s
+        if failed == tried:
+            health.record(label, ok=False, error=error)
+        else:
+            health.record(label, ok=True, count=len(seen_urls), error=error,
+                          **({"tried": tried, "failed": failed} if failed else {}))
+    return out

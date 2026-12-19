@@ -432,6 +432,26 @@ def _avature_alive(url: str) -> bool | None:
     return _page_alive(url, m.group(1)) if m else None
 
 
+def _linkedin_alive(url: str) -> bool | None:
+    """LinkedIn's signed-out posting view answers 404 for a posting it no
+    longer has, and shows "No longer accepting applications" for a closed
+    one. A throttled answer (429) is no answer."""
+    m = re.search(r"linkedin\.com/jobs/view/(?:[^/?]*-)?(\d+)", url)
+    if not m:
+        return None
+    try:
+        resp = requests.get(f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{m.group(1)}",
+                            headers=HEADERS, timeout=20)
+    except Exception as e:  # noqa: BLE001
+        log.debug("liveness check failed for %s: %s", url, e)
+        return None
+    if resp.status_code in (404, 410):
+        return False
+    if resp.status_code != 200:
+        return None
+    return "no longer accepting applications" not in resp.text.casefold()
+
+
 def _eightfold_alive(url: str) -> bool | None:
     """Eightfold's position API answers 404 for a posting it no longer has."""
     m = re.match(r"(https://[^/]+)/careers/job/(\d+)\?domain=([\w.-]+)", url)
@@ -548,6 +568,7 @@ PROBES = {
     "phenom": lambda rec: _status_alive(rec.get("url", "")),
     "oracle": lambda rec: _oracle_alive(rec.get("url", "")),
     # Not yet seen what a removed posting answers: only a 404 or 410 closes.
+    "linkedin": lambda rec: _linkedin_alive(rec.get("url", "")),
     "icims": lambda rec: _icims_alive(rec.get("url", "")),
     "avature": lambda rec: _avature_alive(rec.get("url", "")),
     # No source of this name: it reads Indeed copies' NRG-style apply links.
