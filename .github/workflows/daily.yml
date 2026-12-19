@@ -23,6 +23,14 @@ on:
         description: "Dry run: no digest, nothing committed"
         type: boolean
         default: false
+      force_digest:
+        # Owner, 2026-12-19: send the digest now even if the last one went
+        # out under DIGEST_GAP_HOURS ago (a schedule change left a 10-hour gap).
+        # It becomes the last digest: an evening run under 12 hours later
+        # holds its own, so force only late in the day.
+        description: "Send the digest even if the last one was under 12 hours ago (holds back a run less than 12 hours later)"
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -90,6 +98,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           JOBWATCH_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          JOBWATCH_FORCE_DIGEST: ${{ inputs.force_digest && '1' || '' }}
         run: python -m src.main
 
       - name: Dry-run report
@@ -107,6 +116,10 @@ jobs:
               cells = [r["band"] or "", r["band_before"] or "", r["kind"],
                        f"[{r['title']}]({r['url']})", r["company"], (r["rationale"] or "")[:160]]
               print("| " + " | ".join(str(c).replace("|", "/") for c in cells) + " |")
+          if d.get("silent_watch"):
+              print("\n### Watched employers with no Indeed results\n")
+              for s in d["silent_watch"]:
+                  print(f"- {s['class']}: {s['company']} {s['note']}")
           PY
 
       - name: Upload dry-run report

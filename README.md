@@ -54,7 +54,11 @@ static careers pages with no ATS (regex over the HTML — Flux Power)
   scores, then stops: no digest, nothing committed, and it never holds up a
   real run. The scored postings (band before and after) are in the run's
   summary and its `dry-run` artifact. Its scoring calls are spent again by
-  the next real run, so use it for changes, not daily.
+  the next real run, so use it for changes, not daily. **Send the digest
+  now** (owner, 2026-12-19): tick `force_digest` on a real run to post its
+  digest even if the last one went out under 12 hours ago. It then counts
+  as the last digest, so the next evening run holds its own if it starts
+  under 12 hours later: force only late in the evening.
 - **Notifications**: each run with new postings opens a GitHub Issue labeled
   `job-digest`. Watch the repo (or install the GitHub mobile app) to get
   push/email notifications. No extra secrets needed.
@@ -285,4 +289,15 @@ of 2026-08 are noted there — e.g. Microsoft moved from
   `answers.md`, sends a screenshot for review, and submits only after the
   owner says "submit". Each application is logged in `applications/log.md`.
   Nothing applies on a schedule.
-- No LinkedIn scraping.
+- LinkedIn: only the signed-out job search, filtered to a few employers by
+  LinkedIn company id (`linkedin_company_watch`: Tesla, Delta Electronics
+  Americas), on the owner's word (2026-12-19). A few requests a run; a 429 or
+  refused page stops the watch for that run and is reported, never worked
+  around (no proxies, no sign-in). Postings are scored from their titles
+  unless `linkedin_descriptions` is on.
+- Sites that refuse cloud networks (checked from GitHub Actions and a cloud
+  session, 2026-12-19), so they are not configured: Schneider Electric
+  (careers.se.com, Akamai 403 / timeout), every iCIMS host including Delta
+  Electronics Americas (CloudFront 504; Delta is watched on LinkedIn
+  instead), Tesla (tesla.com, 403; watched on Indeed and LinkedIn). The
+  `icims` and `jibe` providers stay for sites that answer.
