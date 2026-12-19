@@ -519,3 +519,18 @@ def test_a_split_watch_reports_blocked_topics_and_partial_failures(monkeypatch):
     assert len(jobspy_source.fetch(config)) == 3
     entry = health._current["indeed-watch:Tesla"]
     assert entry["ok"] and entry["count"] == 3 and entry["failed"] == 1
+
+
+def test_watch_depth_is_its_own_setting(monkeypatch):
+    import pytest
+    pd = pytest.importorskip("pandas")
+    asked = []
+
+    def scrape(**kw):
+        asked.append((kw["search_term"], kw["results_wanted"]))
+        return pd.DataFrame([])
+    jobspy_source = _jobspy_source(monkeypatch, scrape)
+    jobspy_source.fetch({"indeed_company_watch": ["Tesla"], "results_per_term": 50,
+                         "watch_results_per_term": 200, "sites": ["indeed"], "search_terms": ["grid"]})
+    assert asked[0][1] == 200, "the watch asks for its own depth"
+    assert len(asked) > 1 and all(n == 50 for q, n in asked[1:]), "topic searches keep results_per_term"
