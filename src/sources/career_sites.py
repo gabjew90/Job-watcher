@@ -824,9 +824,21 @@ def fetch_icims(entry: dict, terms: list[str]) -> list[Job]:
 
 
 AVATURE_PAGES = 3
-AVATURE_DESCRIBE_MAX = 60
+AVATURE_PER_TERM = 8     # job pages read per term, so every term gets its share
 _AVATURE_LINK = re.compile(r'href="((?:https?://[^"/]+)?/[a-z]{2}_[A-Z]{2}/[^"/]+/FolderDetail/([^"/]+)/(\d+))"', re.I)
-_US_PLACE = re.compile(r"\b(United States|USA|U\.S\.)\b")
+_US_STATES = ("Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|"
+              "Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|"
+              "Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|"
+              "New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|"
+              "Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|"
+              "Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|District of Columbia")
+_US_CODES = ("AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|"
+             "NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC")
+# A US place in a location field: "Andover, Massachusetts, United States",
+# "San Jose, CA, US", "Austin, Texas", "U.S. Remote", "US-NC-Morrisville".
+# A bare state code is not enough: "Berlin, DE", "Mumbai, IN", "Toronto, CA".
+_US_PLACE = re.compile(rf"\b(United States|USA)\b|U\.S\.(?!\w)|,\s*US\b|\b({_US_STATES})\b"
+                       rf"|,\s*({_US_CODES})\s+\d{{5}}\b|\bUS-({_US_CODES})\b|^US\b")
 
 
 def fetch_avature(entry: dict, terms: list[str]) -> list[Job]:
@@ -842,7 +854,7 @@ def fetch_avature(entry: dict, terms: list[str]) -> list[Job]:
     found: dict[str, tuple[str, str]] = {}   # id: (url, slug)
 
     def search(term: str) -> None:
-        read = 0
+        read, added = 0, [0]
         for page in range(AVATURE_PAGES):
             resp = requests.get(f"{base}/{portal}/SearchJobs/", headers=HEADERS, timeout=30,
                                 params={"search": term, "jobOffset": page * 10})
@@ -852,18 +864,18 @@ def fetch_avature(entry: dict, terms: list[str]) -> list[Job]:
                 ids.setdefault(m.group(3), (requests.compat.urljoin(base + "/", m.group(1)), m.group(2)))
             new = {k: v for k, v in ids.items() if k not in found}
             read += len(ids)
-            found.update(new)
+            taken = dict(list(new.items())[:AVATURE_PER_TERM - added[0]])
+            found.update(taken)
+            added[0] += len(taken)
             time.sleep(1)
-            if not new:
+            if not new or added[0] >= AVATURE_PER_TERM:
                 break
         health.searched(label(entry), term, read, None, limit=10 * AVATURE_PAGES)
 
     each_term(label(entry), terms, search, found)
     jobs: dict[tuple, Job] = {}
     country = entry.get("country")
-    for n, (pid, (url, slug)) in enumerate(found.items()):
-        if n >= AVATURE_DESCRIBE_MAX:
-            break
+    for pid, (url, slug) in found.items():
         try:
             resp = requests.get(url, headers=HEADERS, timeout=30)
             resp.raise_for_status()
@@ -874,8 +886,14 @@ def fetch_avature(entry: dict, terms: list[str]) -> list[Job]:
         posting = _icims_posting(resp.text)   # schema.org JobPosting, when the site embeds one
         page = strip_html(re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", resp.text, flags=re.S | re.I))
         location = _icims_place(posting)
-        if country == "US" and not (_US_PLACE.search(location) or location.endswith(", US")
-                                    or _US_PLACE.search(page[:6000])):
+        if not location:
+            # No JobPosting: the text after the page's "Location" label,
+            # not the whole page (its header and country picker name the US).
+            lines = re.sub(r"<[^>]+>", "\n", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ",
+                                                    resp.text, flags=re.S | re.I))
+            lm = re.search(r"\bLocations?\b[ \t]*:?\s*([^\n]{3,120})", lines)
+            location = strip_html(lm.group(1)).strip() if lm else ""
+        if country == "US" and not _US_PLACE.search(location):
             continue
         title = strip_html(posting.get("title") or "") or slug.replace("-", " ")
         desc = strip_html(posting.get("description") or "") or page[:8000]

@@ -47,3 +47,33 @@ def test_icims_search_and_job_pages(monkeypatch):
     assert "SST roadmap" in j.description and j.source == "icims" and j.date_posted == "2026-12-10"
     search = [p for u, p in calls if u.endswith("/jobs/search")]
     assert search[0]["searchKeyword"] == "product manager" and len(search) == 1, "a short page ends the term"
+
+
+def test_avature_keeps_us_postings_and_reads_every_term(monkeypatch):
+    def search_page(term):
+        n = 1 if term == "a" else 2
+        return "".join(f'<a href="/en_US/jobs/FolderDetail/Role-{term}-{i}/{n}{i:03d}">x</a>'
+                       for i in range(20))
+
+    def get(url, params=None, **kw):
+        if url.endswith("/SearchJobs/"):
+            return Resp(search_page(params["search"]) if params["jobOffset"] == 0 else "")
+        place = "Erlangen, Germany" if url.endswith("000") else "Orlando, FL 32826"
+        return Resp(f"<html><body><header>United States | Deutschland</header>"
+                    f"<div>Location: {place}  </div><p>Grid stuff</p></body></html>")
+    monkeypatch.setattr(career_sites.requests, "get", get)
+    monkeypatch.setattr(career_sites.time, "sleep", lambda s: None)
+    entry = {"provider": "avature", "company": "Siemens Energy",
+             "base": "https://jobs.siemens-energy.com", "country": "US"}
+    jobs = career_sites.fetch_avature(entry, ["a", "b"])
+    per_term = career_sites.AVATURE_PER_TERM
+    assert len(jobs) == 2 * (per_term - 1), "each term gets its share; the German posting is dropped"
+    assert all(j.location == "Orlando, FL 32826" for j in jobs)
+
+
+def test_us_place_pattern():
+    us = ["San Jose, CA, US", "Austin, Texas", "Andover, Massachusetts, United States",
+          "U.S. Remote", "Raleigh, NC 27601", "US-NC-Morrisville"]
+    other = ["Erlangen, Germany", "Berlin, DE", "Mumbai, IN", "Toronto, ON, CA"]
+    assert all(career_sites._US_PLACE.search(p) for p in us)
+    assert not any(career_sites._US_PLACE.search(p) for p in other)

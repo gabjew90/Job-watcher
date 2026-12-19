@@ -316,7 +316,7 @@ def build_digest(records: list[dict],
         lines.append(f"No results from the Indeed watch in each of the last {health.SILENT_RUNS} runs. "
                      "A zero is not a reason to drop an employer; what it means differs:")
         for kind in ("unverified", "name mismatch", "own site failing", "query failing",
-                     "own site empty", "covered directly"):
+                     "own site not run", "quiet lately", "own site empty", "covered directly"):
             group = [s for s in silent if s["class"] == kind]
             if group:
                 lines.append(f"- **{kind}** ({len(group)}): " + "; ".join(
