@@ -109,7 +109,18 @@
     "SLB",
     "Supermicro",
     "xAI",
-    "SpaceXAI"
+    "SpaceXAI",
+    "Heron Power",
+    "DG Matrix",
+    "Celestica",
+    "Dynapower",
+    "Vicor",
+    "Advanced Energy",
+    "Navitas Semiconductor",
+    "Monolithic Power Systems",
+    "Infineon Technologies",
+    "Digital Realty",
+    "STACK Infrastructure"
   ],
   "hyperscalers": {
     "microsoft": true,
@@ -435,6 +446,11 @@
       "provider": "greenhouse",
       "board": "liquidstack",
       "company": "LiquidStack"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "amperesand",
+      "company": "Amperesand"
     }
   ],
   "workday_cache_url": "https://raw.githubusercontent.com/gabjew90/Job-watcher/workday-cache/workday_cache/Job-watcher.json",
@@ -457,7 +473,9 @@
         "battery energy storage",
         "grid interconnection",
         "AI energy",
-        "data center cooling"
+        "data center cooling",
+        "product manager data center",
+        "product manager power"
       ]
     },
     {
@@ -601,7 +619,19 @@
       "host": "tranetechnologies.wd12.myworkdayjobs.com",
       "tenant": "tranetechnologies",
       "site": "Trane_Technologies_Careers",
-      "company": "Trane Technologies"
+      "company": "Trane Technologies",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "jci.wd5.myworkdayjobs.com",
@@ -613,13 +643,37 @@
       "host": "hitachi.wd1.myworkdayjobs.com",
       "tenant": "hitachi",
       "site": "hitachi",
-      "company": "Hitachi"
+      "company": "Hitachi",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "equinix.wd1.myworkdayjobs.com",
       "tenant": "equinix",
       "site": "External",
-      "company": "Equinix"
+      "company": "Equinix",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "micron.wd1.myworkdayjobs.com",
@@ -643,13 +697,37 @@
       "host": "solvenergy.wd1.myworkdayjobs.com",
       "tenant": "solvenergy",
       "site": "SOLV_External_Career",
-      "company": "SOLV Energy"
+      "company": "SOLV Energy",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "woodmac.wd3.myworkdayjobs.com",
       "tenant": "woodmac",
       "site": "woodmaccareers",
-      "company": "Wood Mackenzie"
+      "company": "Wood Mackenzie",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "talenenergy.wd1.myworkdayjobs.com",
@@ -679,13 +757,37 @@
       "host": "qtsdatacenters.wd5.myworkdayjobs.com",
       "tenant": "qtsdatacenters",
       "site": "qts",
-      "company": "QTS"
+      "company": "QTS",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "abb.wd3.myworkdayjobs.com",
       "tenant": "abb",
       "site": "External_Career_Page",
-      "company": "ABB"
+      "company": "ABB",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "shell.wd3.myworkdayjobs.com",
@@ -709,7 +811,19 @@
       "host": "ferrovial.wd3.myworkdayjobs.com",
       "tenant": "ferrovial",
       "site": "Ferrovial_Career_Site",
-      "company": "Ferrovial"
+      "company": "Ferrovial",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "aligneddc.wd12.myworkdayjobs.com",
@@ -757,7 +871,19 @@
       "host": "prologis.wd5.myworkdayjobs.com",
       "tenant": "prologis",
       "site": "Prologis_External_Careers",
-      "company": "Prologis"
+      "company": "Prologis",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "canadiansolar.wd5.myworkdayjobs.com",
@@ -775,7 +901,19 @@
       "host": "invenergyllc.wd1.myworkdayjobs.com",
       "tenant": "invenergyllc",
       "site": "invenergycareers",
-      "company": "Invenergy"
+      "company": "Invenergy",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "host": "chirisatechnologyparks.wd503.myworkdayjobs.com",
@@ -787,11 +925,35 @@
   "successfactors_boards": [
     {
       "base": "https://careers.pge.com",
-      "company": "PG&E"
+      "company": "PG&E",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "base": "https://jobs.nexteraenergy.com",
-      "company": "NextEra Energy"
+      "company": "NextEra Energy",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     }
   ],
   "career_sites": [
@@ -902,7 +1064,9 @@
         "battery energy storage",
         "grid interconnection",
         "AI energy",
-        "data center cooling"
+        "data center cooling",
+        "product manager data center",
+        "product manager power"
       ]
     },
     {
@@ -927,7 +1091,19 @@
       "provider": "paradox",
       "company": "Hitachi",
       "base": "https://careers.hitachi.com",
-      "country": "US"
+      "country": "US",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "provider": "paradox",
@@ -945,7 +1121,19 @@
       "provider": "phenom",
       "company": "QTS",
       "base": "https://careers.qtsdatacenters.com/us/en",
-      "country": "United States of America"
+      "country": "United States of America",
+      "terms": [
+        "product manager",
+        "product management",
+        "product line",
+        "product director",
+        "data center power",
+        "power infrastructure",
+        "battery energy storage",
+        "energy storage",
+        "grid interconnection",
+        "data center cooling"
+      ]
     },
     {
       "provider": "icims",
