@@ -575,8 +575,8 @@ def test_linkedin_watch_filters_by_company_id_and_reports_failures(monkeypatch):
                            for n in (1, 2)])
         if kw["search_term"] == "energy":   # jobspy's way: rows so far, the reason in attrs
             df.attrs = {"errors": {"linkedin": "response status code 429"}}
-        if kw["search_term"] == "product manager":   # a throttled empty page: only a warning
-            df.attrs = {"warnings": {"linkedin": ["empty page at start=10 (the end of the results, or throttled)"]}}
+        if kw["search_term"] == "product manager":   # 10 of 30, then a throttled empty page jobspy only logs
+            df = pd.concat([df] * 5, ignore_index=True)
         return df
     jobspy_source = _jobspy_source(monkeypatch, scrape)
     monkeypatch.setattr(health, "_current", {})
@@ -630,3 +630,6 @@ def test_linkedin_probes_are_few_rotated_and_stop_at_a_refusal(monkeypatch):
     assert dead["linkedin"] == {"j0"}
     assert recs["j2"]["probed_at"] != "2026-12-12", "an unclear answer still moves the rotation on"
     assert recs["j4"]["probed_at"] == "2026-12-14", "a refused probe is tried first next run"
+    # Every one of five or more probed "gone": a broken probe, not five closures.
+    monkeypatch.setitem(expiry.PROBES, "linkedin", lambda rec: False)
+    assert expiry.probe_dead(recs)["linkedin"] == set()

@@ -645,8 +645,13 @@ def probe_dead(records: dict[str, dict],
     # Indeed copies whose employer page is gone (see APPLY_LINKS), grouped
     # by employer type so each group has its own guard below.
     totals = {source: (len(recs), SUSPECT_MIN) for source, recs in by_source.items()}
-    # A source probed a few a run is judged on the ones it answered.
-    totals["linkedin"] = (probed_counts.get("linkedin", 0), BOARD_SUSPECT_MIN)
+    # LinkedIn is probed a few a run, oldest checked first, so many dead is
+    # normal there; only every one of at least BOARD_SUSPECT_MIN answers
+    # "gone" looks like a broken probe.
+    n = probed_counts.get("linkedin", 0)
+    if n >= BOARD_SUSPECT_MIN and len(dead.get("linkedin", ())) == n:
+        log.warning("PROBE SUSPECT linkedin: all %d probed reported dead; closing none this run", n)
+        dead["linkedin"] = set()
     already = dead.get("indeed", set())
     groups: dict[str, dict[str, str]] = {}
     for jid, rec in by_source.get("indeed", {}).items():

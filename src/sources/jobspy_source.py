@@ -190,6 +190,7 @@ def fetch(config: dict) -> list[Job]:
     return jobs
 
 
+LINKEDIN_PAGE = 10
 LINKEDIN_RESULTS = 30   # three pages of 10: a run stays well under the burst LinkedIn refuses
 
 
@@ -234,8 +235,9 @@ def _linkedin_watch(config: dict, boards: list) -> list[Job]:
                 attrs = getattr(df, "attrs", {}) or {}
                 refused = attrs.get("errors", {}).get("linkedin")
                 # A throttled page can also come back as LinkedIn's empty
-                # page: jobspy stops with only a warning. The search is cut.
-                stalled = any("throttled" in w for w in attrs.get("warnings", {}).get("linkedin", []))
+                # page, which jobspy only logs: whole pages of 10 short of
+                # the depth asked may be that, so the search counts as cut.
+                stalled = 0 < len(df) < depth and len(df) % LINKEDIN_PAGE == 0
             except Exception as e:  # noqa: BLE001 - one term must not cost the employer
                 df, refused, stalled = None, str(e), False
             if refused:
