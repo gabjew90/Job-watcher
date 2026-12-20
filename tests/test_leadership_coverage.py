@@ -221,3 +221,60 @@ def test_generic_rescue_words_do_not_shield_a_term_only_pass(memory, monkeypatch
     monkeypatch.setattr(screen, "judge", lambda jobs: {j.job_id: False for j in jobs})
     kept, rejected, _ = screen.apply(roles, filters.apply_filters(roles, c), {}, c)
     assert kept == [] and rejected == roles
+
+
+# Real NVIDIA postings, Dec 2026: the screen dropped both energy roles on
+# their "Engineer" titles; scored, they banded top.
+DSX = ("DSX Delivery Energy Engineer",
+       "Turn each AI factory into a flexible grid asset that adjusts its demand "
+       "when the grid is under strain; set BESS contracting strategy.")
+PARTNER = ("Global Energy Partner Ecosystem Manager",
+           "Work with utilities to bring power to AI factories without straining the electric grid.")
+CHIP = ("GPU Power Architect", "Reduce data center power consumption of our GPUs; the GRID vGPU stack.")
+ASIC = ("ASIC Physical Design Engineer", "Own the on-chip power grid and power distribution network.")
+
+
+def nvidia(title, desc):
+    return job(title, "NVIDIA", desc, source="eightfold")
+
+
+@pytest.mark.parametrize("title,desc", [DSX, PARTNER,
+                         ("Datacenter Power Systems Modeling Engineer", "Model datacenter power systems end to end.")])
+def test_live_nvidia_rule_protects_data_center_energy_and_grid_work(title, desc):
+    assert screen.described(nvidia(title, desc), LIVE)
+
+
+@pytest.mark.parametrize("title,desc", [CHIP, ASIC, ("Senior Firmware Engineer", "")])
+def test_live_nvidia_rule_leaves_chip_power_and_bare_titles_to_the_screen(title, desc):
+    assert not screen.described(nvidia(title, desc), LIVE)
+
+
+def test_the_rule_names_its_employer_and_is_off_when_unset():
+    title, desc = DSX
+    assert not screen.described(job(title, "Microsoft", desc), LIVE)
+    assert not screen.described(nvidia(title, desc), {})
+
+
+def test_described_keyword_pass_skips_the_screen_and_a_remembered_drop(memory, monkeypatch):
+    role, chip = nvidia(*DSX), nvidia(*CHIP)
+    screen.save({role.job_id: "2099-01-01 | dropped", chip.job_id: "2099-01-01 | dropped"})
+    asked = []
+    monkeypatch.setattr(screen, "judge", lambda jobs: asked.extend(jobs) or {})
+    c = cfg(description_protected=LIVE["description_protected"])
+    kept, _, stats = screen.apply([role, chip], [role, chip], {}, c)
+    assert kept == [role] and stats["held"] == 1 and not asked
+
+
+def test_workday_copies_are_not_described():
+    title, desc = DSX
+    assert not screen.described(job(title, "NVIDIA", desc, source="workday"), LIVE)
+
+
+def test_described_keyword_reject_goes_to_the_scorer_unjudged(memory, monkeypatch):
+    role = nvidia("Senior Engineer, DSX", "Work with grid operators so each AI factory flexes.")
+    screen.save({role.job_id: "2099-01-01 | dropped"})
+    asked = []
+    monkeypatch.setattr(screen, "judge", lambda jobs: asked.extend(jobs) or {})
+    c = cfg(description_protected=LIVE["description_protected"])
+    kept, _, stats = screen.apply([role], [], {}, c)
+    assert kept == [role] and not asked and stats["protected"] == 1
