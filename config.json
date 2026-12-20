@@ -1047,6 +1047,7 @@
       "base": "https://jobs.nvidia.com",
       "domain": "nvidia.com",
       "date_field": "creationTs",
+      "pages": 4,
       "terms": [
         "datacenter power",
         "data center power",
@@ -1356,6 +1357,9 @@
   "theme": "battery",
   "board_title": "Gabriel's Job Watch",
   "pay_floor": 170000,
+  "description_protected": {
+    "NVIDIA": "\\b(data ?cent(er|re)s?|datacenters?|AI factor(y|ies)) energy\\b|\\b(data ?cent(er|re)s?|datacenters?|AI factor(y|ies)) power (infrastructure|strategy|procurement|supply|capacity|sourcing|generation|systems)\\b|\\b(electric(al)?|utility) grids?\\b|\\bgrid[- ](interconnection|operators?|services|integration|connection|scale|edge|stability|reliability|flexibility|support|assets?)\\b"
+  },
   "target_employers": [
     "Amazon",
     "Google",
