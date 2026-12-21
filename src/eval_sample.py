@@ -106,9 +106,9 @@ def report(counts: dict[str, dict[str, int]]) -> str:
 
 def main() -> None:
     """Print the tally from the repo's eval issues (needs GITHUB_TOKEN and
-    GITHUB_REPOSITORY, or a JSON list of issues piped in)."""
+    GITHUB_REPOSITORY), or of a JSON list of issues on stdin with `-`."""
     import requests
-    if not sys.stdin.isatty():
+    if sys.argv[1:] == ["-"]:
         issues = json.load(sys.stdin)
     else:
         repo = os.environ["GITHUB_REPOSITORY"]

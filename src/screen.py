@@ -438,6 +438,10 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     kept_ids |= {j.job_id for j in promoted}
     promoted_ids = {j.job_id for j in promoted}
     candidates = [j for j in candidates if j.job_id not in promoted_ids]
+    # Every other posting a remembered drop holds out, keyword pass or not.
+    for j in raw:
+        if j.job_id in screened and j.job_id not in kept_ids | tracked_ids and j.job_id not in seen:
+            DECISIONS.setdefault(j.job_id, "remembered_drop")
     # Dedupe by identity: the same req arrives from several sources.
     unseen = list({j.job_id: j for j in candidates}.values())
     # A rescue (keyword-rejected, screen says keep) also needs a leadership
@@ -465,7 +469,7 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     # could reverse, judged again a few at a time: keyword passes it holds
     # out, and keyword rejects with a rescue signal. Target and Tier 1 employers
     # first.
-    stale = list({j.job_id: j for j in held + [
+    stale = list({j.job_id: j for j in [j for j in held if j.job_id not in kept_ids] + [
         j for j in raw if j.job_id in screened and j.job_id not in seen
         and j.job_id not in tracked_ids and j.job_id not in kept_ids
         and not filters.is_excluded(j, config["title_exclusions"])
@@ -479,8 +483,9 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     if len(unseen) > MAX_JUDGED_PER_RUN:
         log.info("Title screen: %d unseen titles, judging %d this run",
                  len(unseen), MAX_JUDGED_PER_RUN)
-        DECISIONS.update(dict.fromkeys((j.job_id for j in unseen[MAX_JUDGED_PER_RUN:]
-                                        if j.job_id not in kept_ids), "deferred"))
+        for j in unseen[MAX_JUDGED_PER_RUN:]:
+            if j.job_id not in kept_ids:
+                DECISIONS.setdefault(j.job_id, "deferred")   # a remembered drop stays one
         unseen = unseen[:MAX_JUDGED_PER_RUN]
     verdicts = judge(unseen)
     stats = {"screened": len(verdicts), "rescued": 0, "dropped": 0,
@@ -510,16 +515,17 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
         keep = verdicts.get(j.job_id)
         if keep is None:
             continue  # no verdict: keyword decision stands
-        if keep and j.job_id in rejudge_ids:
-            # A stale drop reversed: the posting goes on as if never dropped.
-            screened.pop(j.job_id, None)
-            stats["restored"] += 1
-            DECISIONS[j.job_id] = "restored"
         if keep and j.job_id not in kept_ids:
             j.priority = filters.is_priority(j, config["priority_topics"])
             rescued.append(j)
             kept_ids.add(j.job_id)
-            DECISIONS.setdefault(j.job_id, "rescued")
+            if j.job_id in rejudge_ids:
+                # A stale drop reversed: the posting goes on as if never dropped.
+                screened.pop(j.job_id, None)
+                stats["restored"] += 1
+                DECISIONS[j.job_id] = "restored"
+            else:
+                DECISIONS[j.job_id] = "rescued"
         elif not keep:
             drop_ids.add(j.job_id)
             screened[j.job_id] = _mark(j, version)

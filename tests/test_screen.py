@@ -461,3 +461,25 @@ def test_tier1_promotions_are_capped(memory, monkeypatch):
 
 def test_turning_tier1_on_changes_the_verdict_regime():
     assert screen.verdict_version(TIER1) != screen.verdict_version({**TIER1, "tier1_permissive": False})
+
+
+def test_a_tier1_promotion_is_not_also_judged_again(memory, monkeypatch):
+    """A stale remembered drop that Tier 1 promotes goes to the scorer
+    unjudged; it must not be re-judged and dropped in the same run."""
+    # A keyword pass owed only to title_terms, with a role signal but no
+    # senior title: not shielded, so a remembered drop holds it.
+    j = job("Program Manager, Spark", "Crusoe")
+    screen.save({j.job_id: "2099-01-01"})            # stale
+    cfg = {**TIER1, "title_terms": ["spark"],
+           "rescue_title_keywords": ["director", "program manager"]}
+    monkeypatch.setattr(screen, "judge", lambda jobs: {x.job_id: False for x in jobs})
+    kept, _, stats = screen.apply([j], [j], {}, cfg)
+    assert [k.job_id for k in kept] == [j.job_id] and stats["rejudged"] == 0
+
+
+def test_every_remembered_drop_is_archived_as_one(memory, monkeypatch):
+    reject = job("Director, Strategy")               # keyword reject, rescue signal
+    screen.save({reject.job_id: current_mark(reject)})
+    monkeypatch.setattr(screen, "judge", lambda jobs: {})
+    screen.apply([reject], [], {}, CONFIG)
+    assert screen.DECISIONS == {reject.job_id: "remembered_drop"}
