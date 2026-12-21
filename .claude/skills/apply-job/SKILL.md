@@ -214,3 +214,14 @@ email flagged). On his computer, start the browser with a visible window
     land on the wrong option), and read every dropdown back afterwards.
   - Before asking for "submit", read the whole Review page back
     (job count, titles, dates, answers), not just screenshots.
+- **NVIDIA Workday** (nvidia.wd5, 2026-12-20): sign in with Google (his
+  gabjew90 account). "Use My Last Application" falls back to manual; there
+  is no resume import, so type the 4 jobs and 2 degrees by hand. Phone type
+  has no "Mobile": use "Home Cellular". Field of Study is a search box (type,
+  Enter, click the option). The session times out after about 45 minutes, and
+  Submit then shows "Something went wrong": check Candidate Home (drafts are
+  kept, "Not Submitted"), sign in again, "Continue Application", step through
+  to Review and submit. In a cloud thread with no file upload tool, the
+  resume can be attached from the page itself: fetch the PDF from this public
+  repo's raw.githubusercontent.com URL, wrap it in a File and set it on the
+  file input with a DataTransfer, then check the byte size.
