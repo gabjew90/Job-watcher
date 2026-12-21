@@ -16,7 +16,7 @@ ATS boards (Greenhouse/Lever/Ashby — curated ecosystem companies)
 Workday / SuccessFactors boards (NVIDIA, GE Vernova, Equinix, Micron,
   NiSource, AltaGas, Wood Mackenzie, PG&E, NextEra, ...)
 careers-site APIs (Radancy/HiBob/ADP/Jibe/SmartRecruiters/Breezy — SCE,
-  IREN, Applied Digital, AMD, Aon, NBCUniversal, Bitdeer)
+  IREN, Applied Digital, AMD, NBCUniversal, Bitdeer)
 static careers pages with no ATS (regex over the HTML — Flux Power)
   → keyword filter + title exclusions (+ a priority-topic flag, stored only)
   → title screen: Haiku judges new postings' title+company, dropping obvious
@@ -148,6 +148,20 @@ per board per run; a phrase added here costs one Indeed search, and reports
 its own health as `jobspy:indeed:<phrase>`. Job-watcher
 uses it for "modular data center" and "data center product manager", to find
 modular data center hardware product roles at employers not yet watched.
+
+**Sources dropped or narrowed (2026-12-21).** Three career sites stopped
+answering. jobs.aon.com redirects to aon.com, so the Aon Jibe source is
+gone and "Aon" is on the Indeed watch. CEDAR's Workday site
+(chirisatechnologyparks) has shown Workday's maintenance page since
+2026-12-05; its board is removed and its one listed role closed. It listed
+one role in four weeks and its Indeed name is unknown, so it is not on the
+watch: add the board back if the site returns. careers.amd.com resets
+connections from cloud networks; the AMD Jibe source stays and "AMD" is on
+the Indeed watch until it answers again. Microsoft refuses most requests
+past the first few: `microsoft_terms` lists the five searches that found
+good roles in the pilot (falls back to `search_terms`), and "Microsoft" is
+on the Indeed watch as a second path. An Eightfold site that refuses a
+run's first search (NVIDIA, 2 of 4 runs) is asked again once after 60s.
 
 **Coverage doctrine**: every company worth watching either has a direct
 board entry (`ats_boards` / `workday_boards` / `successfactors_boards` /
