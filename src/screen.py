@@ -15,13 +15,17 @@ Only obvious misfits are dropped; ambiguity keeps, because the full scorer
 reads the description next. Drops are remembered in state/screened_out.json
 so a title is judged once, not every run, and a remembered drop is binding
 on every later run, except for roles already tracked and keyword passes at a
-target employer (see `apply`). Without the claude CLI (local runs), the
+target employer (see `apply`). Each drop records the prompt, profile and
+model it was given under (`verdict_version`); after any of them changes, a
+drop is stale and up to `screen_rejudge_per_run` stale drops a run are
+judged again. Without the claude CLI (local runs), the
 keyword filter's decision stands unchanged.
 
 Only titles whose verdict can change something are judged: a keyword
 reject with no `rescue_title_keywords` signal is never rescued, and a
 keyword pass at a target employer is never dropped.
 """
+import hashlib
 import json
 import logging
 import os
@@ -52,6 +56,10 @@ MAX_JUDGED_PER_RUN = 600
 # (Nov 22 to Dec 18) had 28 such titles among 11,294 drops, and 12 of
 # 2,656 Workday postings: this bounds a bad day, not a normal one.
 MAX_PROMOTED_PER_RUN = 25
+# Stale remembered drops judged again per run (config
+# "screen_rejudge_per_run"): about one more screen call a run, so a prompt
+# or profile change reaches the ~1,300 held titles over a week or two.
+REJUDGE_PER_RUN = 120
 _SENIOR = re.compile(r"\b(chief|director|head|vp|svp|evp|vice president|general manager|president)\b", re.I)
 AUDIT_PASSED_OVER = 3   # titles turned away unjudged that join the weekly audit's pool
 SCREEN_MODEL = os.environ.get("JOBWATCH_SCREEN_MODEL", "claude-haiku-4-5-20251001")
@@ -118,10 +126,29 @@ def _today() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
-def _mark(j: Job) -> str:
+def verdict_version(config: dict) -> str:
+    """The screening regime a verdict was given under: the prompt, the
+    profile it embeds and the model. A remembered drop from another regime
+    is stale. It stays binding, but up to `screen_rejudge_per_run` stale
+    drops a run are judged again (see `apply`), so a profile or prompt
+    change reaches old verdicts gradually instead of never (NVIDIA's "DSX
+    Energy Engineer", dropped 2026-11-03, stayed hidden 47 days under
+    prompts that had since changed) and never all at once."""
+    profile = triage.PROFILE.read_text() if triage.PROFILE.exists() else ""
+    return hashlib.sha1("\n".join((PROMPT, profile, SCREEN_MODEL)).encode()).hexdigest()[:8]
+
+
+def _mark(j: Job, version: str) -> str:
     """A remembered verdict: the date first, so retention still compares
-    it as a date, then the title and company, so a drop can be audited."""
-    return f"{_today()} | {j.title[:90]} @ {j.company[:40]}"
+    it as a date, then the regime it was given under, then the title and
+    company, so a drop can be audited."""
+    return f"{_today()} | v:{version} | {j.title[:90]} @ {j.company[:40]}"
+
+
+def current(mark, version: str) -> bool:
+    """Whether a remembered verdict was given under this regime. Marks
+    from before versioning (a bare date, or date | title) are stale."""
+    return isinstance(mark, str) and f" | v:{version} | " in mark
 
 
 def _targets(config: dict) -> set[str]:
@@ -263,6 +290,7 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     with no chance of a rescue) for the weekly audit.
     """
     screened = load()
+    version = verdict_version(config)
     # Target employers (config "target_employers"): the title screen never
     # drops a posting there that passed the keyword filter, and a drop
     # remembered from before does not hold it. The screen sees the title
@@ -369,8 +397,20 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
                  and filters.rescue_signal(j.title, config)]
     asked = {j.job_id for j in passes + rescuable}
     passed_over = [j for j in unseen if j.job_id not in asked]
+    # Stale remembered drops (another prompt, profile or model) the screen
+    # could reverse, judged again a few at a time: keyword passes it holds
+    # out, and keyword rejects with a rescue signal. Target employers first.
+    stale = list({j.job_id: j for j in held + [
+        j for j in raw if j.job_id in screened and j.job_id not in seen
+        and j.job_id not in tracked_ids and j.job_id not in kept_ids
+        and not filters.is_excluded(j, config["title_exclusions"])
+        and filters.rescue_signal(j.title, config)]
+        if not current(screened.get(j.job_id), version)}.values())
+    stale.sort(key=lambda j: company_key(j.company) not in targets)
+    rejudge = stale[:max(0, int(config.get("screen_rejudge_per_run", REJUDGE_PER_RUN)))]
+    rejudge_ids = {j.job_id for j in rejudge}
     # Keyword passes first: one left out of a full run is scored unscreened.
-    unseen = [j for j in passes if not shielded(j)] + rescuable
+    unseen = [j for j in passes if not shielded(j)] + rejudge + rescuable
     if len(unseen) > MAX_JUDGED_PER_RUN:
         log.info("Title screen: %d unseen titles, judging %d this run",
                  len(unseen), MAX_JUDGED_PER_RUN)
@@ -378,7 +418,8 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     verdicts = judge(unseen)
     stats = {"screened": len(verdicts), "rescued": 0, "dropped": 0,
              "held": len(held), "protected": len(promoted),
-             "available": bool(verdicts) or not unseen}
+             "stale": len(stale), "rejudged": sum(1 for i in rejudge_ids if i in verdicts),
+             "restored": 0, "available": bool(verdicts) or not unseen}
     if promoted:
         log.info("Title screen: %d leadership titles at watched employers sent to the "
                  "scorer unjudged: %s", len(promoted),
@@ -401,19 +442,25 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
         keep = verdicts.get(j.job_id)
         if keep is None:
             continue  # no verdict: keyword decision stands
+        if keep and j.job_id in rejudge_ids:
+            # A stale drop reversed: the posting goes on as if never dropped.
+            screened.pop(j.job_id, None)
+            stats["restored"] += 1
         if keep and j.job_id not in kept_ids:
             j.priority = filters.is_priority(j, config["priority_topics"])
             rescued.append(j)
             kept_ids.add(j.job_id)
         elif not keep:
             drop_ids.add(j.job_id)
-            screened[j.job_id] = _mark(j)
-    stats["rescued"] = len(rescued)
+            screened[j.job_id] = _mark(j, version)
+    stats["rescued"] = len(rescued) - stats["restored"]
     stats["dropped"] = sum(1 for j in kept if j.job_id in drop_ids)
     kept = [j for j in kept if j.job_id not in drop_ids] + rescued
     rejected = passed_over + [j for j in unseen if j.job_id in drop_ids]
     save(screened)
     log.info("Title screen: %d judged, %d rescued past the keyword filter, "
-             "%d keyword passes dropped, %d held out by a remembered verdict",
-             stats["screened"], stats["rescued"], stats["dropped"], stats["held"])
+             "%d keyword passes dropped, %d held out by a remembered verdict; "
+             "%d of %d stale verdicts judged again, %d reversed",
+             stats["screened"], stats["rescued"], stats["dropped"], stats["held"],
+             stats["rejudged"], stats["stale"], stats["restored"])
     return kept, rejected, stats

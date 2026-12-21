@@ -22,6 +22,13 @@ CONFIG = {"title_exclusions": [], "priority_topics": [],
           "rescue_title_keywords": ["director"]}
 
 
+def current_mark(j, config=None):
+    """A remembered drop given under today's prompt, profile and model,
+    which binds without being judged again."""
+    return screen._mark(j, screen.verdict_version(config or CONFIG)).replace(
+        screen._today(), "2099-01-01", 1)
+
+
 @pytest.fixture
 def memory(tmp_path, monkeypatch):
     """Isolate state/screened_out.json."""
@@ -292,7 +299,7 @@ def test_a_dropped_posting_never_takes_over_an_open_roles_link(memory, monkeypat
     from src import state
     j, seen = nebius("Singapore")
     other = replace(j, url="https://job-boards.greenhouse.io/nebius/jobs/5999999101")
-    screen.save({other.job_id: "2099-01-01"})
+    screen.save({other.job_id: current_mark(other)})
     monkeypatch.setattr(screen, "judge", no_judging)
     kept, _, stats = screen.apply([other], [other], seen, CONFIG)
     assert kept == [] and stats["held"] == 1
@@ -307,7 +314,7 @@ def test_a_copy_of_a_hidden_role_is_neither_judged_nor_passed_on(memory, monkeyp
 
 def test_a_remembered_drop_holds_a_relisting_of_a_role_the_owner_closed(memory, monkeypatch):
     j, seen = nebius("Singapore", active=False, closed="2026-12-01", owner_closed=True)
-    screen.save({j.job_id: "2099-01-01"})
+    screen.save({j.job_id: current_mark(j)})
     monkeypatch.setattr(screen, "judge", no_judging)
     kept, _, stats = screen.apply([j], [j], seen, CONFIG)
     assert kept == [] and stats["held"] == 1
@@ -321,3 +328,77 @@ def test_the_owners_verdicts_are_applied_before_the_title_screen():
     main = Path("src/main.py").read_text(encoding="utf-8")
     assert (main.index("feedback.sweep_state(") < main.index("feedback.apply_verdicts(")
             < main.index("screen.apply(") < main.index("expiry.sweep(") < main.index("split_new("))
+
+
+# ---- versioned verdicts -------------------------------------------------
+
+def test_a_drop_records_the_regime_it_was_given_under(memory, monkeypatch):
+    j = job()
+    monkeypatch.setattr(screen, "judge", lambda jobs: {j.job_id: False})
+    screen.apply([j], [j], {}, CONFIG)
+    mark = screen.load()[j.job_id]
+    assert screen.current(mark, screen.verdict_version(CONFIG))
+    assert mark.split(" | ")[0] == screen._today()      # retention still reads a date
+
+
+def test_a_prompt_or_profile_change_makes_verdicts_stale(monkeypatch):
+    v = screen.verdict_version(CONFIG)
+    monkeypatch.setattr(screen, "PROMPT", screen.PROMPT + " ")
+    assert screen.verdict_version(CONFIG) != v
+    assert not screen.current("2026-11-03", v)                       # before versioning
+    assert not screen.current("2026-12-18 | Title @ Co", v)
+    assert not screen.current("2026-12-18 | v:00000000 | Title @ Co", v)
+
+
+def test_a_stale_drop_is_judged_again_and_reversed(memory, monkeypatch):
+    """NVIDIA's "DSX Energy Engineer", dropped 2026-11-03, stayed hidden 47
+    days under prompts that had since changed."""
+    j = job()
+    screen.save({j.job_id: "2099-01-01 | Director, Power Infrastructure @ Acme"})
+    asked = []
+    monkeypatch.setattr(screen, "judge", lambda jobs: asked.extend(jobs) or {j.job_id: True})
+    kept, _, stats = screen.apply([j], [j], {}, CONFIG)
+    assert [k.job_id for k in kept] == [j.job_id] and asked == [j]
+    assert stats["restored"] == 1 and stats["rescued"] == 0 and stats["stale"] == 1
+    assert j.job_id not in screen.load()
+
+
+def test_a_stale_drop_upheld_is_rewritten_under_the_current_regime(memory, monkeypatch):
+    j = job()
+    screen.save({j.job_id: "2099-01-01"})
+    monkeypatch.setattr(screen, "judge", lambda jobs: {j.job_id: False})
+    kept, _, stats = screen.apply([j], [j], {}, CONFIG)
+    assert kept == [] and stats["rejudged"] == 1 and stats["restored"] == 0
+    assert screen.current(screen.load()[j.job_id], screen.verdict_version(CONFIG))
+
+
+def test_stale_keyword_rejects_with_a_rescue_signal_are_judged_again(memory, monkeypatch):
+    j = job("Director, Strategy")        # not a keyword pass: kept list is empty
+    screen.save({j.job_id: "2099-01-01"})
+    monkeypatch.setattr(screen, "judge", lambda jobs: {x.job_id: True for x in jobs})
+    kept, _, stats = screen.apply([j], [], {}, CONFIG)
+    assert [k.job_id for k in kept] == [j.job_id] and stats["restored"] == 1
+
+
+def test_rejudging_is_capped_per_run_target_employers_first(memory, monkeypatch):
+    """A regime change must not re-judge the whole memory at once."""
+    passes = [job(f"Director, Power {n}") for n in range(5)]
+    reject = job("Director, Grid", "Target Co")     # a keyword reject at a target employer
+    jobs = passes + [reject]
+    screen.save({j.job_id: "2099-01-01" for j in jobs})
+    asked = []
+    monkeypatch.setattr(screen, "judge", lambda js: asked.extend(js) or {})
+    cfg = {**CONFIG, "screen_rejudge_per_run": 2, "target_employers": ["Target Co"]}
+    _, _, stats = screen.apply(jobs, list(passes), {}, cfg)
+    assert len(asked) == 2 and asked[0].company == "Target Co" and stats["stale"] == 6
+    asked.clear()
+    screen.apply(jobs, list(passes), {}, {**cfg, "screen_rejudge_per_run": 0})
+    assert asked == []
+
+
+def test_current_drops_are_not_judged_again(memory, monkeypatch):
+    j = job()
+    screen.save({j.job_id: current_mark(j)})
+    monkeypatch.setattr(screen, "judge", lambda jobs: jobs and pytest.fail("re-judged a current verdict") or {})
+    kept, _, stats = screen.apply([j], [j], {}, CONFIG)
+    assert kept == [] and stats["held"] == 1 and stats["stale"] == 0
