@@ -257,10 +257,11 @@ def test_the_rule_names_its_employer_and_is_off_when_unset():
 
 def test_described_keyword_pass_skips_the_screen_and_a_remembered_drop(memory, monkeypatch):
     role, chip = nvidia(*DSX), nvidia(*CHIP)
-    screen.save({role.job_id: "2099-01-01 | dropped", chip.job_id: "2099-01-01 | dropped"})
+    c = cfg(description_protected=LIVE["description_protected"])
+    v = screen.verdict_version(c)
+    screen.save({role.job_id: f"2099-01-01 | v:{v} | dropped", chip.job_id: f"2099-01-01 | v:{v} | dropped"})
     asked = []
     monkeypatch.setattr(screen, "judge", lambda jobs: asked.extend(jobs) or {})
-    c = cfg(description_protected=LIVE["description_protected"])
     kept, _, stats = screen.apply([role, chip], [role, chip], {}, c)
     assert kept == [role] and stats["held"] == 1 and not asked
 

@@ -1,0 +1,372 @@
+{
+ "about": "Every submitted application, classified once by hand from evidence (state/seen_jobs.json, state/screened_out.json, digest issues, git history). A permanent regression benchmark: src/app_benchmark.py replays today's deterministic gates on each case, and tests/test_app_benchmark.py fails if a case would be lost before the scorer. `outcome` is one of `causes`; `events` lists other verified failures on the way (a drop later undone). Where evidence is missing the outcome says so: no cause is inferred. Keyword rejects were not stored before the run archive (2026-12), so a posting first stored after the application may have been fetched and keyword-rejected, or never fetched.",
+ "causes": [
+  "Never collected",
+  "Collected too late",
+  "Rejected by keyword filtering",
+  "Rejected by title screening",
+  "Rejected by a remembered verdict",
+  "Inadequate description",
+  "Under-ranked by the scorer",
+  "Correctly ranked but not surfaced",
+  "Correctly surfaced before application",
+  "Insufficient historical evidence"
+ ],
+ "cases": [
+  {
+   "id": "crusoe-spark-gpm",
+   "applied": "2026-10-01",
+   "applied_at": "2026-10-01T07:50Z",
+   "company": "Crusoe",
+   "title": "Group Product Manager - Spark",
+   "url": "https://jobs.ashbyhq.com/crusoe/41edbcf8-0dfc-4bfc-a76d-881e421a64e4",
+   "record": "db8d13ba31b9837a",
+   "record_title": "Principal Hardware Product Manager - Spark",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-09-30T19:16Z",
+   "band_then": "top",
+   "evidence": "Same Ashby posting id; stored 2026-09-30 as 'Principal Hardware Product Manager - Spark', scored top 90 at 19:16Z and never rescored; the employer retitled it before he applied.",
+   "posting_ids": [
+    "41edbcf8-0dfc-4bfc-a76d-881e421a64e4"
+   ],
+   "posted": "2026-09-29",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "meta-dc-central-planning-lead",
+   "applied": "2026-10-03",
+   "applied_at": "2026-10-03T19:09Z",
+   "company": "Meta",
+   "title": "Data Center Central Planning Lead",
+   "url": "https://www.metacareers.com/jobs/1793791111815806/",
+   "record": "58bb0fcef88974c8",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-10-03T18:06Z",
+   "band_then": "top",
+   "evidence": "Listed under Top fits in digest #209 (2026-10-03 18:06Z); application logged 19:09Z the same day. Via Indeed.",
+   "posting_ids": [
+    "1793791111815806"
+   ],
+   "posted": "2026-10-01",
+   "surfaced_lag_days": 2,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "vantage-sr-director-energy-systems",
+   "applied": "2026-10-03",
+   "applied_at": "2026-10-03T21:10Z",
+   "company": "Vantage Data Centers",
+   "title": "Senior Director, Energy Systems, Global (R24223)",
+   "url": "https://vantagedc.wd1.myworkdayjobs.com/en-US/Vantage/job/Denver-Colorado/Senior-Director--Energy-Systems--Global_R24223",
+   "record": "a30582bcefc0f8ba",
+   "record_title": "Senior Principal Product Manager, Energy Systems, Global",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-08-18",
+   "band_then": "score 85",
+   "evidence": "Workday req R24223 stored 2026-08-18; digest #148 (2026-09-17) lists it as 'Senior Director, Energy Systems, Global' with score 85, first seen 2026-08-18. Rescored top 90 on 2026-10-24; later retitled.",
+   "posting_ids": [
+    "r24223"
+   ],
+   "posted": "2026-08-17",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "intersect-power-developer",
+   "applied": "2026-10-05",
+   "company": "Intersect",
+   "title": "Power Developer",
+   "url": "https://jobs.lever.co/intersect/13caf800-6fd1-4173-b492-82011baee049",
+   "record": "0390c4bb79df8ebf",
+   "outcome": "Under-ranked by the scorer",
+   "surfaced_at": "2026-10-04T18:16Z",
+   "band_then": "possible",
+   "evidence": "Stored 2026-10-04 and scored possible 55 at 18:16Z (digest #213, Possible fits); never rescored. He applied the next day.",
+   "posting_ids": [
+    "13caf800-6fd1-4173-b492-82011baee049"
+   ],
+   "posted": "2026-09-08",
+   "surfaced_lag_days": 26,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "onenergy-vp-pm",
+   "applied": "2026-11-05",
+   "applied_at": "2026-11-06T00:16Z",
+   "company": "ONENERGY",
+   "title": "VP of Product Management",
+   "url": "https://job-boards.greenhouse.io/onenergy/jobs/4472079009",
+   "record": "6ca2d5120cddedb4",
+   "record_title": "VP of Product Management (Data Center - UPS Systems)",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-10-30T19:30Z",
+   "band_then": "top",
+   "evidence": "Listed under Top fits in digest #289 (2026-10-30), six days before the application.",
+   "posting_ids": [
+    "4472079009"
+   ],
+   "posted": "2026-10-30",
+   "surfaced_lag_days": 0,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "anthropic-microgrids-engineer",
+   "applied": "2026-11-11",
+   "company": "Anthropic",
+   "title": "Data Center Power Generation and Microgrids Engineer",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5468374008",
+   "record": "c1656cc5f85d5241",
+   "outcome": "Rejected by title screening",
+   "surfaced_at": null,
+   "band_then": null,
+   "events": [
+    {
+     "date": "2026-10-30",
+     "cause": "Rejected by title screening",
+     "evidence": "git history of state/screened_out.json: this posting's id c1656cc5f85d5241 was dropped 2026-10-30, the day it was posted."
+    },
+    {
+     "date": "2026-11-22",
+     "cause": "Under-ranked by the scorer",
+     "evidence": "First stored 2026-11-22, 11 days after the application, once target employers were shielded from the screen; scored weak 35."
+    }
+   ],
+   "evidence": "Posted 2026-10-30 on the Anthropic Greenhouse board (watched since 2026-08-28). The title screen dropped it the same day and the drop held until 2026-11-22.",
+   "posting_ids": [
+    "5468374008"
+   ],
+   "posted": "2026-10-30",
+   "surfaced_lag_days": null,
+   "surfaced_before_he_found_it": false,
+   "found_evidence": "He applied before the watcher stored it."
+  },
+  {
+   "id": "vertiv-pm-modular-dc",
+   "applied": "2026-12-14",
+   "company": "Vertiv",
+   "title": "Product Manager Modular Data Centers and Equipment",
+   "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20285979",
+   "record": "6139aea7b912d517",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-11-12T21:41Z",
+   "band_then": "top",
+   "evidence": "Oracle req 20285979 stored 2026-11-12; scored top 90 (last scored 2026-11-26, before the application).",
+   "posting_ids": [
+    "20285979"
+   ],
+   "posted": "2026-11-11",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "axiom-gplm-ai-pods",
+   "applied": "2026-12-15",
+   "applied_at": "2026-12-15T13:19Z",
+   "company": "Axiom Solutions International, Inc.",
+   "title": "Global Product Line Manager - AI Pods",
+   "url": "https://flextronics.wd1.myworkdayjobs.com/en-US/AXIOM_Careers/job/USA-Remote/Global-Product-Line-Manager---AI-Pods_WD234945",
+   "record": "976cbd70135b0546",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-12-15T11:44Z",
+   "band_then": "top",
+   "evidence": "Top fit in digest #386 (2026-12-15 11:44Z); application logged 13:19Z.",
+   "posting_ids": [
+    "wd234945"
+   ],
+   "posted": "2026-12-14",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "sila-pm",
+   "applied": "2026-12-18",
+   "company": "Sila Nanotechnologies",
+   "title": "Product Manager",
+   "url": "https://job-boards.greenhouse.io/silananotechnologies/job_application_requests/90jxd3jmqgpteait8moigmizbyfxp1us",
+   "record": "21d2234b1ac79afd",
+   "outcome": "Insufficient historical evidence",
+   "surfaced_at": null,
+   "band_then": null,
+   "events": [
+    {
+     "date": "2026-12-19",
+     "cause": "Collected too late",
+     "evidence": "Sila's board was added 2026-12-18 (#419); first stored 2026-12-19 04:39Z, scored top 90, the day after the application."
+    }
+   ],
+   "evidence": "Posted 2026-11-10. Before 2026-12-18 only broad searches could have found it, and their keyword rejects were not recorded.",
+   "posting_url": "https://job-boards.greenhouse.io/silananotechnologies/jobs/8348451",
+   "posting_ids": [
+    "8348451"
+   ],
+   "posted": "2026-11-10",
+   "surfaced_lag_days": null,
+   "surfaced_before_he_found_it": false,
+   "found_evidence": "He applied before the watcher stored it."
+  },
+  {
+   "id": "tesla-powercore-sst",
+   "applied": "2026-12-18",
+   "applied_at": "2026-12-18T22:44Z",
+   "company": "Tesla",
+   "title": "Staff Product Manager, Powercore, Industrial Solid State Transformer (287350)",
+   "url": "https://www.tesla.com/careers/search/job/staff-product-manager-powercore-industrial-solid-state-transformer-287350",
+   "record": "1a9c4e2a8f2390f7",
+   "record_title": "Staff Product Manager, Industrial Power Electronics Hardware",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-10-22T18:55Z",
+   "band_then": "top",
+   "evidence": "Indeed listing whose apply link is Tesla req 287350; stored 2026-10-22 and scored top 90 that day, 57 days before the application; the employer retitled it.",
+   "posting_ids": [
+    "287350"
+   ],
+   "posted": "2026-10-21",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "nextpower-director-pm-bess",
+   "applied": "2026-12-18",
+   "applied_at": "2026-12-18T23:44Z",
+   "company": "NextPower",
+   "title": "Director, Product Management, BESS (NX-5353)",
+   "url": "https://nextracker.wd5.myworkdayjobs.com/en-US/nextpower_careers/job/New-Jersey---Remote---USA/Director--Product-Management--BESS_NX-5353",
+   "record": "46ca9a00ee5eae96",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-12-15T11:44Z",
+   "band_then": "top",
+   "evidence": "Stored and scored top 90 on 2026-12-15, three days before the application.",
+   "posting_ids": [
+    "nx5353"
+   ],
+   "posted": "2026-12-14",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "vertiv-pm-dc-infra-na",
+   "applied": "2026-12-18",
+   "applied_at": "2026-12-19T01:20Z",
+   "company": "Vertiv",
+   "title": "Product Manager Data Center Infrastructure North America (Remote)",
+   "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20293025",
+   "record": "362ec0796dcf2970",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-12-16T22:24Z",
+   "band_then": "top",
+   "evidence": "Oracle req 20293025 stored and scored top 90 on 2026-12-16.",
+   "posting_ids": [
+    "20293025"
+   ],
+   "posted": "2026-12-16",
+   "surfaced_lag_days": 0,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "axiom-gplm-modular",
+   "applied": "2026-12-19",
+   "applied_at": "2026-12-19T06:27Z",
+   "company": "Flex (Anord Mardix)",
+   "title": "Global Product Line Manager - Modular (WD230494)",
+   "url": "https://flextronics.wd1.myworkdayjobs.com/en-US/AXIOM_Careers/job/USA-Remote/Global-Product-Line-Manager----Modular_WD230494-3",
+   "record": "192265668451d813",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-12-19T04:55Z",
+   "band_then": "top",
+   "events": [
+    {
+     "date": "2026-12-15",
+     "cause": "Rejected by title screening",
+     "evidence": "screened_out.json b44d4558c3eee0ac: 'Global Product Line Manager - Modular @ Axiom Solutions International, Inc.' dropped 2026-12-15; the Flex-board copy was stored and scored top on 2026-12-19, four days later."
+    }
+   ],
+   "evidence": "Top 90 at 04:55Z on 2026-12-19; submitted 06:27Z.",
+   "posting_ids": [
+    "wd230494"
+   ],
+   "posted": null,
+   "surfaced_lag_days": null,
+   "surfaced_before_he_found_it": null,
+   "posted_note": "No posting date stored; the Axiom-board copy was dropped by the screen on 2026-12-15, so it was posted by then (lag at least 4 days)."
+  },
+  {
+   "id": "amperesand-sr-staff-pm",
+   "applied": "2026-12-19",
+   "applied_at": "2026-12-19T06:59Z",
+   "company": "Amperesand",
+   "title": "Senior Staff Product Manager",
+   "url": "https://job-boards.greenhouse.io/amperesand/jobs/4062424009",
+   "record": "0b6cf5dedb2f23a6",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-12-19T06:42Z",
+   "band_then": "top",
+   "evidence": "Posted 2026-12-18; scored top 90 at 06:42Z, 17 minutes before the submission was logged. The fill began earlier, so the watcher was not how he found it; counted as surfaced only by the timestamps.",
+   "posting_ids": [
+    "4062424009"
+   ],
+   "posted": "2026-12-18",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
+  },
+  {
+   "id": "nvidia-dsx-delivery-energy-engineer",
+   "applied": "2026-12-20",
+   "applied_at": "2026-12-20T16:13Z",
+   "company": "NVIDIA",
+   "title": "DSX Delivery Energy Engineer (JR2031272)",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/DSX-Delivery-Energy-Engineer_JR2031272",
+   "record": "b6b8eb02a8366458",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-12-20T04:54Z",
+   "band_then": "top",
+   "events": [
+    {
+     "date": "2026-12-18",
+     "cause": "Rejected by title screening",
+     "evidence": "screened_out.json holds three copies dropped 2026-12-18 (4bb9264acf328867, 5324f619fa07af13, b6b8eb02a8366458); scored top only after the description_protected fix of 2026-12-19/20."
+    }
+   ],
+   "evidence": "Posted 2026-12-18; top 90 at 04:54Z on 2026-12-20, 11 hours before the application.",
+   "posting_ids": [
+    "jr2031272"
+   ],
+   "posted": "2026-12-18",
+   "surfaced_lag_days": 2,
+   "surfaced_before_he_found_it": false,
+   "found_evidence": "He asked to apply on 2026-12-19 (project notes); the watcher surfaced it 2026-12-20 04:54Z."
+  },
+  {
+   "id": "nvidia-dsx-energy-engineer",
+   "applied": "2026-12-20",
+   "applied_at": "2026-12-20T16:14Z",
+   "company": "NVIDIA",
+   "title": "DSX Energy Engineer (JR2028854)",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/DSX-Energy-Engineer_JR2028854",
+   "record": "71663bf90282da08",
+   "outcome": "Correctly surfaced before application",
+   "surfaced_at": "2026-12-20T04:54Z",
+   "band_then": "top",
+   "events": [
+    {
+     "date": "2026-11-03",
+     "cause": "Rejected by title screening",
+     "evidence": "git history of state/screened_out.json: this posting's id 71663bf90282da08 was dropped 2026-11-03."
+    },
+    {
+     "date": "2026-12-19",
+     "cause": "Rejected by a remembered verdict",
+     "evidence": "The 2026-11-03 drop stayed in screened_out.json and the posting was first stored 2026-12-20, after the description_protected fix: hidden 47 days."
+    }
+   ],
+   "evidence": "Top 90 at 04:54Z on 2026-12-20, 11 hours before the application.",
+   "posting_ids": [
+    "jr2028854"
+   ],
+   "posted": "2026-11-26",
+   "surfaced_lag_days": 24,
+   "surfaced_before_he_found_it": false,
+   "found_evidence": "He asked to apply on 2026-12-19 (project notes); the watcher surfaced it 2026-12-20 04:54Z."
+  }
+ ]
+}
