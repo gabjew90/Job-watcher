@@ -154,6 +154,10 @@ def build_digest(records: list[dict],
     th = themes.get(theme)
     lines = [f"[![{th['tagline']}]({dashboard_url()}banner.svg)]({dashboard_url()})",
              ""]
+    if late := cache_late(health_summary):
+        lines += [f"> ⚠️ **Workday postings are stale**: {late}. Every Workday employer's "
+                  "postings and closures are as of then; check the laptop's "
+                  "\"Workday cache\" task.", ""]
     # Digest floor: don't itemize clear misfits, just count them.
     visible = _above_floor(records, digest_floor)
     omitted = len(records) - len(visible)
@@ -431,11 +435,25 @@ def outage_due(health_summary: list[dict] | None, now: datetime, gap_hours: int)
         tzinfo=timezone.utc) >= timedelta(hours=gap_hours)
 
 
+def cache_late(health_summary: list[dict] | None) -> str | None:
+    """The Workday cache's complaint when the run used a cache past
+    workday.CACHE_LATE_HOURS (the laptop's daily fetch did not publish), or
+    None. A cache past CACHE_MAX_AGE_HOURS is not used at all, and
+    `outages` reports that."""
+    for s in health_summary or []:
+        if s["source"] == "workday-cache" and s["status"] == "failed" and s.get("count"):
+            return s.get("error") or "the daily fetch did not publish"
+    return None
+
+
 def _outage_flag(health_summary: list[dict] | None) -> str:
     """' · ⚠️ workday down' for the subject line: the one kind of source
-    issue that must not sit unread."""
+    issue that must not sit unread. A late Workday cache is flagged too."""
     down = outages(health_summary)
-    return f" · ⚠️ {', '.join(down)} down" if down else ""
+    flag = f" · ⚠️ {', '.join(down)} down" if down else ""
+    if cache_late(health_summary) and "workday" not in down:
+        flag += " · ⚠️ workday cache late"
+    return flag
 
 
 def post_issue(records: list[dict],
