@@ -257,3 +257,15 @@ def test_chronic_digest_section():
         "error": "boom for url: https://x", "strategic": True}])
     assert "Sources failing run after run" in body and "★ `greenhouse:acme`: 4 runs since 2026-12-11" in body
     assert "https://x" not in body
+
+
+def test_weekly_sections_go_out_once_per_iso_week(tmp_path, monkeypatch):
+    """Not only on a Monday: a run delayed past midnight UTC skipped the week."""
+    from src import state
+    monkeypatch.setattr(state, "DIGEST_FILE", tmp_path / "digest.json")
+    assert state.last_weekly() == ""
+    state.mark_digest("2026-12-22T00:30:00Z")          # a Tuesday
+    state.mark_weekly("2026-W52")
+    state.mark_outage("2026-12-23T00:30:00Z")
+    state.mark_digest("2026-12-24T00:30:00Z")
+    assert state.last_weekly() == "2026-W52" and state.last_digest() == "2026-12-24T00:30:00Z"
