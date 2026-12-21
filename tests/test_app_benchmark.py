@@ -72,3 +72,19 @@ def test_pending_lists_only_unclassified_submissions(tmp_path):
     assert out[0]["suggested"] == "Rejected by title screening"
     # No record: never guessed.
     assert ab.pending({}, {}, cases, log)[0]["suggested"] == "Insufficient historical evidence"
+
+
+def test_weekly_digest_section():
+    from src import notify
+    body = notify.build_digest([], benchmark={
+        "pending": [{"applied": "2026-12-22", "company": "Acme", "title": "VP Energy",
+                     "suggested": "Insufficient historical evidence", "why": "no stored record"}],
+        "lost": [{"id": "acme-vp", "gate": "lost"}]})
+    assert "Weekly check: applications" in body and "`acme-vp` (lost)" in body
+    assert "VP Energy" in body
+    assert "Weekly check: applications" not in notify.build_digest([], benchmark={"pending": [], "lost": []})
+
+
+def test_weekly_never_raises(monkeypatch):
+    monkeypatch.setattr(ab, "pending", lambda *a, **k: 1 / 0)
+    assert ab.weekly(CONFIG, SEEN) is None

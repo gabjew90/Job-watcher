@@ -144,7 +144,8 @@ def build_digest(records: list[dict],
                  theme: str | None = None,
                  window_hours: int = 24,
                  cut_searches: list[dict] | None = None,
-                 silent: list[dict] | None = None) -> str:
+                 silent: list[dict] | None = None,
+                 benchmark: dict | None = None) -> str:
     """Render the digest from STATE RECORDS covering a rolling window, so a
     posting appears in every digest for 24h. Runs fire several times a day
     (GitHub's cron is erratic); a run-scoped digest meant anything found
@@ -322,6 +323,19 @@ def build_digest(records: list[dict],
                 lines.append(f"- **{kind}** ({len(group)}): " + "; ".join(
                     s["company"] + (f" ({s['note']})" if s["note"] and kind != "unverified" else "")
                     for s in group))
+    if benchmark and (benchmark.get("pending") or benchmark.get("lost")):
+        lines.append("\n## 🎯 Weekly check: applications\n")
+        if benchmark.get("lost"):
+            lines.append("**Today's filters would lose a role you applied to** "
+                         "(eval/applications.json): "
+                         + ", ".join(f"`{r['id']}` ({r['gate']})" for r in benchmark["lost"]))
+        if benchmark.get("pending"):
+            lines.append("Applications not yet in the benchmark, with what the stored "
+                         "evidence suggests. Confirm each into eval/applications.json "
+                         "(`python -m src.app_benchmark`).")
+            for a in benchmark["pending"][:10]:
+                lines.append(f"- {a['applied']} {_esc(a['company'])}: {_esc(a['title'], 70)}"
+                             f" — {a['suggested']} ({_esc(a['why'], 120)})")
     # Not a bare URL in _italics_: mail apps autolinked the plain-text part
     # with the closing "_" attached, a 404. docs/404.html catches the rest.
     lines.append(f"\n---\n[Full board: every top and strong fit, plus recent others]({dashboard_url()})")
@@ -422,7 +436,8 @@ def post_issue(records: list[dict],
                theme: str | None = None,
                window_hours: int = 24,
                cut_searches: list[dict] | None = None,
-               silent: list[dict] | None = None) -> bool:
+               silent: list[dict] | None = None,
+               benchmark: dict | None = None) -> bool:
     """Post the digest issue; True when GitHub created it."""
     token = os.environ.get("GITHUB_TOKEN")
     repo = os.environ.get("GITHUB_REPOSITORY")
@@ -430,7 +445,7 @@ def post_issue(records: list[dict],
     body = build_digest(records, health_summary, closed_recs,
                         digest_floor, unresolved, audit_recs, discovered,
                         reject_audit, screen_stats, theme, window_hours, cut_searches,
-                        silent)
+                        silent, benchmark)
 
     if not token or not repo:
         log.info("No GITHUB_TOKEN/GITHUB_REPOSITORY; printing digest instead.\n\n%s\n%s", title, body)

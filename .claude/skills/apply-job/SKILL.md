@@ -79,6 +79,11 @@ approval.
    declined, CAPTCHA, spam flag, account needed, posting closed), and add
    a new row when the status changes rather than leaving it out. When he
    asks what he has applied for, answer from this file.
+9. **Benchmark** a submitted application: run `python -m src.app_benchmark`,
+   which lists it under "Not yet in the benchmark" with what the stored
+   evidence suggests, and add it to `eval/applications.json` with that
+   outcome and the evidence, or "Insufficient historical evidence" when the
+   evidence does not show a cause. Never guess a cause.
 
 ## With Claude in Chrome (preferred)
 When Claude runs on Gabriel's computer with access to his Chrome (the

@@ -18,6 +18,7 @@ it is a floor: a case reaching "scored" or "screened" can still be dropped
 later, one reaching "lost" is lost for certain.
 """
 import json
+import logging
 import re
 import sys
 from collections import Counter
@@ -26,6 +27,8 @@ from pathlib import Path
 from . import filters, screen
 from .models import Job
 from .util import company_key
+
+log = logging.getLogger(__name__)
 
 CASES = Path("eval/applications.json")
 LOG = Path("applications/log.md")
@@ -176,6 +179,18 @@ def pending(seen: dict, screened: dict, cases: list[dict] | None = None,
     known_urls = set(urls)
     return [suggest(a, seen, screened) for a in submitted(log_path)
             if a["url"] not in known_urls and not (_ids(a["url"]) & known)]
+
+
+def weekly(config: dict, seen: dict) -> dict | None:
+    """For the Monday digest: applications not yet classified, and cases
+    today's gates would lose. None when it cannot be worked out (it never
+    holds up the digest)."""
+    try:
+        return {"pending": pending(seen, screen.load()),
+                "lost": [r for r in replay(config, seen) if r["gate"] in (LOST, EXCLUDED)]}
+    except Exception as e:  # noqa: BLE001
+        log.warning("Application benchmark not checked: %s", e)
+        return None
 
 
 def report(config: dict, seen: dict, screened: dict) -> str:
