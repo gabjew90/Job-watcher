@@ -402,3 +402,62 @@ def test_current_drops_are_not_judged_again(memory, monkeypatch):
     monkeypatch.setattr(screen, "judge", lambda jobs: jobs and pytest.fail("re-judged a current verdict") or {})
     kept, _, stats = screen.apply([j], [j], {}, CONFIG)
     assert kept == [] and stats["held"] == 1 and stats["stale"] == 0
+
+
+# ---- Tier 1 ---------------------------------------------------------------
+
+TIER1 = {**CONFIG, "tier1_employers": ["Crusoe"], "tier1_permissive": True,
+         "title_keywords": ["power"], "description_keywords": []}
+
+
+def test_tier1_is_off_unless_switched_on():
+    assert screen._tier1({**TIER1, "tier1_permissive": False}) == set()
+    assert screen._tier1(TIER1) == {"crusoe"}
+
+
+def test_tier1_keyword_pass_skips_the_screen_and_a_remembered_drop(memory, monkeypatch):
+    j = job("Power Systems Lead", "Crusoe")
+    screen.save({j.job_id: current_mark(j, TIER1)})
+    monkeypatch.setattr(screen, "judge", lambda jobs: jobs and pytest.fail("judged a Tier 1 pass") or {})
+    kept, _, stats = screen.apply([j], [j], {}, TIER1)
+    assert [k.job_id for k in kept] == [j.job_id] and stats["held"] == 0
+
+
+def test_tier1_keyword_reject_with_a_role_signal_goes_to_the_scorer(memory, monkeypatch):
+    """Crusoe's "Group Product Manager - Spark" (applied 2026-10-01) has no
+    domain word in its title."""
+    j = job("Group Product Manager - Spark", "Crusoe")
+    cfg = {**TIER1, "rescue_title_keywords": ["product manager"]}
+    monkeypatch.setattr(screen, "judge", lambda jobs: jobs and pytest.fail("judged") or {})
+    kept, _, stats = screen.apply([j], [], {}, cfg)
+    assert [k.job_id for k in kept] == [j.job_id] and stats["tier1_promoted"] == 1
+    off = {**cfg, "tier1_permissive": False}
+    asked = []
+    monkeypatch.setattr(screen, "judge", lambda jobs: asked.extend(jobs) or {})
+    kept, _, _ = screen.apply([j], [], {}, off)
+    assert kept == [] and asked == [j]           # off: the screen decides, as before
+
+
+def test_tier1_other_keyword_rejects_are_judged_leniently(memory, monkeypatch):
+    j = job("Spark Platform Owner", "Crusoe")
+    other = job("Spark Platform Owner", "Elsewhere")
+    prompts = []
+    monkeypatch.setattr(screen.triage, "available", lambda: True)
+    monkeypatch.setattr(screen.triage, "_run_claude",
+                        lambda prompt, model: prompts.append(prompt) or '[{"job_id": 1, "title": "Spark Platform Owner", "keep": true}]')
+    kept, _, stats = screen.apply([j, other], [], {}, TIER1)
+    assert [k.job_id for k in kept] == [j.job_id] and stats["tier1_judged"] == 1
+    assert "| TIER 1" in prompts[0] and screen.TIER1_NOTE in prompts[0]
+    # The other employer's title has no rescue signal: never asked about.
+    assert "Elsewhere" not in prompts[0]
+
+
+def test_tier1_promotions_are_capped(memory, monkeypatch):
+    jobs = [job(f"Director, Spark {n}", "Crusoe") for n in range(4)]
+    monkeypatch.setattr(screen, "judge", lambda js: {})
+    kept, _, stats = screen.apply(jobs, [], {}, {**TIER1, "tier1_promoted_per_run": 3})
+    assert stats["tier1_promoted"] == 3 and len(kept) == 3
+
+
+def test_turning_tier1_on_changes_the_verdict_regime():
+    assert screen.verdict_version(TIER1) != screen.verdict_version({**TIER1, "tier1_permissive": False})

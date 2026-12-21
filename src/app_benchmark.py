@@ -66,12 +66,13 @@ def gate(job: Job, config: dict) -> str:
         return EXCLUDED
     passes = bool(filters.apply_filters([Job(**vars(job))], config))
     shielded = screen.protected(job, config) or screen.described(job, config)
+    tier1 = company_key(job.company) in screen._tier1(config)    # empty while off
     if passes:
         at_target = company_key(job.company) in screen._targets(config)
-        return SCORED if shielded or at_target else SCREENED
-    if shielded:
+        return SCORED if shielded or at_target or tier1 else SCREENED
+    if shielded or tier1 and filters.rescue_signal(job.title, config):
         return SCORED          # promoted to the scorer unjudged
-    if filters.rescue_signal(job.title, config):
+    if tier1 or filters.rescue_signal(job.title, config):
         return SCREENED
     return LOST
 
@@ -80,6 +81,15 @@ def replay(config: dict, seen: dict, cases: list[dict] | None = None) -> list[di
     cases = load()["cases"] if cases is None else cases
     return [{"id": c["id"], "outcome": c["outcome"], "gate": gate(job_for(c, seen), config)}
             for c in cases]
+
+
+def replay_both(config: dict, seen: dict) -> dict[str, dict[str, str]]:
+    """{case id: {"off": gate, "on": gate}}: today's gates with Tier 1
+    screening off and on, to show what turning it on changes."""
+    off = {**config, "tier1_permissive": False}
+    on = {**config, "tier1_permissive": True}
+    return {c["id"]: {"off": gate(job_for(c, seen), off), "on": gate(job_for(c, seen), on)}
+            for c in load()["cases"]}
 
 
 # ---- new applications --------------------------------------------------

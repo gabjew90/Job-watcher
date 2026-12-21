@@ -122,6 +122,23 @@ Postings (number | title | company | location):
 {postings}"""
 
 
+# Appended to PROMPT when config "tier1_permissive" is on. Tier 1 is the
+# owner's short list of employers where a miss costs most (config
+# "tier1_employers"); there the screen keeps on doubt.
+TIER1_NOTE = """
+
+Postings whose line ends in "| TIER 1" are at employers the candidate
+prioritizes above all others. For those, DROP only a clear misfit under
+STEP 3 (trades, technicians, junior or entry-level roles, and functions
+unrelated to the candidate's work such as HR, legal, accounting or
+software engineering unrelated to energy or infrastructure). When in any
+doubt, KEEP: the next pass reads the description."""
+# Tier 1 keyword rejects with a leadership or role-type title sent to the
+# scorer unjudged per run (config "tier1_promoted_per_run").
+TIER1_PROMOTED_PER_RUN = 25
+_tier1_ids: set[str] = set()   # postings judge() marks as Tier 1 this run
+
+
 def _today() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -135,7 +152,10 @@ def verdict_version(config: dict) -> str:
     Energy Engineer", dropped 2026-11-03, stayed hidden 47 days under
     prompts that had since changed) and never all at once."""
     profile = triage.PROFILE.read_text() if triage.PROFILE.exists() else ""
-    return hashlib.sha1("\n".join((PROMPT, profile, SCREEN_MODEL)).encode()).hexdigest()[:8]
+    parts = [PROMPT, profile, SCREEN_MODEL]
+    if tier1_permissive(config):
+        parts += [TIER1_NOTE, ",".join(sorted(_tier1(config)))]
+    return hashlib.sha1("\n".join(parts).encode()).hexdigest()[:8]
 
 
 def _mark(j: Job, version: str) -> str:
@@ -153,6 +173,18 @@ def current(mark, version: str) -> bool:
 
 def _targets(config: dict) -> set[str]:
     return {company_key(c) for c in config.get("target_employers", [])}
+
+
+def tier1_permissive(config: dict) -> bool:
+    return bool(config.get("tier1_permissive"))
+
+
+def _tier1(config: dict) -> set[str]:
+    """Tier 1 employers (config "tier1_employers"), or none while
+    "tier1_permissive" is off."""
+    if not tier1_permissive(config):
+        return set()
+    return {company_key(c) for c in config.get("tier1_employers", [])}
 
 
 def _monitored(config: dict) -> set[str]:
@@ -257,9 +289,11 @@ def judge(jobs: list[Job]) -> dict[str, bool]:
             chunk = batch[i:i + CHUNK]
             postings = "\n".join(
                 f"{n} | {j.title[:90]} | {j.company[:40]} | {j.location[:40]}"
+                + (" | TIER 1" if j.job_id in _tier1_ids else "")
                 for n, j in enumerate(chunk, 1))
+            prompt = PROMPT + (TIER1_NOTE if _tier1_ids else "")
             try:
-                raw = triage._run_claude(PROMPT.format(
+                raw = triage._run_claude(prompt.format(
                     profile=profile, count=len(chunk), postings=postings), SCREEN_MODEL)
             except Exception as e:  # noqa: BLE001 - keyword filter stands for this chunk
                 log.warning("SCREEN FAILURE on chunk %d-%d: %s", i + 1, i + len(chunk), e)
@@ -297,15 +331,17 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     # only; at Anthropic it dropped "Data Center Power Generation and
     # Microgrids Engineer" (2026-10-30), a role the owner applied to.
     targets = _targets(config)
+    tier1 = _tier1(config)
     monitored = _monitored(config)
     new_terms = bool(config.get("title_terms") or config.get("description_terms"))
     plain = {**config, "title_terms": [], "description_terms": []}
 
     def shielded(j: Job) -> bool:
-        return (at_target(j) or protected(j, config, monitored)
+        return (at_target(j) or at_target(j, tier1) or protected(j, config, monitored)
                 or described(j, config))
 
-    def at_target(j: Job) -> bool:
+    def at_target(j: Job, keys: set[str] = targets) -> bool:
+        # Tier 1 (config "tier1_permissive"), when on, is shielded alike.
         # A Workday posting must pass on its title. Its description is there
         # only because the laptop fetched it for a possible rescue, and
         # boilerplate passes most: "Senior Vice President, Legal" at a data
@@ -315,7 +351,7 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
         # senior title: "Chief Engineer, MV Switchgear" at Fluidstack, not
         # "Manufacturing Engineer, Inverter Soldering" at Tesla or "Principal
         # Applied Scientist, Transformer Models" at Microsoft.
-        if company_key(j.company) not in targets:
+        if company_key(j.company) not in keys:
             return False
         if j.source != "workday" and not new_terms:
             return True   # a board without the term lists: as before
@@ -377,6 +413,17 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
                      and not filters.is_excluded(j, config["title_exclusions"])}.values())
     promoted.sort(key=lambda j: company_key(j.company) not in targets)
     promoted = promoted[:MAX_PROMOTED_PER_RUN]
+    # Tier 1, when on: a keyword reject with a leadership or role-type
+    # title goes to the scorer unjudged, a remembered drop included.
+    promoted_ids = {j.job_id for j in promoted}
+    tier1_promoted = list({j.job_id: j for j in raw
+                           if company_key(j.company) in tier1 and j.job_id not in seen
+                           and j.job_id not in tracked_ids and j.job_id not in kept_ids
+                           and j.job_id not in promoted_ids
+                           and filters.rescue_signal(j.title, config)
+                           and not filters.is_excluded(j, config["title_exclusions"])}.values())
+    tier1_promoted = tier1_promoted[:int(config.get("tier1_promoted_per_run", TIER1_PROMOTED_PER_RUN))]
+    promoted += tier1_promoted
     for j in promoted:
         j.priority = filters.is_priority(j, config["priority_topics"])
     kept += promoted
@@ -395,18 +442,27 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     passes = [j for j in unseen if j.job_id in kept_ids]
     rescuable = [j for j in unseen if j.job_id not in kept_ids
                  and filters.rescue_signal(j.title, config)]
+    # Tier 1, when on: every other keyword reject is judged too, leniently
+    # (TIER1_NOTE), after the rest.
+    tier1_rest = [j for j in unseen if j.job_id not in kept_ids
+                  and company_key(j.company) in tier1
+                  and not filters.rescue_signal(j.title, config)]
+    rescuable += tier1_rest
+    _tier1_ids.clear()
+    _tier1_ids.update(j.job_id for j in unique_raw if company_key(j.company) in tier1)
     asked = {j.job_id for j in passes + rescuable}
     passed_over = [j for j in unseen if j.job_id not in asked]
     # Stale remembered drops (another prompt, profile or model) the screen
     # could reverse, judged again a few at a time: keyword passes it holds
-    # out, and keyword rejects with a rescue signal. Target employers first.
+    # out, and keyword rejects with a rescue signal. Target and Tier 1 employers
+    # first.
     stale = list({j.job_id: j for j in held + [
         j for j in raw if j.job_id in screened and j.job_id not in seen
         and j.job_id not in tracked_ids and j.job_id not in kept_ids
         and not filters.is_excluded(j, config["title_exclusions"])
         and filters.rescue_signal(j.title, config)]
         if not current(screened.get(j.job_id), version)}.values())
-    stale.sort(key=lambda j: company_key(j.company) not in targets)
+    stale.sort(key=lambda j: company_key(j.company) not in targets | tier1)
     rejudge = stale[:max(0, int(config.get("screen_rejudge_per_run", REJUDGE_PER_RUN)))]
     rejudge_ids = {j.job_id for j in rejudge}
     # Keyword passes first: one left out of a full run is scored unscreened.
@@ -418,6 +474,7 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     verdicts = judge(unseen)
     stats = {"screened": len(verdicts), "rescued": 0, "dropped": 0,
              "held": len(held), "protected": len(promoted),
+             "tier1_promoted": len(tier1_promoted), "tier1_judged": len(tier1_rest),
              "stale": len(stale), "rejudged": sum(1 for i in rejudge_ids if i in verdicts),
              "restored": 0, "available": bool(verdicts) or not unseen}
     if promoted:
