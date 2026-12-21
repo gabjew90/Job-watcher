@@ -361,6 +361,10 @@ def main() -> None:
         # archive filter's false-negative rate is invisible otherwise.
         audit_recs, reject_audit, cut_searches, silent = [], [], [], []
         benchmark = None
+        # A source failing run after run: the day it becomes chronic, then
+        # Mondays while it lasts.
+        chronic = [c for c in health.chronic(config)
+                   if now.weekday() == 0 or c["reached"].replace(" ", "T") > since[:16]]
         if now.weekday() == 0:
             benchmark = app_benchmark.weekly(config, seen)
             # Searches cut short where what was read was mostly on-topic:
@@ -383,7 +387,7 @@ def main() -> None:
                              digest_floor, unresolved, audit_recs, discovered,
                              reject_audit, screen_stats, theme=config.get("theme"),
                              window_hours=hours, cut_searches=cut_searches,
-                             silent=silent, benchmark=benchmark):
+                             silent=silent, benchmark=benchmark, chronic=chronic):
             for r in closed_list:
                 r["closed_notified"] = str(r.get("closed", ""))[:10]
             for r in seen.values():   # announced, or not worth a line
