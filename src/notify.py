@@ -11,9 +11,9 @@ from datetime import date, datetime, timedelta, timezone
 import requests
 
 from .models import Job
-from . import health, state, themes
+from . import eval_sample, health, state, themes
 from .util import best_link
-from .dashboard import BAND_SCORE, GROUP_NAMES, _band, _merge_similar, _reason, place_summary
+from .dashboard import BAND_SCORE, GROUP_NAMES, REPO, _band, _merge_similar, _reason, place_summary
 
 POSSIBLE_CAP = 25  # one-line rows per lower rating before "…and N more"
 
@@ -146,7 +146,8 @@ def build_digest(records: list[dict],
                  cut_searches: list[dict] | None = None,
                  silent: list[dict] | None = None,
                  benchmark: dict | None = None,
-                 chronic: list[dict] | None = None) -> str:
+                 chronic: list[dict] | None = None,
+                 sample: list[dict] | None = None) -> str:
     """Render the digest from STATE RECORDS covering a rolling window, so a
     posting appears in every digest for 24h. Runs fire several times a day
     (GitHub's cron is erratic); a run-scoped digest meant anything found
@@ -341,6 +342,18 @@ def build_digest(records: list[dict],
                 lines.append(f"- **{kind}** ({len(group)}): " + "; ".join(
                     s["company"] + (f" ({s['note']})" if s["note"] and kind != "unverified" else "")
                     for s in group))
+    if sample:
+        now = datetime.now(timezone.utc)
+        lines.append("\n## 🎯 Weekly sample: would you want to see these?\n")
+        lines.append("A few postings drawn at random across the ratings, to measure the "
+                     "board, not to steer it: one tap each, nothing else needed. The "
+                     "answers never change a rating.")
+        for r in sample:
+            lines.append(f"- [{_esc(r.get('title'), 70)}]({best_link(r)})"
+                         + _dots(_esc(r.get('company')), _place(r))
+                         + f" · rated {r.get('band')} — "
+                         f"[✓ yes]({eval_sample.grade_url(REPO, r, 'yes', now)}) · "
+                         f"[✗ no]({eval_sample.grade_url(REPO, r, 'no', now)})")
     if benchmark and (benchmark.get("pending") or benchmark.get("lost")):
         lines.append("\n## 🎯 Weekly check: applications\n")
         if benchmark.get("lost"):
@@ -470,7 +483,8 @@ def post_issue(records: list[dict],
                cut_searches: list[dict] | None = None,
                silent: list[dict] | None = None,
                benchmark: dict | None = None,
-               chronic: list[dict] | None = None) -> bool:
+               chronic: list[dict] | None = None,
+               sample: list[dict] | None = None) -> bool:
     """Post the digest issue; True when GitHub created it."""
     token = os.environ.get("GITHUB_TOKEN")
     repo = os.environ.get("GITHUB_REPOSITORY")
@@ -478,7 +492,7 @@ def post_issue(records: list[dict],
     body = build_digest(records, health_summary, closed_recs,
                         digest_floor, unresolved, audit_recs, discovered,
                         reject_audit, screen_stats, theme, window_hours, cut_searches,
-                        silent, benchmark, chronic)
+                        silent, benchmark, chronic, sample)
 
     if not token or not repo:
         log.info("No GITHUB_TOKEN/GITHUB_REPOSITORY; printing digest instead.\n\n%s\n%s", title, body)
