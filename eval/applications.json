@@ -25,7 +25,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-09-30T19:16Z",
    "band_then": "top",
-   "evidence": "Same Ashby posting id; stored 2026-09-30 as 'Principal Hardware Product Manager - Spark', scored top 90 at 19:16Z and never rescored; the employer retitled it before he applied."
+   "evidence": "Same Ashby posting id; stored 2026-09-30 as 'Principal Hardware Product Manager - Spark', scored top 90 at 19:16Z and never rescored; the employer retitled it before he applied.",
+   "posting_ids": [
+    "41edbcf8-0dfc-4bfc-a76d-881e421a64e4"
+   ],
+   "posted": "2026-09-29",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "meta-dc-central-planning-lead",
@@ -38,7 +44,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-10-03T18:06Z",
    "band_then": "top",
-   "evidence": "Listed under Top fits in digest #209 (2026-10-03 18:06Z); application logged 19:09Z the same day. Via Indeed."
+   "evidence": "Listed under Top fits in digest #209 (2026-10-03 18:06Z); application logged 19:09Z the same day. Via Indeed.",
+   "posting_ids": [
+    "1793791111815806"
+   ],
+   "posted": "2026-10-01",
+   "surfaced_lag_days": 2,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "vantage-sr-director-energy-systems",
@@ -52,7 +64,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-08-18",
    "band_then": "score 85",
-   "evidence": "Workday req R24223 stored 2026-08-18; digest #148 (2026-09-17) lists it as 'Senior Director, Energy Systems, Global' with score 85, first seen 2026-08-18. Rescored top 90 on 2026-10-24; later retitled."
+   "evidence": "Workday req R24223 stored 2026-08-18; digest #148 (2026-09-17) lists it as 'Senior Director, Energy Systems, Global' with score 85, first seen 2026-08-18. Rescored top 90 on 2026-10-24; later retitled.",
+   "posting_ids": [
+    "r24223"
+   ],
+   "posted": "2026-08-17",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "intersect-power-developer",
@@ -64,7 +82,13 @@
    "outcome": "Under-ranked by the scorer",
    "surfaced_at": "2026-10-04T18:16Z",
    "band_then": "possible",
-   "evidence": "Stored 2026-10-04 and scored possible 55 at 18:16Z (digest #213, Possible fits); never rescored. He applied the next day."
+   "evidence": "Stored 2026-10-04 and scored possible 55 at 18:16Z (digest #213, Possible fits); never rescored. He applied the next day.",
+   "posting_ids": [
+    "13caf800-6fd1-4173-b492-82011baee049"
+   ],
+   "posted": "2026-09-08",
+   "surfaced_lag_days": 26,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "onenergy-vp-pm",
@@ -78,7 +102,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-10-30T19:30Z",
    "band_then": "top",
-   "evidence": "Listed under Top fits in digest #289 (2026-10-30), six days before the application."
+   "evidence": "Listed under Top fits in digest #289 (2026-10-30), six days before the application.",
+   "posting_ids": [
+    "4472079009"
+   ],
+   "posted": "2026-10-30",
+   "surfaced_lag_days": 0,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "anthropic-microgrids-engineer",
@@ -102,7 +132,14 @@
      "evidence": "First stored 2026-11-22, 11 days after the application, once target employers were shielded from the screen; scored weak 35."
     }
    ],
-   "evidence": "Posted 2026-10-30 on the Anthropic Greenhouse board (watched since 2026-08-28). The title screen dropped it the same day and the drop held until 2026-11-22."
+   "evidence": "Posted 2026-10-30 on the Anthropic Greenhouse board (watched since 2026-08-28). The title screen dropped it the same day and the drop held until 2026-11-22.",
+   "posting_ids": [
+    "5468374008"
+   ],
+   "posted": "2026-10-30",
+   "surfaced_lag_days": null,
+   "surfaced_before_he_found_it": false,
+   "found_evidence": "He applied before the watcher stored it."
   },
   {
    "id": "vertiv-pm-modular-dc",
@@ -114,7 +151,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-11-12T21:41Z",
    "band_then": "top",
-   "evidence": "Oracle req 20285979 stored 2026-11-12; scored top 90 (last scored 2026-11-26, before the application)."
+   "evidence": "Oracle req 20285979 stored 2026-11-12; scored top 90 (last scored 2026-11-26, before the application).",
+   "posting_ids": [
+    "20285979"
+   ],
+   "posted": "2026-11-11",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "axiom-gplm-ai-pods",
@@ -127,7 +170,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-12-15T11:44Z",
    "band_then": "top",
-   "evidence": "Top fit in digest #386 (2026-12-15 11:44Z); application logged 13:19Z."
+   "evidence": "Top fit in digest #386 (2026-12-15 11:44Z); application logged 13:19Z.",
+   "posting_ids": [
+    "wd234945"
+   ],
+   "posted": "2026-12-14",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "sila-pm",
@@ -147,7 +196,14 @@
     }
    ],
    "evidence": "Posted 2026-11-10. Before 2026-12-18 only broad searches could have found it, and their keyword rejects were not recorded.",
-   "posting_url": "https://job-boards.greenhouse.io/silananotechnologies/jobs/8348451"
+   "posting_url": "https://job-boards.greenhouse.io/silananotechnologies/jobs/8348451",
+   "posting_ids": [
+    "8348451"
+   ],
+   "posted": "2026-11-10",
+   "surfaced_lag_days": null,
+   "surfaced_before_he_found_it": false,
+   "found_evidence": "He applied before the watcher stored it."
   },
   {
    "id": "tesla-powercore-sst",
@@ -161,7 +217,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-10-22T18:55Z",
    "band_then": "top",
-   "evidence": "Indeed listing whose apply link is Tesla req 287350; stored 2026-10-22 and scored top 90 that day, 57 days before the application; the employer retitled it."
+   "evidence": "Indeed listing whose apply link is Tesla req 287350; stored 2026-10-22 and scored top 90 that day, 57 days before the application; the employer retitled it.",
+   "posting_ids": [
+    "287350"
+   ],
+   "posted": "2026-10-21",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "nextpower-director-pm-bess",
@@ -174,7 +236,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-12-15T11:44Z",
    "band_then": "top",
-   "evidence": "Stored and scored top 90 on 2026-12-15, three days before the application."
+   "evidence": "Stored and scored top 90 on 2026-12-15, three days before the application.",
+   "posting_ids": [
+    "nx5353"
+   ],
+   "posted": "2026-12-14",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "vertiv-pm-dc-infra-na",
@@ -187,7 +255,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-12-16T22:24Z",
    "band_then": "top",
-   "evidence": "Oracle req 20293025 stored and scored top 90 on 2026-12-16."
+   "evidence": "Oracle req 20293025 stored and scored top 90 on 2026-12-16.",
+   "posting_ids": [
+    "20293025"
+   ],
+   "posted": "2026-12-16",
+   "surfaced_lag_days": 0,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "axiom-gplm-modular",
@@ -207,7 +281,14 @@
      "evidence": "screened_out.json b44d4558c3eee0ac: 'Global Product Line Manager - Modular @ Axiom Solutions International, Inc.' dropped 2026-12-15; the Flex-board copy was stored and scored top on 2026-12-19, four days later."
     }
    ],
-   "evidence": "Top 90 at 04:55Z on 2026-12-19; submitted 06:27Z."
+   "evidence": "Top 90 at 04:55Z on 2026-12-19; submitted 06:27Z.",
+   "posting_ids": [
+    "wd230494"
+   ],
+   "posted": null,
+   "surfaced_lag_days": null,
+   "surfaced_before_he_found_it": null,
+   "posted_note": "No posting date stored; the Axiom-board copy was dropped by the screen on 2026-12-15, so it was posted by then (lag at least 4 days)."
   },
   {
    "id": "amperesand-sr-staff-pm",
@@ -220,7 +301,13 @@
    "outcome": "Correctly surfaced before application",
    "surfaced_at": "2026-12-19T06:42Z",
    "band_then": "top",
-   "evidence": "Posted 2026-12-18; scored top 90 at 06:42Z, 17 minutes before the submission was logged. The fill began earlier, so the watcher was not how he found it; counted as surfaced only by the timestamps."
+   "evidence": "Posted 2026-12-18; scored top 90 at 06:42Z, 17 minutes before the submission was logged. The fill began earlier, so the watcher was not how he found it; counted as surfaced only by the timestamps.",
+   "posting_ids": [
+    "4062424009"
+   ],
+   "posted": "2026-12-18",
+   "surfaced_lag_days": 1,
+   "surfaced_before_he_found_it": null
   },
   {
    "id": "nvidia-dsx-delivery-energy-engineer",
@@ -240,7 +327,14 @@
      "evidence": "screened_out.json holds three copies dropped 2026-12-18 (4bb9264acf328867, 5324f619fa07af13, b6b8eb02a8366458); scored top only after the description_protected fix of 2026-12-19/20."
     }
    ],
-   "evidence": "Posted 2026-12-18; top 90 at 04:54Z on 2026-12-20, 11 hours before the application."
+   "evidence": "Posted 2026-12-18; top 90 at 04:54Z on 2026-12-20, 11 hours before the application.",
+   "posting_ids": [
+    "jr2031272"
+   ],
+   "posted": "2026-12-18",
+   "surfaced_lag_days": 2,
+   "surfaced_before_he_found_it": false,
+   "found_evidence": "He asked to apply on 2026-12-19 (project notes); the watcher surfaced it 2026-12-20 04:54Z."
   },
   {
    "id": "nvidia-dsx-energy-engineer",
@@ -265,7 +359,14 @@
      "evidence": "The 2026-11-03 drop stayed in screened_out.json and the posting was first stored 2026-12-20, after the description_protected fix: hidden 47 days."
     }
    ],
-   "evidence": "Top 90 at 04:54Z on 2026-12-20, 11 hours before the application."
+   "evidence": "Top 90 at 04:54Z on 2026-12-20, 11 hours before the application.",
+   "posting_ids": [
+    "jr2028854"
+   ],
+   "posted": "2026-11-26",
+   "surfaced_lag_days": 24,
+   "surfaced_before_he_found_it": false,
+   "found_evidence": "He asked to apply on 2026-12-19 (project notes); the watcher surfaced it 2026-12-20 04:54Z."
   }
  ]
 }
