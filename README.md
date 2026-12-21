@@ -30,7 +30,14 @@ static careers pages with no ATS (regex over the HTML — Flux Power)
     leadership, commercialization and business-unit titles, which at a
     watched employer go to the scorer unjudged (≤25/run);
     `stretch_roles` scores above-level roles as stretches instead of
-    capping them at weak (triage.SENIORITY_STRETCH)
+    capping them at weak (triage.SENIORITY_STRETCH);
+    `tier1_employers` with `tier1_permissive` on (Phase 0, 2026-12-21; off
+    until a dry run measures it): at those employers a keyword pass skips
+    the screen, a keyword reject with a role signal goes to the scorer
+    unjudged (≤`tier1_promoted_per_run`, 25), and any other is judged
+    leniently. Each screen drop records the prompt, profile and model it
+    was given under; a stale one is judged again, ≤`screen_rejudge_per_run`
+    (120) a run
   → dedupe vs state/seen_jobs.json  (committed each run)
     One record per opening: two postings with different employer ids are two
     openings, even under one title; one requisition on two sites, in several
@@ -64,6 +71,15 @@ static careers pages with no ATS (regex over the HTML — Flux Power)
   push/email notifications. No extra secrets needed.
 - **State**: `state/seen_jobs.json`, pruned after 180 days, so only
   never-before-seen postings surface.
+- **Run archive**: every run uploads `run-archive-<run id>`, kept 90 days:
+  every posting fetched, the decision made for it (new, keyword reject,
+  screen drop, remembered drop, ...) and its description
+  (`src/run_archive.py`). Not committed. It is how a missed role is traced.
+- **Evaluation**: `eval/README.md`. The application benchmark
+  (`eval/applications.json`, `python -m src.app_benchmark`) is checked by
+  CI; the Monday digest also names chronic source failures (3+ runs; none
+  retired automatically), unclassified applications and, where
+  `eval_sample_size` is set, a random sample to grade with one tap.
 
 ## Setup
 
