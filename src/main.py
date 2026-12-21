@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import (dashboard, descriptions, discovery, expiry, feedback, filters,
-               health, notify, screen, state as state_mod, triage)
+               health, notify, run_archive, screen, state as state_mod, triage)
 from .models import Job
 from .util import Opening, company_key, shared_text, workday_public_url
 from .sources import (ats_boards, career_sites, hyperscalers, jobspy_source,
@@ -97,6 +97,7 @@ def main() -> None:
     # Title screen: model judgment on postings not yet tracked — rescues
     # flat titles at target employers past the keyword gate and drops the
     # obvious misfits it let through. Rejects feed the weekly filter audit.
+    keyword_ids = {j.job_id for j in kept}
     kept, rejected, screen_stats = screen.apply(raw, kept, seen, config)
 
     kept = [j for j in kept if not feedback.matches(j, fb["hide"])]
@@ -116,6 +117,10 @@ def main() -> None:
     # Rescue records left unscored by previously failed triage chunks:
     # they'd otherwise never be scored again (score() only sees new jobs).
     new_ids = {j.job_id for j in new_jobs}
+    # Every posting fetched, its decision and its description, for tracing
+    # a miss later (uploaded as a 90-day artifact; not committed).
+    screen_stats["archive"] = run_archive.write(
+        raw, screen.DECISIONS, keyword_ids, {j.job_id for j in kept}, new_ids, config)
     desc_by_id = {j.job_id: j.description for j in raw if j.description}
     # A record merged from another source's copy is keyed by that copy's
     # id, so the description this run fetched is also found by the

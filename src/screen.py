@@ -137,6 +137,9 @@ doubt, KEEP: the next pass reads the description."""
 # scorer unjudged per run (config "tier1_promoted_per_run").
 TIER1_PROMOTED_PER_RUN = 25
 _tier1_ids: set[str] = set()   # postings judge() marks as Tier 1 this run
+# What `apply` decided for each posting it turned away or sent on by an
+# exception, by job id, for the run archive (src/run_archive.py).
+DECISIONS: dict[str, str] = {}
 
 
 def _today() -> str:
@@ -395,6 +398,9 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     held = [j for j in kept if j.job_id in screened
             and j.job_id not in tracked_ids and not shielded(j)]
     held_ids = {j.job_id for j in held}
+    DECISIONS.clear()
+    DECISIONS.update(dict.fromkeys(held_ids, "remembered_drop"))
+    DECISIONS.update(dict.fromkeys(hidden_ids, "hidden"))
     kept = [j for j in kept if j.job_id not in held_ids | hidden_ids]
     kept_ids = {j.job_id for j in kept}
     kept += [j for j in unique_raw if j.job_id in tracked_ids - hidden_ids - kept_ids]
@@ -423,6 +429,8 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
                            and filters.rescue_signal(j.title, config)
                            and not filters.is_excluded(j, config["title_exclusions"])}.values())
     tier1_promoted = tier1_promoted[:int(config.get("tier1_promoted_per_run", TIER1_PROMOTED_PER_RUN))]
+    DECISIONS.update(dict.fromkeys((j.job_id for j in promoted), "promoted"))
+    DECISIONS.update(dict.fromkeys((j.job_id for j in tier1_promoted), "tier1_promoted"))
     promoted += tier1_promoted
     for j in promoted:
         j.priority = filters.is_priority(j, config["priority_topics"])
@@ -452,6 +460,7 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     _tier1_ids.update(j.job_id for j in unique_raw if company_key(j.company) in tier1)
     asked = {j.job_id for j in passes + rescuable}
     passed_over = [j for j in unseen if j.job_id not in asked]
+    DECISIONS.update(dict.fromkeys((j.job_id for j in passed_over), "passed_over"))
     # Stale remembered drops (another prompt, profile or model) the screen
     # could reverse, judged again a few at a time: keyword passes it holds
     # out, and keyword rejects with a rescue signal. Target and Tier 1 employers
@@ -470,6 +479,8 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
     if len(unseen) > MAX_JUDGED_PER_RUN:
         log.info("Title screen: %d unseen titles, judging %d this run",
                  len(unseen), MAX_JUDGED_PER_RUN)
+        DECISIONS.update(dict.fromkeys((j.job_id for j in unseen[MAX_JUDGED_PER_RUN:]
+                                        if j.job_id not in kept_ids), "deferred"))
         unseen = unseen[:MAX_JUDGED_PER_RUN]
     verdicts = judge(unseen)
     stats = {"screened": len(verdicts), "rescued": 0, "dropped": 0,
@@ -503,13 +514,16 @@ def apply(raw: list[Job], kept: list[Job], seen: dict, config: dict
             # A stale drop reversed: the posting goes on as if never dropped.
             screened.pop(j.job_id, None)
             stats["restored"] += 1
+            DECISIONS[j.job_id] = "restored"
         if keep and j.job_id not in kept_ids:
             j.priority = filters.is_priority(j, config["priority_topics"])
             rescued.append(j)
             kept_ids.add(j.job_id)
+            DECISIONS.setdefault(j.job_id, "rescued")
         elif not keep:
             drop_ids.add(j.job_id)
             screened[j.job_id] = _mark(j, version)
+            DECISIONS[j.job_id] = "screen_drop"
     stats["rescued"] = len(rescued) - stats["restored"]
     stats["dropped"] = sum(1 for j in kept if j.job_id in drop_ids)
     kept = [j for j in kept if j.job_id not in drop_ids] + rescued

@@ -101,6 +101,17 @@ jobs:
           JOBWATCH_FORCE_DIGEST: ${{ inputs.force_digest && '1' || '' }}
         run: python -m src.main
 
+      # Every posting fetched, its decision and description (src/run_archive.py):
+      # evidence for tracing a miss. An artifact, never committed.
+      - name: Upload run archive
+        if: ${{ always() && hashFiles('archive/run_archive.jsonl.gz') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-archive-${{ github.run_id }}
+          path: archive/run_archive.jsonl.gz
+          retention-days: 90
+          compression-level: 0
+
       - name: Dry-run report
         if: ${{ inputs.dry_run }}
         run: |
