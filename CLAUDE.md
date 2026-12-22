@@ -12,6 +12,9 @@
   `.claude/skills/apply-job/answers.md` change only on the owner's word. A
   `feedback.md` rule that cites an issue needs an eval case in
   `eval/cases.json` (enforced by `src/eval_runner.py`).
+- **Reproducible figures (owner, 2026-12-21).** A number used to justify a
+  material architectural decision must be reproducible from code, a saved
+  query or a written calculation, with its source records named.
 - **Verify against live data.** Check claims about postings, boards and
   scores against `state/`, the live pages, and the code before acting.
 - **Resume.** `resume/` holds the canonical resume versions

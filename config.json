@@ -1446,5 +1446,45 @@
   "spotlight": "(?=.*\\b(product (manager|management|line|lead|owner|director)s?|head of product|(director|vp|vice president)\\b.*\\bproducts?)\\b)(?=.*(modular|prefab|pre-fab|containeri[sz]|\\bspark\\b|ai factor|e-house|\\bskid\\b|power module|medium[- ]voltage|power electronics|solid[- ]state transformer|switchgear|power conversion|\\bpcs\\b|data ?cent(er|re)\\b.*\\b(power|electrical|mechanical|infrastructure|engineering)))",
   "leadership_title_pattern": "\\bproduct[ -]?lines?\\b|\\bproduct portfolios?\\b|\\bportfolio (leader|director|head|lead)\\b|\\bglobal (solutions? )?product (manager|management|leader|lead|director)|\\bhardware product (manager|management|leader|lead|director|owner)|\\bhead of (global |commercial |hardware )?products?\\b(?! (marketing|design|operations|security|counsel|support|finance|engineering|quality|safety|compliance|legal))|\\bproduct (director|leader)\\b|\\b(chief|vp|svp|evp|vice president|director|head|leader|general manager)\\b[^|]{0,40}\\bproduct (management|strategy|development(?! engineer)|portfolio|line)s?\\b|\\bmanager\\b[^|]{0,40}\\bproduct (management|portfolio|line)s?\\b|\\bproduct (management|strategy|portfolio)\\b[^|]{0,40}\\b(director|leader|lead|head|vp|vice president|chief)\\b|\\b(vp|vice president|svp|evp|director|head|chief) (of )?(global )?products?\\b(?! (marketing|design|operations|security|counsel|support|finance|engineering|quality|safety|compliance|legal))|\\bcommerciali[sz](ation|ing|e)\\b|\\bbusiness (unit|line)s? (leader|lead|director|head|manager|president|gm|general manager)\\b|\\b(leader|director|head|president|vp|vice president|svp|general manager|gm)\\b[^|]{0,30}\\bbusiness( (unit|line)s?)?\\b(?=\\s*($|[,(|/\u2013-]))|\\bgeneral manager\\b|\\b(dsx|ai factor(y|ies)|data ?cent(er|re)s?)\\b[^|]{0,30}\\benergy (engineer|strateg(y|ist)|lead)\\b",
   "stretch_roles": true,
-  "eval_sample_size": 5
+  "eval_sample_size": 5,
+  "eval_reject_size": 4,
+  "eval_absent_size": 3,
+  "coverage_sitemaps": [
+    {
+      "company": "NVIDIA",
+      "sitemap": "https://jobs.nvidia.com/careers/sitemap.xml"
+    },
+    {
+      "company": "GE Vernova",
+      "sitemap": "https://careers.gevernova.com/sitemap.xml"
+    },
+    {
+      "company": "QTS",
+      "sitemap": "https://careers.qtsdatacenters.com/us/en/sitemap_index.xml"
+    },
+    {
+      "company": "Microsoft",
+      "sitemap": "https://apply.careers.microsoft.com/careers/sitemap.xml"
+    },
+    {
+      "company": "Equinix",
+      "sitemap": "https://careers.equinix.com/sitemap.xml"
+    },
+    {
+      "company": "NextEra Energy",
+      "sitemap": "https://jobs.nexteraenergy.com/sitemap.xml"
+    },
+    {
+      "company": "Apple",
+      "sitemap": "https://jobs.apple.com/sitemap/sitemap-jobs-en-us.xml"
+    },
+    {
+      "company": "Trane Technologies",
+      "sitemap": "https://careers.tranetechnologies.com/global/en/sitemap_index.xml"
+    },
+    {
+      "company": "PG&E",
+      "sitemap": "https://careers.pge.com/sitemap.xml"
+    }
+  ]
 }
