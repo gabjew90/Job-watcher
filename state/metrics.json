@@ -1,0 +1,580 @@
+[
+ {
+  "at": "2026-12-23T05:11:48Z",
+  "minutes": 81.8,
+  "digest": true,
+  "new": 105,
+  "scored": 105,
+  "scoring_calls": 3,
+  "screen": {
+   "screened": 389,
+   "rescued": 19,
+   "dropped": 142,
+   "held": 1341,
+   "stale": 2254,
+   "rejudged": 120,
+   "restored": 10
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 110
+   },
+   "passed_screen": {
+    "misfit": 8,
+    "weak": 9,
+    "possible": 11,
+    "strong": 2
+   },
+   "promoted": {
+    "misfit": 1,
+    "weak": 1,
+    "strong": 1
+   },
+   "rescued": {
+    "weak": 3,
+    "possible": 5,
+    "misfit": 5,
+    "tracked": 5,
+    "strong": 1
+   },
+   "restored": {
+    "possible": 4,
+    "misfit": 3,
+    "weak": 3
+   },
+   "shielded": {
+    "misfit": 18,
+    "weak": 17,
+    "strong": 2,
+    "top": 3,
+    "possible": 8
+   }
+  },
+  "second_look": [
+   {
+    "record": "251c6b4a6c559383",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Principal Technical Program Manager",
+    "company": "Microsoft"
+   },
+   {
+    "record": "d193e7c66ad3fb98",
+    "path": "restored",
+    "band": "possible",
+    "title": "Technical Program Manager, Manufacturing Tool Install",
+    "company": "Tesla"
+   },
+   {
+    "record": "aecf280d7f0847bf",
+    "path": "restored",
+    "band": "possible",
+    "title": "Industrial Program Manager",
+    "company": "Vertiv"
+   },
+   {
+    "record": "0fe9c96a5ccc4a06",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Regulatory Affairs Senior II/Principal I",
+    "company": "San Diego Gas & Electric"
+   },
+   {
+    "record": "4ecf3d2a25af7120",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Sr Staff Technical Product Manager - AI Collaboration within M365",
+    "company": "GE Vernova"
+   },
+   {
+    "record": "9315e1b4a1f1d44a",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Technical Program Manager, Design Engineering, NA",
+    "company": "Vantage"
+   },
+   {
+    "record": "d76b479da801232b",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Sr. Manager Strategic Commodity Mgmt",
+    "company": "Bloom Energy"
+   },
+   {
+    "record": "783d7440e4c87995",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Federal Project Development Engineer - ESPC / UESC",
+    "company": "Johnson Controls"
+   },
+   {
+    "record": "2008ed99182d35af",
+    "path": "promoted",
+    "band": "misfit",
+    "title": "Global Product Manager, Fire Detection \u2013 Notification Devices",
+    "company": "Johnson Controls"
+   },
+   {
+    "record": "fc07848b620fb1d2",
+    "path": "restored",
+    "band": "weak",
+    "title": "Development Project Engineer (Design)",
+    "company": "QTS"
+   },
+   {
+    "record": "90dcab14b2888df2",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Senior Manager Market Ops MNG915",
+    "company": "Xcel Energy"
+   },
+   {
+    "record": "e76f97add8a82836",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Strategic Sourcing & Category Manager \u2013 MRO & Indirect Procurement",
+    "company": "Delta Electronics Americas"
+   },
+   {
+    "record": "5c368ecf4d78fb7c",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Principal AI Architect",
+    "company": "Westinghouse Electric Company, LLC"
+   },
+   {
+    "record": "912a17268864c421",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Manager, Supply Planning",
+    "company": "CRUSOE"
+   },
+   {
+    "record": "b97fba444a66dbcc",
+    "path": "restored",
+    "band": "weak",
+    "title": "Principal Product Manager - AI Platform and Services",
+    "company": "CoreWeave"
+   },
+   {
+    "record": "7732ae7daefa7d97",
+    "path": "restored",
+    "band": "possible",
+    "title": "Strategic Sourcing Manager - Modular",
+    "company": "CoreWeave"
+   },
+   {
+    "record": "4270a26def400813",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Decision Engineer, Compute Operations",
+    "company": "Fluidstack"
+   },
+   {
+    "record": "77a8f4925b6bf210",
+    "path": "restored",
+    "band": "possible",
+    "title": "Product Engineering NPI Team Lead",
+    "company": "Fluidstack"
+   },
+   {
+    "record": "6e84a237fe070587",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Hardware Lab Manager",
+    "company": "Anthropic"
+   },
+   {
+    "record": "a0f2105e9468d49a",
+    "path": "restored",
+    "band": "weak",
+    "title": "Hardware Systems Engineer, Thermal",
+    "company": "Anthropic"
+   },
+   {
+    "record": "51c9ac9dea88ccd3",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Product Manager, Air Handling Units",
+    "company": "Johnson Controls"
+   },
+   {
+    "record": "3d8710b120d1bf17",
+    "path": "promoted",
+    "band": "weak",
+    "title": "HUB Product Line Planning & Fulfillment Expert",
+    "company": "Hitachi"
+   },
+   {
+    "record": "4e44cf2f7ce85db0",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Global Director, Technology Alliances & Ecosystem Partnerships",
+    "company": "Equinix"
+   },
+   {
+    "record": "833d2837c1a05d1f",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Global Director, Global Systems Integrator (GSI) Partnerships",
+    "company": "Equinix"
+   },
+   {
+    "record": "eda1f40eea897240",
+    "path": "promoted",
+    "band": "strong",
+    "title": "Global Product Manager for RTO",
+    "company": "ABB"
+   },
+   {
+    "record": "5ddc835c80fb30cf",
+    "path": "rescued",
+    "band": "strong",
+    "title": "Principal Product Manager - NEA",
+    "company": "NextEra Energy"
+   },
+   {
+    "record": "ddabeda3170fa66c",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Senior Technical Delivery Manager (Strategic Programs)",
+    "company": "IREN"
+   }
+  ],
+  "fits": [
+   {
+    "record": "115d94da2109c84c",
+    "band": "top",
+    "title": "Lead Principal Product Manager - Utilities",
+    "company": "Oracle",
+    "posted": "2026-12-23",
+    "found": "2026-12-23T05:00:50Z",
+    "new": true,
+    "channels": [
+     "indeed",
+     "oracle"
+    ]
+   },
+   {
+    "record": "4c9ad976d373583b",
+    "band": "top",
+    "title": "Staff Product Manager - Data Center Hardware Platforms",
+    "company": "CoreWeave",
+    "posted": "2026-12-22",
+    "found": "2026-12-23T05:00:50Z",
+    "new": true,
+    "channels": [
+     "greenhouse",
+     "indeed"
+    ]
+   },
+   {
+    "record": "5437bdf091e7d394",
+    "band": "strong",
+    "title": "Senior Director, Telemetry Services, NA",
+    "company": "Vantage",
+    "posted": "2026-12-23",
+    "found": "2026-12-23T05:00:50Z",
+    "new": true,
+    "channels": [
+     "indeed"
+    ]
+   },
+   {
+    "record": "5ddc835c80fb30cf",
+    "band": "strong",
+    "title": "Principal Product Manager - NEA",
+    "company": "NextEra Energy",
+    "posted": "2026-12-22",
+    "found": "2026-12-23T05:00:51Z",
+    "new": true,
+    "channels": [
+     "successfactors"
+    ]
+   },
+   {
+    "record": "68cd1c96db5c13fa",
+    "band": "top",
+    "title": "Director, On-Site Power Delivery",
+    "company": "Oracle",
+    "posted": "2026-12-23",
+    "found": "2026-12-23T05:00:50Z",
+    "new": true,
+    "channels": [
+     "indeed",
+     "oracle"
+    ]
+   },
+   {
+    "record": "6bf04c1d1a852000",
+    "band": "strong",
+    "title": "Executive Director, NA HVACR Technology Development",
+    "company": "Johnson Controls",
+    "posted": "2026-12-23",
+    "found": "2026-12-23T05:00:51Z",
+    "new": true,
+    "channels": [
+     "indeed",
+     "workday"
+    ]
+   },
+   {
+    "record": "78258d18436b5cf6",
+    "band": "strong",
+    "title": "Global Product Specialist, Power",
+    "company": "Vertiv",
+    "posted": "2026-12-22",
+    "found": "2026-12-23T05:00:50Z",
+    "new": true,
+    "channels": [
+     "indeed",
+     "oracle"
+    ]
+   },
+   {
+    "record": "dae4adf549eeed67",
+    "band": "strong",
+    "title": "(80 - 100%) Product Manager",
+    "company": "ABB",
+    "posted": "2026-12-23",
+    "found": "2026-12-23T05:00:51Z",
+    "new": true,
+    "channels": [
+     "workday"
+    ]
+   },
+   {
+    "record": "eda1f40eea897240",
+    "band": "strong",
+    "title": "Global Product Manager for RTO",
+    "company": "ABB",
+    "posted": "2026-12-23",
+    "found": "2026-12-23T05:00:51Z",
+    "new": true,
+    "channels": [
+     "workday"
+    ]
+   }
+  ],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "1109521f70e2b876": [
+    "paradox"
+   ],
+   "115d94da2109c84c": [
+    "indeed",
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "137b51eb94b1cede": [
+    "eightfold",
+    "workday"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox",
+    "workday"
+   ],
+   "2dd53380949f0a30": [
+    "amazon"
+   ],
+   "30c0cc30e584bd7f": [
+    "indeed"
+   ],
+   "362ec0796dcf2970": [
+    "indeed",
+    "oracle"
+   ],
+   "3b96abff96f2080e": [
+    "indeed"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox",
+    "workday"
+   ],
+   "3fef2be0ddff1308": [
+    "indeed",
+    "workday"
+   ],
+   "46ca9a00ee5eae96": [
+    "workday"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse",
+    "indeed"
+   ],
+   "4e3aeca71bd43bdb": [
+    "amazon"
+   ],
+   "530cf30ad820f947": [
+    "radancy"
+   ],
+   "5437bdf091e7d394": [
+    "indeed"
+   ],
+   "5ddc835c80fb30cf": [
+    "successfactors"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "indeed",
+    "oracle"
+   ],
+   "68f41066050bebb1": [
+    "ashby"
+   ],
+   "69112d3bd65f9f76": [
+    "workday"
+   ],
+   "6bf04c1d1a852000": [
+    "indeed",
+    "workday"
+   ],
+   "7027d769212933f1": [
+    "lever"
+   ],
+   "71663bf90282da08": [
+    "eightfold",
+    "workday"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox",
+    "workday"
+   ],
+   "7821026c7f72ac2f": [
+    "ashby"
+   ],
+   "78258d18436b5cf6": [
+    "indeed",
+    "oracle"
+   ],
+   "80174dc818c39185": [
+    "workday"
+   ],
+   "80c8efc84ac16326": [
+    "workday"
+   ],
+   "80ffc204bdc3b271": [
+    "successfactors"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "8ab5a105746751dd": [
+    "greenhouse"
+   ],
+   "8cd06cae411c3f63": [
+    "successfactors"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "976cbd70135b0546": [
+    "indeed",
+    "workday"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "a28833f419fef7c1": [
+    "indeed"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox",
+    "workday"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "eightfold",
+    "indeed",
+    "workday"
+   ],
+   "b8f12f04a5755d0e": [
+    "indeed",
+    "microsoft"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "be4e81ae2f0ef268": [
+    "indeed",
+    "workday"
+   ],
+   "be586ae49840a0b6": [
+    "indeed",
+    "oracle"
+   ],
+   "c6566d100df54dca": [
+    "workday"
+   ],
+   "cf5430cf38a9d3ea": [
+    "greenhouse"
+   ],
+   "d20da14eb1b645dc": [
+    "indeed",
+    "paradox",
+    "workday"
+   ],
+   "d358d94c989574a3": [
+    "amazon"
+   ],
+   "d3e3f0c275f46c33": [
+    "paradox"
+   ],
+   "dae4adf549eeed67": [
+    "workday"
+   ],
+   "dc12c63907a45942": [
+    "indeed",
+    "paradox",
+    "workday"
+   ],
+   "dd8f2ea70f2d5f08": [
+    "workday"
+   ],
+   "e511191807eea277": [
+    "indeed"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "eda1f40eea897240": [
+    "workday"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "jibe:AMD"
+  ]
+ }
+]
