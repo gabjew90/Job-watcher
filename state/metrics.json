@@ -576,5 +576,393 @@
   "failed_sources": [
    "jibe:AMD"
   ]
+ },
+ {
+  "at": "2026-12-24T04:48:44Z",
+  "minutes": 62.3,
+  "digest": true,
+  "new": 60,
+  "scored": 63,
+  "scoring_calls": 2,
+  "screen": {
+   "screened": 315,
+   "rescued": 17,
+   "dropped": 107,
+   "held": 1258,
+   "stale": 2012,
+   "rejudged": 120,
+   "restored": 5
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 115
+   },
+   "passed_screen": {
+    "weak": 7,
+    "possible": 11,
+    "strong": 1
+   },
+   "rescued": {
+    "tracked": 8,
+    "possible": 3,
+    "misfit": 6
+   },
+   "restored": {
+    "misfit": 5
+   },
+   "shielded": {
+    "top": 1,
+    "possible": 4,
+    "misfit": 14,
+    "weak": 8
+   }
+  },
+  "second_look": [
+   {
+    "record": "c559da22637bdf2a",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Director, NSPM Stakeholder Engagement and Initiatives",
+    "company": "Xcel Energy"
+   },
+   {
+    "record": "96bd9f89a4cd2b55",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Sr. Technical Program Manager, New Product Introduction",
+    "company": "Tesla"
+   },
+   {
+    "record": "37fc494c330b5f4f",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Manager, Strategic Finance \u2013 Managed AI",
+    "company": "CRUSOE"
+   },
+   {
+    "record": "c15e6b1489a23d67",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Group Product Manager, Managed Inference",
+    "company": "Crusoe"
+   },
+   {
+    "record": "c77b4f37530d2612",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Group Product Manager, Managed Inference",
+    "company": "Crusoe"
+   },
+   {
+    "record": "509dde497cce8170",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Manager, Strategic Finance \u2013 Managed AI",
+    "company": "Crusoe"
+   },
+   {
+    "record": "05177e975b9223ee",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Manager, Strategic Finance \u2013 Managed AI",
+    "company": "Crusoe"
+   },
+   {
+    "record": "8caaf0e0dffce175",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Senior Staff Procurement Specialist",
+    "company": "Crusoe"
+   },
+   {
+    "record": "ce530e633b7760c3",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Network Engineer, Connectivity & Strategy",
+    "company": "Fluidstack"
+   },
+   {
+    "record": "7c5e3d142038def2",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Technical Program Manager, Security",
+    "company": "Fluidstack"
+   },
+   {
+    "record": "92a269b1244b75ad",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Expert Strategic Analyst",
+    "company": "PG&E"
+   },
+   {
+    "record": "2b2aa5516e16b0f6",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Manager, Supply Chain Market Intelligence and Risk",
+    "company": "IREN"
+   },
+   {
+    "record": "518408f295febb89",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Program Manager, PLM-PDM Systems",
+    "company": "IREN"
+   },
+   {
+    "record": "4aa99218bd8fe9fa",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Manager, Supplier Performance and Governance",
+    "company": "IREN"
+   }
+  ],
+  "fits": [
+   {
+    "record": "2cf7924be492353f",
+    "band": "strong",
+    "title": "Technical Solutions Manager - Inverter Technology",
+    "company": "Canadian Solar",
+    "posted": null,
+    "found": "2026-12-24T04:42:54Z",
+    "new": true,
+    "channels": [
+     "workday"
+    ]
+   },
+   {
+    "record": "62c0998bb47f87ed",
+    "band": "top",
+    "title": "Capacity Engineer, Data Center Power",
+    "company": "Meta",
+    "posted": "2026-12-23",
+    "found": "2026-12-24T04:42:54Z",
+    "new": true,
+    "channels": [
+     "indeed"
+    ]
+   }
+  ],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "1109521f70e2b876": [
+    "paradox"
+   ],
+   "115d94da2109c84c": [
+    "indeed",
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "137b51eb94b1cede": [
+    "eightfold",
+    "workday"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox",
+    "workday"
+   ],
+   "2cf7924be492353f": [
+    "workday"
+   ],
+   "2dd53380949f0a30": [
+    "amazon"
+   ],
+   "2f7187f6cd536e48": [
+    "phenom"
+   ],
+   "30c0cc30e584bd7f": [
+    "indeed"
+   ],
+   "362ec0796dcf2970": [
+    "oracle"
+   ],
+   "3b96abff96f2080e": [
+    "indeed"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox",
+    "workday"
+   ],
+   "3fef2be0ddff1308": [
+    "workday"
+   ],
+   "46ca9a00ee5eae96": [
+    "workday"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse",
+    "indeed"
+   ],
+   "4e3aeca71bd43bdb": [
+    "amazon"
+   ],
+   "530cf30ad820f947": [
+    "radancy"
+   ],
+   "5437bdf091e7d394": [
+    "indeed"
+   ],
+   "5ddc835c80fb30cf": [
+    "successfactors"
+   ],
+   "62c0998bb47f87ed": [
+    "indeed"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "indeed",
+    "oracle"
+   ],
+   "68f41066050bebb1": [
+    "ashby"
+   ],
+   "69112d3bd65f9f76": [
+    "workday"
+   ],
+   "6bf04c1d1a852000": [
+    "indeed",
+    "workday"
+   ],
+   "71663bf90282da08": [
+    "workday"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox",
+    "workday"
+   ],
+   "7821026c7f72ac2f": [
+    "ashby"
+   ],
+   "78258d18436b5cf6": [
+    "indeed",
+    "oracle"
+   ],
+   "80c8efc84ac16326": [
+    "workday"
+   ],
+   "80ffc204bdc3b271": [
+    "successfactors"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "8ab5a105746751dd": [
+    "greenhouse"
+   ],
+   "8cd06cae411c3f63": [
+    "successfactors"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "976cbd70135b0546": [
+    "workday"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "a28833f419fef7c1": [
+    "indeed"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox",
+    "workday"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "indeed",
+    "workday"
+   ],
+   "b8f12f04a5755d0e": [
+    "microsoft"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "be4e81ae2f0ef268": [
+    "indeed",
+    "workday"
+   ],
+   "be586ae49840a0b6": [
+    "indeed",
+    "oracle"
+   ],
+   "c6566d100df54dca": [
+    "workday"
+   ],
+   "cf5430cf38a9d3ea": [
+    "greenhouse"
+   ],
+   "d20da14eb1b645dc": [
+    "indeed",
+    "paradox",
+    "workday"
+   ],
+   "d358d94c989574a3": [
+    "amazon"
+   ],
+   "d3e3f0c275f46c33": [
+    "paradox"
+   ],
+   "dae4adf549eeed67": [
+    "workday"
+   ],
+   "dc12c63907a45942": [
+    "paradox",
+    "workday"
+   ],
+   "dd8f2ea70f2d5f08": [
+    "workday"
+   ],
+   "e511191807eea277": [
+    "indeed"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "e613c12a6af91195": [
+    "phenom"
+   ],
+   "eda1f40eea897240": [
+    "workday"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "eightfold:Micron Technology",
+   "jibe:AMD",
+   "linkedin-watch:Delta Electronics Americas"
+  ]
  }
 ]
