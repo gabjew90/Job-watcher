@@ -177,6 +177,10 @@ email flagged). On his computer, start the browser with a visible window
   autofills name, email, phone and location; check them. Asks which office
   locations (select all, per answers.md). Submit opens an AI pre-check
   dialog; confirm with the visible "Submit anyway".
+  2026-12-23: the upload autofilled nothing (type the fields), the
+  pre-check did not appear, and the page blocks fetches to
+  raw.githubusercontent.com, so attach the resume from a session on his
+  computer that has `file_upload`.
 - **Greenhouse / Lever**: usually no account; demographic questions are
   dropdowns (`select`). Lever (Intersect): plain HTML form; custom
   questions are `cards[<id>][fieldN]` and the DEI survey is
