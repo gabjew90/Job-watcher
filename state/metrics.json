@@ -964,5 +964,283 @@
    "jibe:AMD",
    "linkedin-watch:Delta Electronics Americas"
   ]
+ },
+ {
+  "at": "2026-12-25T13:34:06Z",
+  "minutes": 59.9,
+  "digest": true,
+  "new": 39,
+  "scored": 40,
+  "scoring_calls": 1,
+  "screen": {
+   "screened": 236,
+   "rescued": 6,
+   "dropped": 47,
+   "held": 1307,
+   "stale": 1863,
+   "rejudged": 120,
+   "restored": 0
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 120
+   },
+   "passed_screen": {
+    "possible": 4,
+    "weak": 14,
+    "misfit": 5
+   },
+   "rescued": {
+    "tracked": 5,
+    "possible": 1
+   },
+   "shielded": {
+    "weak": 6,
+    "misfit": 6,
+    "strong": 2,
+    "possible": 1
+   }
+  },
+  "second_look": [
+   {
+    "record": "7ce6a4bbc324a4ad",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Director of Project Management",
+    "company": "Swift Current Energy"
+   }
+  ],
+  "fits": [
+   {
+    "record": "9be96d20a46093cd",
+    "band": "strong",
+    "title": "Power Systems Consulting Leader",
+    "company": "Vertiv",
+    "posted": "2026-11-11",
+    "found": "2026-12-25T13:30:25Z",
+    "new": true,
+    "channels": [
+     "oracle"
+    ]
+   },
+   {
+    "record": "b102fa180fdbce09",
+    "band": "strong",
+    "title": "Sr Project Management Consultant - E&C",
+    "company": "NextEra Energy",
+    "posted": "2026-12-25",
+    "found": "2026-12-25T13:30:25Z",
+    "new": true,
+    "channels": [
+     "successfactors"
+    ]
+   }
+  ],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "1109521f70e2b876": [
+    "paradox"
+   ],
+   "115d94da2109c84c": [
+    "indeed",
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "137b51eb94b1cede": [
+    "eightfold",
+    "workday"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox",
+    "workday"
+   ],
+   "2cf7924be492353f": [
+    "workday"
+   ],
+   "2dd53380949f0a30": [
+    "amazon"
+   ],
+   "2f7187f6cd536e48": [
+    "phenom"
+   ],
+   "362ec0796dcf2970": [
+    "oracle"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox",
+    "workday"
+   ],
+   "3fef2be0ddff1308": [
+    "workday"
+   ],
+   "46ca9a00ee5eae96": [
+    "workday"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse",
+    "indeed"
+   ],
+   "4e3aeca71bd43bdb": [
+    "amazon"
+   ],
+   "530cf30ad820f947": [
+    "radancy"
+   ],
+   "5437bdf091e7d394": [
+    "indeed"
+   ],
+   "5ddc835c80fb30cf": [
+    "successfactors"
+   ],
+   "62c0998bb47f87ed": [
+    "indeed"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "indeed",
+    "oracle"
+   ],
+   "69112d3bd65f9f76": [
+    "workday"
+   ],
+   "6bf04c1d1a852000": [
+    "indeed",
+    "workday"
+   ],
+   "71663bf90282da08": [
+    "eightfold",
+    "workday"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox",
+    "workday"
+   ],
+   "78258d18436b5cf6": [
+    "indeed",
+    "oracle"
+   ],
+   "80c8efc84ac16326": [
+    "workday"
+   ],
+   "80ffc204bdc3b271": [
+    "successfactors"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "8cd06cae411c3f63": [
+    "successfactors"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "976cbd70135b0546": [
+    "workday"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "9be96d20a46093cd": [
+    "oracle"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox",
+    "workday"
+   ],
+   "b102fa180fdbce09": [
+    "successfactors"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "eightfold",
+    "workday"
+   ],
+   "b8f12f04a5755d0e": [
+    "microsoft"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "be4e81ae2f0ef268": [
+    "workday"
+   ],
+   "c6566d100df54dca": [
+    "workday"
+   ],
+   "cf5430cf38a9d3ea": [
+    "greenhouse"
+   ],
+   "d20da14eb1b645dc": [
+    "indeed",
+    "paradox",
+    "workday"
+   ],
+   "d358d94c989574a3": [
+    "amazon"
+   ],
+   "d3e3f0c275f46c33": [
+    "paradox"
+   ],
+   "dae4adf549eeed67": [
+    "workday"
+   ],
+   "dc12c63907a45942": [
+    "paradox",
+    "workday"
+   ],
+   "dd8f2ea70f2d5f08": [
+    "workday"
+   ],
+   "e511191807eea277": [
+    "indeed"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "e613c12a6af91195": [
+    "phenom"
+   ],
+   "eda1f40eea897240": [
+    "workday"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "jibe:AMD",
+   "linkedin-watch:Delta Electronics Americas",
+   "linkedin-watch:Tesla",
+   "workday-cache"
+  ]
  }
 ]
