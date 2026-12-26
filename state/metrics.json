@@ -1242,5 +1242,284 @@
    "linkedin-watch:Tesla",
    "workday-cache"
   ]
+ },
+ {
+  "at": "2026-12-26T04:02:37Z",
+  "minutes": 55.9,
+  "digest": true,
+  "new": 15,
+  "scored": 15,
+  "scoring_calls": 1,
+  "screen": {
+   "screened": 167,
+   "rescued": 4,
+   "dropped": 32,
+   "held": 1251,
+   "stale": 1695,
+   "rejudged": 120,
+   "restored": 8
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 112
+   },
+   "passed_screen": {
+    "weak": 2,
+    "possible": 2
+   },
+   "rescued": {
+    "tracked": 4
+   },
+   "restored": {
+    "possible": 5,
+    "weak": 1,
+    "strong": 1,
+    "misfit": 1
+   },
+   "shielded": {
+    "misfit": 2,
+    "weak": 1
+   }
+  },
+  "second_look": [
+   {
+    "record": "e4f782a6188ea549",
+    "path": "restored",
+    "band": "possible",
+    "title": "Principal AI/ML Architect",
+    "company": "GE Vernova"
+   },
+   {
+    "record": "d1079bdaecc84af3",
+    "path": "restored",
+    "band": "possible",
+    "title": "Director, AI Transformation Leader - Operations",
+    "company": "Flex"
+   },
+   {
+    "record": "97457a6c044af2e8",
+    "path": "restored",
+    "band": "possible",
+    "title": "Director, Operations Engineering",
+    "company": "Flex"
+   },
+   {
+    "record": "14296ab712966b3a",
+    "path": "restored",
+    "band": "weak",
+    "title": "Lead Product Development Engineer",
+    "company": "Flex (Axiom)"
+   },
+   {
+    "record": "cc2dcf97c1b14821",
+    "path": "restored",
+    "band": "possible",
+    "title": "Sr Director, Operations Engineering",
+    "company": "Flex (Axiom)"
+   },
+   {
+    "record": "ca4d026e9999d208",
+    "path": "restored",
+    "band": "possible",
+    "title": "Director, Ecosystem Development Incubation",
+    "company": "Equinix"
+   },
+   {
+    "record": "133fcb8142362cb9",
+    "path": "restored",
+    "band": "strong",
+    "title": "Senior Director Applied Machine Learning",
+    "company": "Equinix"
+   },
+   {
+    "record": "52b91c1fc65fd86d",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Development, Project Engineer WTX",
+    "company": "QTS"
+   }
+  ],
+  "fits": [
+   {
+    "record": "133fcb8142362cb9",
+    "band": "strong",
+    "title": "Senior Director Applied Machine Learning",
+    "company": "Equinix",
+    "posted": "2026-12-02",
+    "found": "2026-12-26T04:01:27Z",
+    "new": true,
+    "channels": [
+     "workday"
+    ]
+   }
+  ],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "1109521f70e2b876": [
+    "paradox"
+   ],
+   "115d94da2109c84c": [
+    "indeed"
+   ],
+   "133fcb8142362cb9": [
+    "workday"
+   ],
+   "137b51eb94b1cede": [
+    "eightfold",
+    "workday"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox",
+    "workday"
+   ],
+   "2cf7924be492353f": [
+    "workday"
+   ],
+   "2dd53380949f0a30": [
+    "amazon"
+   ],
+   "2f7187f6cd536e48": [
+    "phenom"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox",
+    "workday"
+   ],
+   "3fef2be0ddff1308": [
+    "workday"
+   ],
+   "46ca9a00ee5eae96": [
+    "workday"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse"
+   ],
+   "4e3aeca71bd43bdb": [
+    "amazon"
+   ],
+   "530cf30ad820f947": [
+    "radancy"
+   ],
+   "5437bdf091e7d394": [
+    "indeed"
+   ],
+   "5ddc835c80fb30cf": [
+    "successfactors"
+   ],
+   "62c0998bb47f87ed": [
+    "indeed"
+   ],
+   "68cd1c96db5c13fa": [
+    "indeed"
+   ],
+   "69112d3bd65f9f76": [
+    "workday"
+   ],
+   "6bf04c1d1a852000": [
+    "indeed",
+    "workday"
+   ],
+   "71663bf90282da08": [
+    "workday"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox",
+    "workday"
+   ],
+   "78258d18436b5cf6": [
+    "indeed"
+   ],
+   "80c8efc84ac16326": [
+    "workday"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "8cd06cae411c3f63": [
+    "successfactors"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "976cbd70135b0546": [
+    "workday"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox",
+    "workday"
+   ],
+   "b102fa180fdbce09": [
+    "successfactors"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "workday"
+   ],
+   "b8f12f04a5755d0e": [
+    "microsoft"
+   ],
+   "be4e81ae2f0ef268": [
+    "workday"
+   ],
+   "c6566d100df54dca": [
+    "workday"
+   ],
+   "cf5430cf38a9d3ea": [
+    "greenhouse"
+   ],
+   "d20da14eb1b645dc": [
+    "paradox",
+    "workday"
+   ],
+   "d358d94c989574a3": [
+    "amazon"
+   ],
+   "d3e3f0c275f46c33": [
+    "paradox"
+   ],
+   "dae4adf549eeed67": [
+    "workday"
+   ],
+   "dc12c63907a45942": [
+    "paradox",
+    "workday"
+   ],
+   "dd8f2ea70f2d5f08": [
+    "workday"
+   ],
+   "eda1f40eea897240": [
+    "workday"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "jibe:AMD",
+   "linkedin-watch:Delta Electronics Americas",
+   "linkedin-watch:Tesla",
+   "oracle:Oracle",
+   "oracle:Vertiv",
+   "workday-cache"
+  ]
  }
 ]
