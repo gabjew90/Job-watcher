@@ -1521,5 +1521,276 @@
    "oracle:Vertiv",
    "workday-cache"
   ]
+ },
+ {
+  "at": "2026-12-27T04:27:20Z",
+  "minutes": 80.5,
+  "digest": true,
+  "new": 18,
+  "scored": 21,
+  "scoring_calls": 1,
+  "screen": {
+   "screened": 172,
+   "rescued": 4,
+   "dropped": 32,
+   "held": 1049,
+   "stale": 1352,
+   "rejudged": 120,
+   "restored": 6
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 114
+   },
+   "passed_screen": {
+    "misfit": 1,
+    "possible": 1,
+    "weak": 1
+   },
+   "rescued": {
+    "tracked": 2,
+    "misfit": 1,
+    "possible": 1
+   },
+   "restored": {
+    "tracked": 1,
+    "misfit": 1,
+    "possible": 2,
+    "weak": 2
+   },
+   "shielded": {
+    "misfit": 5,
+    "weak": 3
+   }
+  },
+  "second_look": [
+   {
+    "record": "47361f1f04e81d28",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Right of Way Program Manager - North Carolina",
+    "company": "ORC"
+   },
+   {
+    "record": "56acf587598a471e",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Program Manager, Principal",
+    "company": "PG&E"
+   },
+   {
+    "record": "37771ded9c36c4c0",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Director Materials and Manufacturing Planning",
+    "company": "Vertiv"
+   },
+   {
+    "record": "9401d982350342b4",
+    "path": "restored",
+    "band": "possible",
+    "title": "Principal Engineer - AI Engineering",
+    "company": "GE Vernova"
+   },
+   {
+    "record": "386579b9dbf2fbbf",
+    "path": "restored",
+    "band": "weak",
+    "title": "Development Project Manager, WTX",
+    "company": "QTS"
+   },
+   {
+    "record": "5d53df51b2db8f07",
+    "path": "restored",
+    "band": "weak",
+    "title": "Development, Sr. Project Manager WTX",
+    "company": "QTS"
+   },
+   {
+    "record": "edd6f7d9f5dc6896",
+    "path": "restored",
+    "band": "possible",
+    "title": "Director, Development",
+    "company": "QTS"
+   }
+  ],
+  "fits": [],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "1109521f70e2b876": [
+    "paradox"
+   ],
+   "115d94da2109c84c": [
+    "indeed",
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "137b51eb94b1cede": [
+    "eightfold"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox"
+   ],
+   "2dd53380949f0a30": [
+    "amazon"
+   ],
+   "2f7187f6cd536e48": [
+    "phenom"
+   ],
+   "362ec0796dcf2970": [
+    "oracle"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse"
+   ],
+   "4e3aeca71bd43bdb": [
+    "amazon"
+   ],
+   "530cf30ad820f947": [
+    "radancy"
+   ],
+   "5437bdf091e7d394": [
+    "indeed"
+   ],
+   "5ddc835c80fb30cf": [
+    "successfactors"
+   ],
+   "62c0998bb47f87ed": [
+    "indeed"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "indeed",
+    "oracle"
+   ],
+   "71663bf90282da08": [
+    "eightfold"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox"
+   ],
+   "78258d18436b5cf6": [
+    "indeed",
+    "oracle"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "9be96d20a46093cd": [
+    "oracle"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox"
+   ],
+   "b102fa180fdbce09": [
+    "successfactors"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "eightfold"
+   ],
+   "b8f12f04a5755d0e": [
+    "microsoft"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "cf5430cf38a9d3ea": [
+    "greenhouse"
+   ],
+   "d20da14eb1b645dc": [
+    "paradox"
+   ],
+   "d358d94c989574a3": [
+    "amazon"
+   ],
+   "d3e3f0c275f46c33": [
+    "paradox"
+   ],
+   "dc12c63907a45942": [
+    "paradox"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "jibe:AMD",
+   "workday-cache",
+   "workday:abb",
+   "workday:aep",
+   "workday:aes",
+   "workday:blackstone",
+   "workday:bloomenergy",
+   "workday:brookfield",
+   "workday:canadiansolar",
+   "workday:cat",
+   "workday:daikinapplied",
+   "workday:equinix",
+   "workday:eversource",
+   "workday:ferrovial",
+   "workday:flextronics-axiom",
+   "workday:generac",
+   "workday:gevernova",
+   "workday:hitachi",
+   "workday:invenergyllc",
+   "workday:jci",
+   "workday:linklogistics",
+   "workday:micron",
+   "workday:munters",
+   "workday:nextracker",
+   "workday:nisource",
+   "workday:nvent",
+   "workday:nvidia",
+   "workday:prologis",
+   "workday:qtsdatacenters",
+   "workday:servicetitan",
+   "workday:shell",
+   "workday:solvenergy",
+   "workday:vantagedc",
+   "workday:woodmac",
+   "workday:xcelenergy"
+  ]
  }
 ]
