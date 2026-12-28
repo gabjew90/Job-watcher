@@ -1792,5 +1792,267 @@
    "workday:woodmac",
    "workday:xcelenergy"
   ]
+ },
+ {
+  "at": "2026-12-28T04:34:57Z",
+  "minutes": 70.8,
+  "digest": true,
+  "new": 10,
+  "scored": 10,
+  "scoring_calls": 1,
+  "screen": {
+   "screened": 167,
+   "rescued": 5,
+   "dropped": 29,
+   "held": 1012,
+   "stale": 1205,
+   "rejudged": 120,
+   "restored": 3
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 117
+   },
+   "passed_screen": {
+    "possible": 2,
+    "strong": 1
+   },
+   "rescued": {
+    "misfit": 2,
+    "tracked": 3
+   },
+   "restored": {
+    "misfit": 2,
+    "tracked": 1
+   },
+   "shielded": {
+    "misfit": 3
+   }
+  },
+  "second_look": [
+   {
+    "record": "ca8fc47fcdf3e07b",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Program Manager",
+    "company": "Oracle"
+   },
+   {
+    "record": "86f968d9c9e9a849",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Power Projects Development Lead",
+    "company": "SpaceX"
+   },
+   {
+    "record": "ccd0d86672dd9136",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Sr. Business Operations Manager (Starlink/Solar/Terafab)",
+    "company": "SpaceX"
+   },
+   {
+    "record": "1a6db05bb094f0bb",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Procurement Associate",
+    "company": "NextEra Energy"
+   }
+  ],
+  "fits": [
+   {
+    "record": "78cfeeced83d08b7",
+    "band": "strong",
+    "title": "Product Manager \u2013 Data Center Liquid Cooling Systems",
+    "company": "Senneca Holdings",
+    "posted": "2026-12-27",
+    "found": "2026-12-28T04:32:44Z",
+    "new": true,
+    "channels": [
+     "indeed"
+    ]
+   }
+  ],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "1109521f70e2b876": [
+    "paradox"
+   ],
+   "115d94da2109c84c": [
+    "indeed",
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "137b51eb94b1cede": [
+    "eightfold"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox"
+   ],
+   "2dd53380949f0a30": [
+    "amazon"
+   ],
+   "2f7187f6cd536e48": [
+    "phenom"
+   ],
+   "362ec0796dcf2970": [
+    "oracle"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse"
+   ],
+   "4e3aeca71bd43bdb": [
+    "amazon"
+   ],
+   "5437bdf091e7d394": [
+    "indeed"
+   ],
+   "5ddc835c80fb30cf": [
+    "successfactors"
+   ],
+   "62c0998bb47f87ed": [
+    "indeed"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "indeed",
+    "oracle"
+   ],
+   "71663bf90282da08": [
+    "eightfold"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox"
+   ],
+   "78258d18436b5cf6": [
+    "indeed",
+    "oracle"
+   ],
+   "78cfeeced83d08b7": [
+    "indeed"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "9be96d20a46093cd": [
+    "oracle"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox"
+   ],
+   "b102fa180fdbce09": [
+    "successfactors"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "eightfold"
+   ],
+   "b8f12f04a5755d0e": [
+    "microsoft"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "cf5430cf38a9d3ea": [
+    "greenhouse"
+   ],
+   "d20da14eb1b645dc": [
+    "paradox"
+   ],
+   "d358d94c989574a3": [
+    "amazon"
+   ],
+   "d3e3f0c275f46c33": [
+    "paradox"
+   ],
+   "dc12c63907a45942": [
+    "paradox"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "jibe:AMD",
+   "linkedin-watch:Delta Electronics Americas",
+   "workday-cache",
+   "workday:abb",
+   "workday:aep",
+   "workday:aes",
+   "workday:blackstone",
+   "workday:bloomenergy",
+   "workday:brookfield",
+   "workday:canadiansolar",
+   "workday:cat",
+   "workday:daikinapplied",
+   "workday:equinix",
+   "workday:eversource",
+   "workday:ferrovial",
+   "workday:flextronics-axiom",
+   "workday:generac",
+   "workday:gevernova",
+   "workday:hitachi",
+   "workday:hp",
+   "workday:invenergyllc",
+   "workday:jci",
+   "workday:linklogistics",
+   "workday:micron",
+   "workday:munters",
+   "workday:nextracker",
+   "workday:nisource",
+   "workday:nvent",
+   "workday:nvidia",
+   "workday:prologis",
+   "workday:qtsdatacenters",
+   "workday:servicetitan",
+   "workday:shell",
+   "workday:solvenergy",
+   "workday:talenenergy",
+   "workday:vantagedc",
+   "workday:wgl",
+   "workday:woodmac",
+   "workday:xcelenergy"
+  ]
  }
 ]
