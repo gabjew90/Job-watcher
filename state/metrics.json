@@ -2054,5 +2054,383 @@
    "workday:woodmac",
    "workday:xcelenergy"
   ]
+ },
+ {
+  "at": "2026-12-29T04:59:55Z",
+  "minutes": 68.4,
+  "digest": true,
+  "new": 55,
+  "scored": 63,
+  "scoring_calls": 2,
+  "screen": {
+   "screened": 315,
+   "rescued": 16,
+   "dropped": 148,
+   "held": 1134,
+   "stale": 1300,
+   "rejudged": 120,
+   "restored": 2
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 118
+   },
+   "passed_screen": {
+    "possible": 13,
+    "misfit": 1,
+    "weak": 2
+   },
+   "promoted": {
+    "tracked": 1,
+    "weak": 1
+   },
+   "rescued": {
+    "misfit": 4,
+    "weak": 6,
+    "tracked": 3,
+    "possible": 3
+   },
+   "restored": {
+    "possible": 1,
+    "strong": 1
+   },
+   "shielded": {
+    "misfit": 20,
+    "possible": 1,
+    "weak": 2
+   }
+  },
+  "second_look": [
+   {
+    "record": "fefab3b9ac50458a",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Manager - Engineering Capability & Transformation Leader",
+    "company": "GE Vernova"
+   },
+   {
+    "record": "7fe95cd5033f6b4f",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Project Manager (Associate \u2013 Mid) | New Generation Development, Acquisition & Integration (multiple opportunities)",
+    "company": "American Electric Power"
+   },
+   {
+    "record": "cb8fdba79d38b021",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Financial Analyst Principal - Scenario Modeling",
+    "company": "American Electric Power"
+   },
+   {
+    "record": "079a026f60a3ca8f",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Business Development Manager",
+    "company": "CoreWeave"
+   },
+   {
+    "record": "3023288a105885c6",
+    "path": "restored",
+    "band": "possible",
+    "title": "AI Product Engineer",
+    "company": "Neara"
+   },
+   {
+    "record": "d36454c5f866d7fc",
+    "path": "restored",
+    "band": "strong",
+    "title": "Portfolio Manager, Commercial Operations",
+    "company": "Tyba"
+   },
+   {
+    "record": "41d8d1b87ab7bbdb",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Director, Construction Cost Control",
+    "company": "Switch Data Centers"
+   },
+   {
+    "record": "7e287db2e938e3a5",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Senior Manager, Construction Cost Control ",
+    "company": "Switch Data Centers"
+   },
+   {
+    "record": "68f93ad49140014b",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Principal Technical Program Manager, E2E",
+    "company": "Nscale"
+   },
+   {
+    "record": "76eaf034f25e72e8",
+    "path": "promoted",
+    "band": "weak",
+    "title": "Global Connectivity Distinguished Engineer",
+    "company": "NVIDIA"
+   },
+   {
+    "record": "e41babcdc9373eca",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Procurement Specialist",
+    "company": "American Electric Power"
+   },
+   {
+    "record": "f4e63b1b9644b74d",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Category Lead, Sourcing Procurement",
+    "company": "STACK Infrastructure US"
+   },
+   {
+    "record": "99698f2033c0fefd",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Program Manager, Principal",
+    "company": "PG&E"
+   },
+   {
+    "record": "32e4fbf4d1747152",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Program Manager, Principal",
+    "company": "PG&E"
+   },
+   {
+    "record": "38b6373051d5aa81",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Program Manager, Wildfire Resilience, Principal",
+    "company": "PG&E"
+   },
+   {
+    "record": "b82ef008610ccdbe",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Principal or Senior Operational Support Consultant",
+    "company": "Xcel Energy"
+   }
+  ],
+  "fits": [
+   {
+    "record": "d36454c5f866d7fc",
+    "band": "strong",
+    "title": "Portfolio Manager, Commercial Operations",
+    "company": "Tyba",
+    "posted": "2026-11-22",
+    "found": "2026-12-29T04:54:14Z",
+    "new": true,
+    "channels": [
+     "ashby"
+    ]
+   },
+   {
+    "record": "e4f782a6188ea549",
+    "band": "strong",
+    "title": "Principal AI/ML Architect",
+    "company": "GE Vernova",
+    "posted": "2026-12-18",
+    "found": "2026-12-26T04:01:27Z",
+    "new": false,
+    "channels": [
+     "workday"
+    ]
+   }
+  ],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "1109521f70e2b876": [
+    "paradox"
+   ],
+   "115d94da2109c84c": [
+    "indeed",
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "137b51eb94b1cede": [
+    "eightfold",
+    "workday"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox",
+    "workday"
+   ],
+   "2cf7924be492353f": [
+    "workday"
+   ],
+   "2dd53380949f0a30": [
+    "amazon"
+   ],
+   "2f7187f6cd536e48": [
+    "workday"
+   ],
+   "362ec0796dcf2970": [
+    "oracle"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox",
+    "workday"
+   ],
+   "3fef2be0ddff1308": [
+    "workday"
+   ],
+   "46ca9a00ee5eae96": [
+    "workday"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse"
+   ],
+   "4e3aeca71bd43bdb": [
+    "amazon"
+   ],
+   "5437bdf091e7d394": [
+    "indeed"
+   ],
+   "5ddc835c80fb30cf": [
+    "successfactors"
+   ],
+   "62c0998bb47f87ed": [
+    "indeed"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "indeed",
+    "oracle"
+   ],
+   "69112d3bd65f9f76": [
+    "workday"
+   ],
+   "6bf04c1d1a852000": [
+    "indeed",
+    "workday"
+   ],
+   "71663bf90282da08": [
+    "eightfold",
+    "workday"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox",
+    "workday"
+   ],
+   "78258d18436b5cf6": [
+    "indeed",
+    "oracle"
+   ],
+   "78cfeeced83d08b7": [
+    "indeed"
+   ],
+   "80c8efc84ac16326": [
+    "workday"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "976cbd70135b0546": [
+    "workday"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox",
+    "workday"
+   ],
+   "b102fa180fdbce09": [
+    "successfactors"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "eightfold",
+    "workday"
+   ],
+   "b8f12f04a5755d0e": [
+    "microsoft"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "be4e81ae2f0ef268": [
+    "workday"
+   ],
+   "c6566d100df54dca": [
+    "workday"
+   ],
+   "cf5430cf38a9d3ea": [
+    "greenhouse"
+   ],
+   "d20da14eb1b645dc": [
+    "paradox",
+    "workday"
+   ],
+   "d358d94c989574a3": [
+    "amazon"
+   ],
+   "d36454c5f866d7fc": [
+    "ashby"
+   ],
+   "d3e3f0c275f46c33": [
+    "paradox"
+   ],
+   "dc12c63907a45942": [
+    "paradox",
+    "workday"
+   ],
+   "dd8f2ea70f2d5f08": [
+    "workday"
+   ],
+   "e4f782a6188ea549": [
+    "workday"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "eda1f40eea897240": [
+    "workday"
+   ],
+   "eea7589d5822415f": [
+    "workday"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "jibe:AMD"
+  ]
  }
 ]
