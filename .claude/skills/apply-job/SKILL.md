@@ -177,6 +177,10 @@ email flagged). On his computer, start the browser with a visible window
   autofills name, email, phone and location; check them. Asks which office
   locations (select all, per answers.md). Submit opens an AI pre-check
   dialog; confirm with the visible "Submit anyway".
+  2026-12-23: the upload autofilled nothing (type the fields), the
+  pre-check did not appear, and the page blocks fetches to
+  raw.githubusercontent.com, so attach the resume from a session on his
+  computer that has `file_upload`.
 - **Greenhouse / Lever**: usually no account; demographic questions are
   dropdowns (`select`). Lever (Intersect): plain HTML form; custom
   questions are `cards[<id>][fieldN]` and the DEI survey is
@@ -187,6 +191,13 @@ email flagged). On his computer, start the browser with a visible window
   "Success!" label alone is not proof), then re-check every field: the
   resume parser clears LinkedIn and pronouns and reformats the phone.
   Submit opens an hCaptcha that he solves himself in that tab.
+- **Greenhouse on an employer's own site** (CoreWeave, 2026-12-23): the
+  posting redirects to the employer's careers page with the form in an
+  iframe; open `job-boards.greenhouse.io/embed/job_app?for=<board>&token=<job id>`
+  instead. Dropdowns need real keystrokes (focus, type the value, Enter).
+  The page blocks fetches to raw.githubusercontent.com, so the NVIDIA
+  resume trick below fails: attach the resume from a session on his
+  computer that has `file_upload`.
 - **Oracle Recruiting Cloud** (Vertiv, `*.oraclecloud.com/hcmUI/CandidateExperience`,
   2026-12-14): no password; the email address alone opens a one-page form
   and creates a profile. Use the "Resume" import at the top, then fix every
