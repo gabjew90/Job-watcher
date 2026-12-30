@@ -2432,5 +2432,304 @@
   "failed_sources": [
    "jibe:AMD"
   ]
+ },
+ {
+  "at": "2026-12-30T04:52:18Z",
+  "minutes": 67.4,
+  "digest": true,
+  "new": 43,
+  "scored": 48,
+  "scoring_calls": 2,
+  "screen": {
+   "screened": 269,
+   "rescued": 6,
+   "dropped": 103,
+   "held": 1192,
+   "stale": 1157,
+   "rejudged": 120,
+   "restored": 6
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 114
+   },
+   "passed_screen": {
+    "possible": 10,
+    "misfit": 4,
+    "weak": 1
+   },
+   "promoted": {
+    "weak": 1,
+    "tracked": 2
+   },
+   "rescued": {
+    "possible": 2,
+    "weak": 1,
+    "misfit": 1,
+    "tracked": 2
+   },
+   "restored": {
+    "possible": 2,
+    "misfit": 1,
+    "weak": 3
+   },
+   "shielded": {
+    "misfit": 12,
+    "weak": 2,
+    "possible": 3
+   }
+  },
+  "second_look": [
+   {
+    "record": "38f09873a49bea62",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Regulatory Consultant Senior or Principal (CCN)",
+    "company": "American Electric Power"
+   },
+   {
+    "record": "fb265216bd9b133c",
+    "path": "promoted",
+    "band": "weak",
+    "title": "Director, Product Management, AI Factory",
+    "company": "ARMADA"
+   },
+   {
+    "record": "7fbe20b4b4da0de1",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Director of Engineering",
+    "company": "Prime Controls"
+   },
+   {
+    "record": "570ee52a0ae975e0",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Business Development Director",
+    "company": "Carolina Solar Services"
+   },
+   {
+    "record": "7fb6e13591c69a41",
+    "path": "restored",
+    "band": "possible",
+    "title": "Staff Engineering Project Lead",
+    "company": "SB Energy"
+   },
+   {
+    "record": "83e44c48d54acc3d",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Data Center Chief Engineer",
+    "company": "Edged U.S."
+   },
+   {
+    "record": "3c4914f008aa021d",
+    "path": "restored",
+    "band": "weak",
+    "title": "Project Developer",
+    "company": "Pivot Energy"
+   },
+   {
+    "record": "a9fd2663bc3bb1f5",
+    "path": "restored",
+    "band": "possible",
+    "title": "Manager/Senior Manager, EPC Procurement",
+    "company": "Clearway Energy"
+   },
+   {
+    "record": "2d18e8995d222ffd",
+    "path": "restored",
+    "band": "weak",
+    "title": "Sr. Commissioning Program Manager",
+    "company": "Switch Data Centers"
+   },
+   {
+    "record": "a2c6d2d7aac4946a",
+    "path": "restored",
+    "band": "weak",
+    "title": "Sr. Commissioning Program Manager",
+    "company": "Switch Data Centers"
+   },
+   {
+    "record": "2da0bd6e3cd1d41f",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Principal Supplier Quality Engineer",
+    "company": "Bloom Energy"
+   }
+  ],
+  "fits": [],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "1109521f70e2b876": [
+    "paradox"
+   ],
+   "115d94da2109c84c": [
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "137b51eb94b1cede": [
+    "eightfold",
+    "workday"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox",
+    "workday"
+   ],
+   "2cf7924be492353f": [
+    "workday"
+   ],
+   "2f7187f6cd536e48": [
+    "phenom"
+   ],
+   "362ec0796dcf2970": [
+    "oracle"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox",
+    "workday"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse"
+   ],
+   "4e3aeca71bd43bdb": [
+    "amazon"
+   ],
+   "5ddc835c80fb30cf": [
+    "successfactors"
+   ],
+   "62c0998bb47f87ed": [
+    "indeed"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "oracle"
+   ],
+   "69112d3bd65f9f76": [
+    "workday"
+   ],
+   "6bf04c1d1a852000": [
+    "workday"
+   ],
+   "71663bf90282da08": [
+    "eightfold",
+    "workday"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox",
+    "workday"
+   ],
+   "78258d18436b5cf6": [
+    "oracle"
+   ],
+   "78cfeeced83d08b7": [
+    "indeed"
+   ],
+   "80c8efc84ac16326": [
+    "workday"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "9be96d20a46093cd": [
+    "oracle"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox",
+    "workday"
+   ],
+   "b102fa180fdbce09": [
+    "successfactors"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "eightfold",
+    "workday"
+   ],
+   "b8f12f04a5755d0e": [
+    "microsoft"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "be4e81ae2f0ef268": [
+    "workday"
+   ],
+   "c6566d100df54dca": [
+    "workday"
+   ],
+   "cf5430cf38a9d3ea": [
+    "greenhouse"
+   ],
+   "d20da14eb1b645dc": [
+    "paradox",
+    "workday"
+   ],
+   "d358d94c989574a3": [
+    "amazon"
+   ],
+   "d36454c5f866d7fc": [
+    "ashby"
+   ],
+   "d3e3f0c275f46c33": [
+    "paradox"
+   ],
+   "dd8f2ea70f2d5f08": [
+    "workday"
+   ],
+   "e4f782a6188ea549": [
+    "workday"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "eda1f40eea897240": [
+    "workday"
+   ],
+   "eea7589d5822415f": [
+    "workday"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "jibe:AMD"
+  ]
  }
 ]
