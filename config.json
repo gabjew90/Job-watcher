@@ -456,6 +456,17 @@
       "provider": "ashby",
       "board": "narrative",
       "company": "narrative"
+    },
+    {
+      "provider": "greenhouse",
+      "board": "tapestryenergy",
+      "company": "Tapestry",
+      "keep_all": true
+    },
+    {
+      "provider": "greenhouse",
+      "board": "takanockmanagementllc",
+      "company": "Takanock"
     }
   ],
   "workday_cache_url": "https://raw.githubusercontent.com/gabjew90/Job-watcher/workday-cache/workday_cache/Job-watcher.json",
@@ -1360,6 +1371,7 @@
   "rescore_max_per_run": 60,
   "theme": "battery",
   "board_title": "Gabriel's Job Watch",
+  "digest_brief": true,
   "pay_floor": 170000,
   "description_protected": {
     "NVIDIA": "\\b(data ?cent(er|re)s?|datacenters?|AI factor(y|ies)) energy\\b|\\b(data ?cent(er|re)s?|datacenters?|AI factor(y|ies)) power (infrastructure|strategy|procurement|supply|capacity|sourcing|generation|systems)\\b|\\b(electric(al)?|utility) grids?\\b|\\bgrid[- ](interconnection|operators?|services|integration|connection|scale|edge|stability|reliability|flexibility|support|assets?)\\b"
@@ -1397,7 +1409,8 @@
     "Prologis",
     "Energy Vault",
     "Mavria",
-    "Anord Mardix"
+    "Anord Mardix",
+    "Tapestry"
   ],
   "tier1_employers": [
     "Amazon",
