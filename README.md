@@ -146,6 +146,17 @@ per board, target employers first), and pushes the result to Job-watcher's `work
 is ignored: the run then asks Workday directly, and the digest lists
 `workday-cache` as a failed source.
 
+**Weekly employer search** (owner, 2026-12-30; a trial, reviewed Jan 18
+2027). Automatic wiring (`src/discovery.py`) only finds employers that
+already reach a board through Indeed. Once a week an agent session runs about
+eight web searches for current openings in either candidate's core area
+(career-board hosts such as Greenhouse, Lever, Ashby, Workable and Rippling
+included), checks each employer with `python -m eval.known_employer "Name"`,
+and keeps at most five that neither board watches and that have a relevant
+US opening live on their own site. It proposes those as config entries in a
+PR; nothing is added without the owner's merge. What counts is what the
+added boards go on to deliver: strong or top roles no other source had.
+
 **Workday employers are also on the Indeed watch (2026-11-29).** Workday
 answers automated requests with a Cloudflare bot challenge, so most
 `workday_boards` fail on most runs. Until `workday:*` health recovers,
