@@ -72,7 +72,8 @@ static careers pages with no ATS (regex over the HTML — Flux Power)
   posting date plays no part), sources that need a fix, and the board link.
   A day with no possible or better match sends none, unless a main feed is
   down. The first run of each ISO week (Sunday evening Pacific) also posts a
-  **weekly report**: the other possible matches, closures, samples to grade
+  **weekly report**: the other possible matches (the 60 most relevant, and
+  a count of the rest), closures, samples to grade
   and every source check. Without `digest_brief`, one digest carries it all.
 - **Notifications**: each digest and weekly report is a GitHub Issue labeled
   `job-digest`. Watch the repo (or install the GitHub mobile app) to get
