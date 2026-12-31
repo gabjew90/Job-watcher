@@ -2731,5 +2731,324 @@
   "failed_sources": [
    "jibe:AMD"
   ]
+ },
+ {
+  "at": "2026-12-31T04:56:46Z",
+  "minutes": 64.8,
+  "digest": true,
+  "new": 39,
+  "scored": 40,
+  "scoring_calls": 1,
+  "screen": {
+   "screened": 247,
+   "rescued": 7,
+   "dropped": 85,
+   "held": 1173,
+   "stale": 975,
+   "rejudged": 120,
+   "restored": 13
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 107
+   },
+   "passed_screen": {
+    "misfit": 4,
+    "weak": 3,
+    "possible": 3
+   },
+   "rescued": {
+    "weak": 2,
+    "possible": 3,
+    "tracked": 1,
+    "misfit": 1
+   },
+   "restored": {
+    "tracked": 2,
+    "weak": 4,
+    "misfit": 5,
+    "possible": 2
+   },
+   "shielded": {
+    "weak": 1,
+    "misfit": 6,
+    "possible": 5
+   }
+  },
+  "second_look": [
+   {
+    "record": "623285db32c8484d",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Director Operations",
+    "company": "Generac Power Systems"
+   },
+   {
+    "record": "a0de5c5029b81b9c",
+    "path": "restored",
+    "band": "weak",
+    "title": "Data Center Site Manager (Chicago)",
+    "company": "Lambda"
+   },
+   {
+    "record": "54586a0b581d26a2",
+    "path": "restored",
+    "band": "weak",
+    "title": "Senior Electrical Delivery Engineer",
+    "company": "Lambda"
+   },
+   {
+    "record": "f5ea68b446b640ab",
+    "path": "restored",
+    "band": "weak",
+    "title": "Principal Product Manager - Nvidia Technology Partnerships",
+    "company": "Lambda"
+   },
+   {
+    "record": "0d893f12ef88b353",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Procurement & Operations Lead",
+    "company": "Lambda"
+   },
+   {
+    "record": "c6178c608cfcfdf5",
+    "path": "restored",
+    "band": "weak",
+    "title": "Technical Operations Manager (Data Centers)",
+    "company": "Galaxy Digital"
+   },
+   {
+    "record": "8950e47b9037e87d",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Technology Senior Sourcing Manager",
+    "company": "Torus"
+   },
+   {
+    "record": "39cfb8129140e9a2",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Direct Procurement Manager",
+    "company": "Radiant Nuclear"
+   },
+   {
+    "record": "3e4cc7898f1ddf8e",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Indirect Procurement Manager",
+    "company": "Radiant Nuclear"
+   },
+   {
+    "record": "e640743421b95a81",
+    "path": "restored",
+    "band": "possible",
+    "title": "Director of Policy and Government Affairs",
+    "company": "Radiant Nuclear"
+   },
+   {
+    "record": "7c65b70bf58b0fdc",
+    "path": "restored",
+    "band": "possible",
+    "title": "Senior Manager Government Affairs",
+    "company": "Radiant Nuclear"
+   },
+   {
+    "record": "fae14e789f4fa95d",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Strategic Sourcing Manager",
+    "company": "Radiant Nuclear"
+   },
+   {
+    "record": "9c8d3d40618e0716",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Strategic Finance Manager (hybrid)",
+    "company": "NiSource"
+   },
+   {
+    "record": "74b31efdceaae6d9",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Senior Project Manager Development",
+    "company": "NextEra Energy"
+   },
+   {
+    "record": "f055d461f3e83ac7",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Director Structuring",
+    "company": "NextEra Energy"
+   },
+   {
+    "record": "5bf0406ae047c7d5",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "IT Solutions Planning, Senior Advisor",
+    "company": "Southern California Edison"
+   },
+   {
+    "record": "d43fbe8c0f07cd8c",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Senior Manager, IOC",
+    "company": "IREN"
+   }
+  ],
+  "fits": [],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "1109521f70e2b876": [
+    "paradox"
+   ],
+   "115d94da2109c84c": [
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "137b51eb94b1cede": [
+    "workday"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox",
+    "workday"
+   ],
+   "2cf7924be492353f": [
+    "workday"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox",
+    "workday"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse"
+   ],
+   "4e3aeca71bd43bdb": [
+    "amazon"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "oracle"
+   ],
+   "69112d3bd65f9f76": [
+    "workday"
+   ],
+   "6bf04c1d1a852000": [
+    "workday"
+   ],
+   "71663bf90282da08": [
+    "workday"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox",
+    "workday"
+   ],
+   "78258d18436b5cf6": [
+    "oracle"
+   ],
+   "80c8efc84ac16326": [
+    "workday"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "9be96d20a46093cd": [
+    "oracle"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox",
+    "workday"
+   ],
+   "b102fa180fdbce09": [
+    "successfactors"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "workday"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "be4e81ae2f0ef268": [
+    "workday"
+   ],
+   "c6566d100df54dca": [
+    "workday"
+   ],
+   "cf5430cf38a9d3ea": [
+    "greenhouse"
+   ],
+   "d20da14eb1b645dc": [
+    "paradox",
+    "workday"
+   ],
+   "d358d94c989574a3": [
+    "amazon"
+   ],
+   "d36454c5f866d7fc": [
+    "ashby"
+   ],
+   "d3e3f0c275f46c33": [
+    "paradox"
+   ],
+   "dd8f2ea70f2d5f08": [
+    "workday"
+   ],
+   "e4f782a6188ea549": [
+    "workday"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "eda1f40eea897240": [
+    "workday"
+   ],
+   "eea7589d5822415f": [
+    "workday"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "eightfold:NVIDIA",
+   "jibe:AMD",
+   "linkedin-watch:Tesla"
+  ]
  }
 ]
