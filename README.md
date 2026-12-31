@@ -66,7 +66,16 @@ static careers pages with no ATS (regex over the HTML — Flux Power)
   digest even if the last one went out under 12 hours ago. It then counts
   as the last digest, so the next evening run holds its own if it starts
   under 12 hours later: force only late in the evening.
-- **Notifications**: each run with new postings opens a GitHub Issue labeled
+- **Digest** (owner, 2026-12-30; config `digest_brief`): each day's holds
+  every top and strong match, the three possible matches most relevant to
+  `profile.md` (one Sonnet call picks them, `triage.most_relevant`; the
+  posting date plays no part), sources that need a fix, and the board link.
+  A day with no possible or better match sends none, unless a main feed is
+  down. The first run of each ISO week (Sunday evening Pacific) also posts a
+  **weekly report**: the other possible matches (the 60 most relevant, and
+  a count of the rest), closures, samples to grade
+  and every source check. Without `digest_brief`, one digest carries it all.
+- **Notifications**: each digest and weekly report is a GitHub Issue labeled
   `job-digest`. Watch the repo (or install the GitHub mobile app) to get
   push/email notifications. No extra secrets needed.
 - **State**: `state/seen_jobs.json`, pruned after 180 days, so only
@@ -119,11 +128,16 @@ Job-watcher clone, once a day:
     python -m src.workday_cache --repo gabjew90/Job-watcher --repo gabjew90/Jess-job-board --publish
     timeout /t 360 /nobreak
     gh workflow run daily.yml -R gabjew90/Job-watcher || echo DISPATCH FAILED
+    gh workflow run daily.yml -R gabjew90/Jess-job-board || echo DISPATCH FAILED
 
 The wait lets raw.githubusercontent.com's 5-minute cache serve the file just
 published; started at once, the run can read yesterday's copy, which is
 under the 48-hour limit and passes silently. `gh` must be signed in for the
 user the scheduled task runs as, with a token allowed to start workflows.
+
+The runs start whether or not the fetch published: Workday postings are
+then a day old and flagged, and every other source is read on GitHub as
+usual.
 
 It runs the Workday searches and closure checks for both boards, reads the
 description of each new posting the daily run may score (up to 250 a night
@@ -131,6 +145,17 @@ per board, target employers first), and pushes the result to Job-watcher's `work
 `workday_cache_url` points at its file there. A cache older than 48 hours
 is ignored: the run then asks Workday directly, and the digest lists
 `workday-cache` as a failed source.
+
+**Weekly employer search** (owner, 2026-12-30; a trial, reviewed Jan 18
+2027). Automatic wiring (`src/discovery.py`) only finds employers that
+already reach a board through Indeed. Once a week an agent session runs about
+eight web searches for current openings in either candidate's core area
+(career-board hosts such as Greenhouse, Lever, Ashby, Workable and Rippling
+included), checks each employer with `python -m eval.known_employer "Name"`,
+and keeps at most five that neither board watches and that have a relevant
+US opening live on their own site. It proposes those as config entries in a
+PR; nothing is added without the owner's merge. What counts is what the
+added boards go on to deliver: strong or top roles no other source had.
 
 **Workday employers are also on the Indeed watch (2026-11-29).** Workday
 answers automated requests with a Cloudflare bot challenge, so most
