@@ -3050,5 +3050,326 @@
    "jibe:AMD",
    "linkedin-watch:Tesla"
   ]
+ },
+ {
+  "at": "2027-01-01T04:50:43Z",
+  "minutes": 65.1,
+  "digest": true,
+  "new": 62,
+  "scored": 62,
+  "scoring_calls": 2,
+  "screen": {
+   "screened": 272,
+   "rescued": 4,
+   "dropped": 108,
+   "held": 1178,
+   "stale": 849,
+   "rejudged": 120,
+   "restored": 12
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 108
+   },
+   "passed_screen": {
+    "weak": 8,
+    "possible": 3,
+    "misfit": 9,
+    "top": 1,
+    "strong": 1
+   },
+   "rescued": {
+    "weak": 3,
+    "tracked": 1
+   },
+   "restored": {
+    "weak": 3,
+    "possible": 1,
+    "tracked": 4,
+    "misfit": 4
+   },
+   "shielded": {
+    "weak": 7,
+    "misfit": 15,
+    "top": 1,
+    "possible": 5,
+    "strong": 1
+   }
+  },
+  "second_look": [
+   {
+    "record": "1f880d658d9ac6c4",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Fuel/Natural Gas Buyer (Sr. - Principal) | Commercial Operations (fuel procurement, contracts, operations)",
+    "company": "American Electric Power"
+   },
+   {
+    "record": "84332b1fd54c53ba",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Director - Partner Program",
+    "company": "CoreWeave"
+   },
+   {
+    "record": "03d6bd054057495b",
+    "path": "restored",
+    "band": "weak",
+    "title": "Infrastructure Deployment Manager",
+    "company": "Perimeter Compute"
+   },
+   {
+    "record": "f9a4241d8fa9b6e5",
+    "path": "restored",
+    "band": "weak",
+    "title": "Senior Material Planning Program Manager",
+    "company": "Amperesand"
+   },
+   {
+    "record": "9da5c905031b5a3d",
+    "path": "restored",
+    "band": "possible",
+    "title": "Senior Technical Program Manager, Compliance ",
+    "company": "Amperesand"
+   },
+   {
+    "record": "61b82ff595c36a47",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Principal Datacenter HSIO Engineer",
+    "company": "NVIDIA"
+   },
+   {
+    "record": "39b506461393b293",
+    "path": "restored",
+    "band": "misfit",
+    "title": "GPU Power Architect",
+    "company": "NVIDIA"
+   },
+   {
+    "record": "f53ce8c92cd9759c",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Principal Power and Performance Architect",
+    "company": "NVIDIA"
+   },
+   {
+    "record": "fdbf33ed28b174da",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Senior Silicon Product Architect, Performance and Power",
+    "company": "NVIDIA"
+   },
+   {
+    "record": "9b3ae36ccb296522",
+    "path": "restored",
+    "band": "weak",
+    "title": "Partner Manager, AI Infrastructure Ecosystem",
+    "company": "NVIDIA"
+   },
+   {
+    "record": "a9665bb223273575",
+    "path": "rescued",
+    "band": "weak",
+    "title": "Senior Procurement Specialist - Nuclear",
+    "company": "NextEra Energy"
+   }
+  ],
+  "fits": [
+   {
+    "record": "1ea6474535b31f03",
+    "band": "top",
+    "title": "Services Product Management Manager",
+    "company": "Vertiv",
+    "posted": "2026-12-31",
+    "found": "2027-01-01T04:44:28Z",
+    "new": true,
+    "channels": [
+     "indeed",
+     "oracle"
+    ]
+   },
+   {
+    "record": "78c18e2b3f4daa23",
+    "band": "top",
+    "title": "Director, Energy Platform Development",
+    "company": "EdgeConneX",
+    "posted": "2026-08-17",
+    "found": "2027-01-01T04:44:28Z",
+    "new": true,
+    "channels": [
+     "rippling"
+    ]
+   },
+   {
+    "record": "b0f647a392525bbb",
+    "band": "strong",
+    "title": "Product Manager, Model Management",
+    "company": "Tapestry Energy",
+    "posted": "2026-09-22",
+    "found": "2027-01-01T04:44:28Z",
+    "new": true,
+    "channels": [
+     "greenhouse"
+    ]
+   },
+   {
+    "record": "ca13b25701fa8b23",
+    "band": "strong",
+    "title": "Senior Manager, Energy Development",
+    "company": "EdgeConneX",
+    "posted": "2026-08-11",
+    "found": "2027-01-01T04:44:28Z",
+    "new": true,
+    "channels": [
+     "rippling"
+    ]
+   }
+  ],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "115d94da2109c84c": [
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "137b51eb94b1cede": [
+    "workday"
+   ],
+   "1ea6474535b31f03": [
+    "indeed",
+    "oracle"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox",
+    "workday"
+   ],
+   "2cf7924be492353f": [
+    "workday"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox",
+    "workday"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "oracle"
+   ],
+   "69112d3bd65f9f76": [
+    "workday"
+   ],
+   "6bf04c1d1a852000": [
+    "workday"
+   ],
+   "71663bf90282da08": [
+    "workday"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox",
+    "workday"
+   ],
+   "78258d18436b5cf6": [
+    "oracle"
+   ],
+   "78c18e2b3f4daa23": [
+    "rippling"
+   ],
+   "80c8efc84ac16326": [
+    "workday"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "9be96d20a46093cd": [
+    "oracle"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox",
+    "workday"
+   ],
+   "b0f647a392525bbb": [
+    "greenhouse"
+   ],
+   "b102fa180fdbce09": [
+    "successfactors"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "workday"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "be4e81ae2f0ef268": [
+    "workday"
+   ],
+   "ca13b25701fa8b23": [
+    "rippling"
+   ],
+   "d20da14eb1b645dc": [
+    "paradox",
+    "workday"
+   ],
+   "d36454c5f866d7fc": [
+    "ashby"
+   ],
+   "dd8f2ea70f2d5f08": [
+    "workday"
+   ],
+   "e4f782a6188ea549": [
+    "workday"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "eda1f40eea897240": [
+    "workday"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "jibe:AMD",
+   "linkedin-watch:Delta Electronics Americas",
+   "linkedin-watch:Tesla"
+  ]
  }
 ]
