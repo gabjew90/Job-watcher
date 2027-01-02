@@ -3371,5 +3371,322 @@
    "linkedin-watch:Delta Electronics Americas",
    "linkedin-watch:Tesla"
   ]
+ },
+ {
+  "at": "2027-01-02T04:46:59Z",
+  "minutes": 61.4,
+  "digest": true,
+  "new": 26,
+  "scored": 31,
+  "scoring_calls": 1,
+  "screen": {
+   "screened": 176,
+   "rescued": 6,
+   "dropped": 32,
+   "held": 1252,
+   "stale": 752,
+   "rejudged": 120,
+   "restored": 13
+  },
+  "ratings_by_path": {
+   "dropped_again": {
+    "turned_away": 107
+   },
+   "passed_screen": {
+    "possible": 1,
+    "weak": 2
+   },
+   "promoted": {
+    "tracked": 1
+   },
+   "rescued": {
+    "top": 1,
+    "misfit": 2,
+    "tracked": 2,
+    "possible": 1
+   },
+   "restored": {
+    "misfit": 2,
+    "weak": 9,
+    "possible": 2
+   },
+   "shielded": {
+    "possible": 1,
+    "misfit": 3,
+    "weak": 2
+   }
+  },
+  "second_look": [
+   {
+    "record": "255fb63d6e4558cb",
+    "path": "rescued",
+    "band": "top",
+    "title": "Sr Product Manager",
+    "company": "Delta Electronics Americas"
+   },
+   {
+    "record": "0c2170c1321a5472",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Technical Program Manager, Security Detection and Response",
+    "company": "CoreWeave"
+   },
+   {
+    "record": "cf6e7d6a39595764",
+    "path": "rescued",
+    "band": "misfit",
+    "title": "Senior Technical Program Manager \u2013 GPU & Cloud Capacity Planning (Agentic Search)",
+    "company": "Nebius"
+   },
+   {
+    "record": "feb1bf7330e7fa76",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Senior Technical Program Manager",
+    "company": "Nextracker"
+   },
+   {
+    "record": "3d6a878651eb9b4b",
+    "path": "restored",
+    "band": "weak",
+    "title": "Project Manager - Energy System",
+    "company": "Hitachi"
+   },
+   {
+    "record": "854a9f9b500898e2",
+    "path": "restored",
+    "band": "weak",
+    "title": "Director Major Projects-New Power Generation Construction",
+    "company": "NiSource"
+   },
+   {
+    "record": "4f6e0a4479f1df77",
+    "path": "restored",
+    "band": "misfit",
+    "title": "Energy Consultant - Pittsburgh, Pennsylvania",
+    "company": "American Electric Power"
+   },
+   {
+    "record": "e768421b5824fce2",
+    "path": "restored",
+    "band": "possible",
+    "title": "Senior Transmission Policy and Compliance Consultant",
+    "company": "Xcel Energy"
+   },
+   {
+    "record": "3b870ffd2ce3588b",
+    "path": "restored",
+    "band": "weak",
+    "title": "Senior Transmission Planning Engineer",
+    "company": "PG&E"
+   },
+   {
+    "record": "7a687745334770b5",
+    "path": "restored",
+    "band": "weak",
+    "title": "Senior Advising Transmission Planning Engineer",
+    "company": "PG&E"
+   },
+   {
+    "record": "4c8d841c6d636a76",
+    "path": "restored",
+    "band": "weak",
+    "title": "Senior Advising Transmission Planning Engineer",
+    "company": "PG&E"
+   },
+   {
+    "record": "44e5070ee8e01419",
+    "path": "restored",
+    "band": "weak",
+    "title": "Senior Transmission Planning Engineer",
+    "company": "PG&E"
+   },
+   {
+    "record": "264943e00d79473d",
+    "path": "restored",
+    "band": "weak",
+    "title": "District Planning Senior Specialist",
+    "company": "Southern California Edison"
+   },
+   {
+    "record": "a772181759914f77",
+    "path": "restored",
+    "band": "weak",
+    "title": "District Planning Senior Specialist",
+    "company": "Southern California Edison"
+   },
+   {
+    "record": "2f5bdfddf1962c29",
+    "path": "restored",
+    "band": "possible",
+    "title": "Technology Development, Senior Engineer 1",
+    "company": "Southern California Edison"
+   },
+   {
+    "record": "fbdc61aef91436db",
+    "path": "restored",
+    "band": "weak",
+    "title": "District Planning Senior Specialist",
+    "company": "Southern California Edison"
+   },
+   {
+    "record": "6b981d22c8f8c185",
+    "path": "rescued",
+    "band": "possible",
+    "title": "Engineer, Gas Alternatives (Staff, Senior, or Principal) - Denver, CO",
+    "company": "Xcel Energy"
+   }
+  ],
+  "fits": [
+   {
+    "record": "255fb63d6e4558cb",
+    "band": "top",
+    "title": "Sr Product Manager",
+    "company": "Delta Electronics Americas",
+    "posted": "2026-12-31",
+    "found": "2027-01-02T04:42:57Z",
+    "new": true,
+    "channels": [
+     "linkedin"
+    ]
+   }
+  ],
+  "channels_of_recent_fits": {
+   "0b6cf5dedb2f23a6": [
+    "greenhouse"
+   ],
+   "115d94da2109c84c": [
+    "oracle"
+   ],
+   "135bf17ff94e1f1d": [
+    "oracle"
+   ],
+   "1ea6474535b31f03": [
+    "indeed",
+    "oracle"
+   ],
+   "21d2234b1ac79afd": [
+    "greenhouse"
+   ],
+   "255fb63d6e4558cb": [
+    "linkedin"
+   ],
+   "2bd583082d19ba7a": [
+    "ashby"
+   ],
+   "2ce325534c81247a": [
+    "paradox",
+    "workday"
+   ],
+   "2cf7924be492353f": [
+    "workday"
+   ],
+   "3ca363c02f73d753": [
+    "workday"
+   ],
+   "3e527d841eb5fd2a": [
+    "paradox",
+    "workday"
+   ],
+   "4c9ad976d373583b": [
+    "greenhouse"
+   ],
+   "663a8cd785d9b043": [
+    "oracle"
+   ],
+   "68cd1c96db5c13fa": [
+    "oracle"
+   ],
+   "69112d3bd65f9f76": [
+    "workday"
+   ],
+   "6bf04c1d1a852000": [
+    "workday"
+   ],
+   "71663bf90282da08": [
+    "eightfold",
+    "workday"
+   ],
+   "72dd38514c81160e": [
+    "oracle"
+   ],
+   "74b5e7108ac87f6f": [
+    "paradox",
+    "workday"
+   ],
+   "78258d18436b5cf6": [
+    "oracle"
+   ],
+   "78c18e2b3f4daa23": [
+    "rippling"
+   ],
+   "80c8efc84ac16326": [
+    "workday"
+   ],
+   "8110c749bab5168a": [
+    "ashby"
+   ],
+   "86dfed0fe5ac1d19": [
+    "oracle"
+   ],
+   "902eb857489ab0b2": [
+    "greenhouse"
+   ],
+   "95deea227e7dc416": [
+    "oracle"
+   ],
+   "97df7a5299225e8d": [
+    "paradox"
+   ],
+   "9be96d20a46093cd": [
+    "oracle"
+   ],
+   "abbf877118b58fe4": [
+    "workday"
+   ],
+   "ae5c0b2362d06126": [
+    "paradox",
+    "workday"
+   ],
+   "b0f647a392525bbb": [
+    "greenhouse"
+   ],
+   "b102fa180fdbce09": [
+    "successfactors"
+   ],
+   "b13f32af6efc741e": [
+    "workday"
+   ],
+   "b6b8eb02a8366458": [
+    "eightfold",
+    "workday"
+   ],
+   "bdfb96ce90846ba7": [
+    "oracle"
+   ],
+   "ca13b25701fa8b23": [
+    "rippling"
+   ],
+   "d36454c5f866d7fc": [
+    "ashby"
+   ],
+   "dd8f2ea70f2d5f08": [
+    "workday"
+   ],
+   "e4f782a6188ea549": [
+    "workday"
+   ],
+   "e5d40dbf77bd1b5c": [
+    "oracle"
+   ],
+   "ff0f4c762616eed6": [
+    "workday"
+   ]
+  },
+  "failed_sources": [
+   "jibe:AMD",
+   "linkedin-watch:Tesla",
+   "microsoft"
+  ]
  }
 ]
